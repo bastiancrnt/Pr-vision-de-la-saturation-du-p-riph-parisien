@@ -1,0 +1,14 @@
+# Environnement
+.venv/
+__pycache__/
+*.pyc
+
+# Données (jamais versionnées)
+data/
+*.parquet
+*.csv
+
+# Divers
+.ipynb_checkpoints/
+.vscode/
+.env
