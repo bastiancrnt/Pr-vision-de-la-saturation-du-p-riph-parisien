@@ -1,0 +1,693 @@
+
+[2020] 60 fichiers détectés dans data\2020
+[2020] 1/60 trafic_capteurs_2020_W00_20200101_20200108.txt ... 555,744 lignes, 0 rejetées, 0.9 s
+[2020] 2/60 trafic_capteurs_2020_W01_20200108_20200115.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 3/60 trafic_capteurs_2020_W02_20200115_20200122.txt ... 555,744 lignes, 0 rejetées, 0.6 s
+[2020] 4/60 trafic_capteurs_2020_W03_20200122_20200129.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 5/60 trafic_capteurs_2020_W04_20200129_20200201.txt ... 238,176 lignes, 0 rejetées, 0.3 s
+[2020] 6/60 trafic_capteurs_2020_W04_20200201_20200208.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 7/60 trafic_capteurs_2020_W05_20200208_20200215.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 8/60 trafic_capteurs_2020_W06_20200215_20200222.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 9/60 trafic_capteurs_2020_W07_20200222_20200229.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 10/60 trafic_capteurs_2020_W08_20200229_20200301.txt ... 79,392 lignes, 0 rejetées, 0.1 s
+[2020] 11/60 trafic_capteurs_2020_W08_20200301_20200308.txt ... 555,744 lignes, 0 rejetées, 0.6 s
+[2020] 12/60 trafic_capteurs_2020_W09_20200308_20200315.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 13/60 trafic_capteurs_2020_W10_20200315_20200322.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 14/60 trafic_capteurs_2020_W11_20200322_20200329.txt ... 555,744 lignes, 0 rejetées, 0.4 s
+[2020] 15/60 trafic_capteurs_2020_W12_20200329_20200401.txt ... 238,176 lignes, 0 rejetées, 0.2 s
+[2020] 16/60 trafic_capteurs_2020_W13_20200401_20200408.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 17/60 trafic_capteurs_2020_W14_20200408_20200415.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 18/60 trafic_capteurs_2020_W15_20200415_20200422.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 19/60 trafic_capteurs_2020_W16_20200422_20200429.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 20/60 trafic_capteurs_2020_W17_20200429_20200501.txt ... 158,784 lignes, 0 rejetées, 0.2 s
+[2020] 21/60 trafic_capteurs_2020_W17_20200501_20200508.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 22/60 trafic_capteurs_2020_W18_20200508_20200515.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 23/60 trafic_capteurs_2020_W19_20200515_20200522.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 24/60 trafic_capteurs_2020_W20_20200522_20200529.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 25/60 trafic_capteurs_2020_W21_20200529_20200601.txt ... 238,176 lignes, 0 rejetées, 0.3 s
+[2020] 26/60 trafic_capteurs_2020_W22_20200601_20200608.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 27/60 trafic_capteurs_2020_W23_20200608_20200615.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 28/60 trafic_capteurs_2020_W24_20200615_20200622.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 29/60 trafic_capteurs_2020_W25_20200622_20200629.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 30/60 trafic_capteurs_2020_W26_20200629_20200701.txt ... 158,784 lignes, 0 rejetées, 0.2 s
+[2020] 31/60 trafic_capteurs_2020_W26_20200701_20200708.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 32/60 trafic_capteurs_2020_W27_20200708_20200715.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 33/60 trafic_capteurs_2020_W28_20200715_20200722.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 34/60 trafic_capteurs_2020_W29_20200722_20200729.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 35/60 trafic_capteurs_2020_W30_20200729_20200801.txt ... 238,176 lignes, 0 rejetées, 0.2 s
+[2020] 36/60 trafic_capteurs_2020_W30_20200801_20200808.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 37/60 trafic_capteurs_2020_W31_20200808_20200815.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 38/60 trafic_capteurs_2020_W32_20200815_20200822.txt ... 555,744 lignes, 0 rejetées, 0.4 s
+[2020] 39/60 trafic_capteurs_2020_W33_20200822_20200829.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 40/60 trafic_capteurs_2020_W34_20200829_20200901.txt ... 238,176 lignes, 0 rejetées, 0.2 s
+[2020] 41/60 trafic_capteurs_2020_W35_20200901_20200908.txt ... 555,744 lignes, 0 rejetées, 0.4 s
+[2020] 42/60 trafic_capteurs_2020_W36_20200908_20200915.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 43/60 trafic_capteurs_2020_W37_20200915_20200922.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 44/60 trafic_capteurs_2020_W38_20200922_20200929.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 45/60 trafic_capteurs_2020_W39_20200929_20201001.txt ... 158,784 lignes, 0 rejetées, 0.2 s
+[2020] 46/60 trafic_capteurs_2020_W39_20201001_20201008.txt ... 555,744 lignes, 0 rejetées, 0.4 s
+[2020] 47/60 trafic_capteurs_2020_W40_20201008_20201015.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 48/60 trafic_capteurs_2020_W41_20201015_20201022.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 49/60 trafic_capteurs_2020_W42_20201022_20201029.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 50/60 trafic_capteurs_2020_W43_20201029_20201101.txt ... 238,176 lignes, 0 rejetées, 0.2 s
+[2020] 51/60 trafic_capteurs_2020_W43_20201101_20201105.txt ... 317,568 lignes, 0 rejetées, 0.3 s
+[2020] 52/60 trafic_capteurs_2020_W44_20201105_20201112.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 53/60 trafic_capteurs_2020_W45_20201112_20201119.txt ... 555,744 lignes, 0 rejetées, 0.4 s
+[2020] 54/60 trafic_capteurs_2020_W46_20201119_20201126.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 55/60 trafic_capteurs_2020_W47_20201126_20201201.txt ... 396,960 lignes, 0 rejetées, 0.4 s
+[2020] 56/60 trafic_capteurs_2020_W48_20201201_20201208.txt ... 555,744 lignes, 0 rejetées, 0.4 s
+[2020] 57/60 trafic_capteurs_2020_W49_20201208_20201215.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2020] 58/60 trafic_capteurs_2020_W50_20201215_20201222.txt ... 555,744 lignes, 0 rejetées, 0.6 s
+[2020] 59/60 trafic_capteurs_2020_W51_20201222_20201229.txt ... 555,744 lignes, 0 rejetées, 0.6 s
+[2020] 60/60 trafic_capteurs_2020_W52_20201229_20210101.txt ... 238,176 lignes, 0 rejetées, 0.4 s
+
+====================================================================================================
+ANNÉE 2020 — 4. INFORMATIONS GÉNÉRALES
+====================================================================================================
+
+--- Fichiers ---
+                                       fichier    Mo       encodage  colonnes  lignes  rejetées  secondes erreur
+trafic_capteurs_2020_W00_20200101_20200108.txt 128.1 UTF-8 sans BOM        12  555744         0       0.9       
+trafic_capteurs_2020_W01_20200108_20200115.txt 128.1 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W02_20200115_20200122.txt 128.2 UTF-8 sans BOM        12  555744         0       0.6       
+trafic_capteurs_2020_W03_20200122_20200129.txt 128.2 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W04_20200129_20200201.txt  54.9 UTF-8 sans BOM        12  238176         0       0.3       
+trafic_capteurs_2020_W04_20200201_20200208.txt 128.2 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W05_20200208_20200215.txt 128.2 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W06_20200215_20200222.txt 128.2 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W07_20200222_20200229.txt 128.2 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W08_20200229_20200301.txt  18.3 UTF-8 sans BOM        12   79392         0       0.1       
+trafic_capteurs_2020_W08_20200301_20200308.txt 128.2 UTF-8 sans BOM        12  555744         0       0.6       
+trafic_capteurs_2020_W09_20200308_20200315.txt 128.2 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W10_20200315_20200322.txt 128.0 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W11_20200322_20200329.txt 127.9 UTF-8 sans BOM        12  555744         0       0.4       
+trafic_capteurs_2020_W12_20200329_20200401.txt  54.6 UTF-8 sans BOM        12  238176         0       0.2       
+trafic_capteurs_2020_W13_20200401_20200408.txt 127.9 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W14_20200408_20200415.txt 127.9 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W15_20200415_20200422.txt 127.9 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W16_20200422_20200429.txt 127.9 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W17_20200429_20200501.txt  36.6 UTF-8 sans BOM        12  158784         0       0.2       
+trafic_capteurs_2020_W17_20200501_20200508.txt 127.9 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W18_20200508_20200515.txt 128.0 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W19_20200515_20200522.txt 128.1 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W20_20200522_20200529.txt 128.1 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W21_20200529_20200601.txt  54.9 UTF-8 sans BOM        12  238176         0       0.3       
+trafic_capteurs_2020_W22_20200601_20200608.txt 128.1 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W23_20200608_20200615.txt 128.1 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W24_20200615_20200622.txt 128.1 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W25_20200622_20200629.txt 128.2 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W26_20200629_20200701.txt  36.6 UTF-8 sans BOM        12  158784         0       0.2       
+trafic_capteurs_2020_W26_20200701_20200708.txt 128.2 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W27_20200708_20200715.txt 128.1 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W28_20200715_20200722.txt 128.2 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W29_20200722_20200729.txt 128.2 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W30_20200729_20200801.txt  54.9 UTF-8 sans BOM        12  238176         0       0.2       
+trafic_capteurs_2020_W30_20200801_20200808.txt 128.1 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W31_20200808_20200815.txt 128.0 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W32_20200815_20200822.txt 128.1 UTF-8 sans BOM        12  555744         0       0.4       
+trafic_capteurs_2020_W33_20200822_20200829.txt 128.2 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W34_20200829_20200901.txt  54.9 UTF-8 sans BOM        12  238176         0       0.2       
+trafic_capteurs_2020_W35_20200901_20200908.txt 128.2 UTF-8 sans BOM        12  555744         0       0.4       
+trafic_capteurs_2020_W36_20200908_20200915.txt 128.2 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W37_20200915_20200922.txt 128.1 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W38_20200922_20200929.txt 128.1 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W39_20200929_20201001.txt  36.6 UTF-8 sans BOM        12  158784         0       0.2       
+trafic_capteurs_2020_W39_20201001_20201008.txt 128.1 UTF-8 sans BOM        12  555744         0       0.4       
+trafic_capteurs_2020_W40_20201008_20201015.txt 128.1 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W41_20201015_20201022.txt 128.0 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W42_20201022_20201029.txt 128.0 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W43_20201029_20201101.txt  54.8 UTF-8 sans BOM        12  238176         0       0.2       
+trafic_capteurs_2020_W43_20201101_20201105.txt  73.1 UTF-8 sans BOM        12  317568         0       0.3       
+trafic_capteurs_2020_W44_20201105_20201112.txt 128.0 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W45_20201112_20201119.txt 128.0 UTF-8 sans BOM        12  555744         0       0.4       
+trafic_capteurs_2020_W46_20201119_20201126.txt 128.0 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W47_20201126_20201201.txt  91.5 UTF-8 sans BOM        12  396960         0       0.4       
+trafic_capteurs_2020_W48_20201201_20201208.txt 128.1 UTF-8 sans BOM        12  555744         0       0.4       
+trafic_capteurs_2020_W49_20201208_20201215.txt 128.1 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2020_W50_20201215_20201222.txt 128.1 UTF-8 sans BOM        12  555744         0       0.6       
+trafic_capteurs_2020_W51_20201222_20201229.txt 128.1 UTF-8 sans BOM        12  555744         0       0.6       
+trafic_capteurs_2020_W52_20201229_20210101.txt  54.9 UTF-8 sans BOM        12  238176         0       0.4       
+Fichiers détectés : 60 | lus sans erreur : 60 | avec erreur : 0
+Taille totale : 7,022,386,453 octets (6.540 Gio)
+Lignes lues : 29,057,472 | lignes rejetées : 0
+
+--- Colonnes : présence, types observés (premier bloc de chaque fichier), valeurs manquantes ---
+                  fichiers avec la colonne types observés    lignes  manquants % manquants
+etat_barre                              60         entier  29057472          0      0.00 %
+etat_trafic                             60         entier  29057472          0      0.00 %
+iu_ac                                   60         entier  29057472          0      0.00 %
+k                                       60        décimal  29057472   12892154     44.37 %
+libelle                                 60          texte  29057472          0      0.00 %
+q                                       60        décimal  29057472   13066519     44.97 %
+t_1h                                    60     date-heure  29057472          0      0.00 %
+iu_nd_amont                             60         entier  29057472          0      0.00 %
+iu_nd_aval                              60         entier  29057472          0      0.00 %
+libelle_nd_amont                        60          texte  29057472          0      0.00 %
+libelle_nd_aval                         60          texte  29057472          0      0.00 %
+Colonnes géométriques présentes mais non chargées : ['dessin']
+Tronçons distincts (iu_ac, toutes lignes) : 3,308
+
+====================================================================================================
+ANNÉE 2020 — 5. COUVERTURE TEMPORELLE (toutes lignes)
+====================================================================================================
+
+--- Formats d'horodatage (chiffres remplacés par 9) et offsets ---
+                       lignes
+motif                        
+9999-99-99 99:99:99  29057472
+                  lignes
+offset                  
+<aucun offset>  29057472
+Horodatages vides : 0 | non parsables : 0 lignes (0 valeurs distinctes)
+Convention : heure murale telle qu'écrite (offset éventuel retiré, aucun fuseau attribué).
+Min : 2020-01-01 01:00:00 | Max : 2021-01-01 00:00:00
+Jours distincts : 367 | horodatages distincts : 8,784
+Lignes dont l'année de comptage ≠ dossier 2020 : 3,308
+      lignes
+ts          
+2021    3308
+
+--- Lignes et tronçons distincts par mois (toutes lignes) ---
+          lignes  tronçons distincts
+ts                                  
+2020-01  2457844                3308
+2020-02  2302368                3308
+2020-03  2461152                3308
+2020-04  2381760                3308
+2020-05  2461152                3308
+2020-06  2381760                3308
+2020-07  2461152                3308
+2020-08  2461152                3308
+2020-09  2381760                3308
+2020-10  2461152                3308
+2020-11  2381760                3308
+2020-12  2461152                3308
+2021-01     3308                3308
+
+--- Lignes par jour ---
+min 3,308 | max 79,392 | moyenne 79,175.7 | médiane 79,392.0
+10 jours les moins représentés :
+            lignes
+ts                
+2021-01-01    3308
+2020-01-01   76084
+2020-01-02   79392
+2020-01-03   79392
+2020-01-04   79392
+2020-01-05   79392
+2020-01-06   79392
+2020-01-07   79392
+2020-01-08   79392
+2020-01-09   79392
+
+--- Jours entièrement absents (calendrier 2020) : 0 ---
+(aucun)
+
+--- Heures manquantes entre min et max observés : 0 (intervalles) ---
+(aucun)
+Horodatages hors grille horaire pleine (minutes/secondes ≠ 0) : 0
+
+--- Bornes temporelles par fichier et chevauchements ---
+                                       fichier                 min        max  horodatages
+trafic_capteurs_2020_W00_20200101_20200108.txt 2020-01-01 01:00:00 2020-01-08          168
+trafic_capteurs_2020_W01_20200108_20200115.txt 2020-01-08 01:00:00 2020-01-15          168
+trafic_capteurs_2020_W02_20200115_20200122.txt 2020-01-15 01:00:00 2020-01-22          168
+trafic_capteurs_2020_W03_20200122_20200129.txt 2020-01-22 01:00:00 2020-01-29          168
+trafic_capteurs_2020_W04_20200129_20200201.txt 2020-01-29 01:00:00 2020-02-01           72
+trafic_capteurs_2020_W04_20200201_20200208.txt 2020-02-01 01:00:00 2020-02-08          168
+trafic_capteurs_2020_W05_20200208_20200215.txt 2020-02-08 01:00:00 2020-02-15          168
+trafic_capteurs_2020_W06_20200215_20200222.txt 2020-02-15 01:00:00 2020-02-22          168
+trafic_capteurs_2020_W07_20200222_20200229.txt 2020-02-22 01:00:00 2020-02-29          168
+trafic_capteurs_2020_W08_20200229_20200301.txt 2020-02-29 01:00:00 2020-03-01           24
+trafic_capteurs_2020_W08_20200301_20200308.txt 2020-03-01 01:00:00 2020-03-08          168
+trafic_capteurs_2020_W09_20200308_20200315.txt 2020-03-08 01:00:00 2020-03-15          168
+trafic_capteurs_2020_W10_20200315_20200322.txt 2020-03-15 01:00:00 2020-03-22          168
+trafic_capteurs_2020_W11_20200322_20200329.txt 2020-03-22 01:00:00 2020-03-29          168
+trafic_capteurs_2020_W12_20200329_20200401.txt 2020-03-29 01:00:00 2020-04-01           72
+trafic_capteurs_2020_W13_20200401_20200408.txt 2020-04-01 01:00:00 2020-04-08          168
+trafic_capteurs_2020_W14_20200408_20200415.txt 2020-04-08 01:00:00 2020-04-15          168
+trafic_capteurs_2020_W15_20200415_20200422.txt 2020-04-15 01:00:00 2020-04-22          168
+trafic_capteurs_2020_W16_20200422_20200429.txt 2020-04-22 01:00:00 2020-04-29          168
+trafic_capteurs_2020_W17_20200429_20200501.txt 2020-04-29 01:00:00 2020-05-01           48
+trafic_capteurs_2020_W17_20200501_20200508.txt 2020-05-01 01:00:00 2020-05-08          168
+trafic_capteurs_2020_W18_20200508_20200515.txt 2020-05-08 01:00:00 2020-05-15          168
+trafic_capteurs_2020_W19_20200515_20200522.txt 2020-05-15 01:00:00 2020-05-22          168
+trafic_capteurs_2020_W20_20200522_20200529.txt 2020-05-22 01:00:00 2020-05-29          168
+trafic_capteurs_2020_W21_20200529_20200601.txt 2020-05-29 01:00:00 2020-06-01           72
+trafic_capteurs_2020_W22_20200601_20200608.txt 2020-06-01 01:00:00 2020-06-08          168
+trafic_capteurs_2020_W23_20200608_20200615.txt 2020-06-08 01:00:00 2020-06-15          168
+trafic_capteurs_2020_W24_20200615_20200622.txt 2020-06-15 01:00:00 2020-06-22          168
+trafic_capteurs_2020_W25_20200622_20200629.txt 2020-06-22 01:00:00 2020-06-29          168
+trafic_capteurs_2020_W26_20200629_20200701.txt 2020-06-29 01:00:00 2020-07-01           48
+trafic_capteurs_2020_W26_20200701_20200708.txt 2020-07-01 01:00:00 2020-07-08          168
+trafic_capteurs_2020_W27_20200708_20200715.txt 2020-07-08 01:00:00 2020-07-15          168
+trafic_capteurs_2020_W28_20200715_20200722.txt 2020-07-15 01:00:00 2020-07-22          168
+trafic_capteurs_2020_W29_20200722_20200729.txt 2020-07-22 01:00:00 2020-07-29          168
+trafic_capteurs_2020_W30_20200729_20200801.txt 2020-07-29 01:00:00 2020-08-01           72
+trafic_capteurs_2020_W30_20200801_20200808.txt 2020-08-01 01:00:00 2020-08-08          168
+trafic_capteurs_2020_W31_20200808_20200815.txt 2020-08-08 01:00:00 2020-08-15          168
+trafic_capteurs_2020_W32_20200815_20200822.txt 2020-08-15 01:00:00 2020-08-22          168
+trafic_capteurs_2020_W33_20200822_20200829.txt 2020-08-22 01:00:00 2020-08-29          168
+trafic_capteurs_2020_W34_20200829_20200901.txt 2020-08-29 01:00:00 2020-09-01           72
+trafic_capteurs_2020_W35_20200901_20200908.txt 2020-09-01 01:00:00 2020-09-08          168
+trafic_capteurs_2020_W36_20200908_20200915.txt 2020-09-08 01:00:00 2020-09-15          168
+trafic_capteurs_2020_W37_20200915_20200922.txt 2020-09-15 01:00:00 2020-09-22          168
+trafic_capteurs_2020_W38_20200922_20200929.txt 2020-09-22 01:00:00 2020-09-29          168
+trafic_capteurs_2020_W39_20200929_20201001.txt 2020-09-29 01:00:00 2020-10-01           48
+trafic_capteurs_2020_W39_20201001_20201008.txt 2020-10-01 01:00:00 2020-10-08          168
+trafic_capteurs_2020_W40_20201008_20201015.txt 2020-10-08 01:00:00 2020-10-15          168
+trafic_capteurs_2020_W41_20201015_20201022.txt 2020-10-15 01:00:00 2020-10-22          168
+trafic_capteurs_2020_W42_20201022_20201029.txt 2020-10-22 01:00:00 2020-10-29          168
+trafic_capteurs_2020_W43_20201029_20201101.txt 2020-10-29 01:00:00 2020-11-01           72
+trafic_capteurs_2020_W43_20201101_20201105.txt 2020-11-01 01:00:00 2020-11-05           96
+trafic_capteurs_2020_W44_20201105_20201112.txt 2020-11-05 01:00:00 2020-11-12          168
+trafic_capteurs_2020_W45_20201112_20201119.txt 2020-11-12 01:00:00 2020-11-19          168
+trafic_capteurs_2020_W46_20201119_20201126.txt 2020-11-19 01:00:00 2020-11-26          168
+trafic_capteurs_2020_W47_20201126_20201201.txt 2020-11-26 01:00:00 2020-12-01          120
+trafic_capteurs_2020_W48_20201201_20201208.txt 2020-12-01 01:00:00 2020-12-08          168
+trafic_capteurs_2020_W49_20201208_20201215.txt 2020-12-08 01:00:00 2020-12-15          168
+trafic_capteurs_2020_W50_20201215_20201222.txt 2020-12-15 01:00:00 2020-12-22          168
+trafic_capteurs_2020_W51_20201222_20201229.txt 2020-12-22 01:00:00 2020-12-29          168
+trafic_capteurs_2020_W52_20201229_20210101.txt 2020-12-29 01:00:00 2021-01-01           72
+Paires de fichiers consécutifs qui se chevauchent : 0
+Horodatages présents dans plusieurs fichiers : 0
+
+--- Changements d'heure (dernier dimanche de mars / octobre), heures 00:00 à 05:00 ---
+         horodatage  lignes (toutes)  lignes PI/PE  clés PI/PE dupliquées
+2020-03-29 00:00:00             3308           167                      0
+2020-03-29 01:00:00             3308           167                      0
+2020-03-29 02:00:00             3308           167                      0
+2020-03-29 03:00:00             3308           167                      0
+2020-03-29 04:00:00             3308           167                      0
+2020-03-29 05:00:00             3308           167                      0
+2020-10-25 00:00:00             3308           167                      0
+2020-10-25 01:00:00             3308           167                      0
+2020-10-25 02:00:00             3308           167                      0
+2020-10-25 03:00:00             3308           167                      0
+2020-10-25 04:00:00             3308           167                      0
+2020-10-25 05:00:00             3308           167                      0
+
+====================================================================================================
+ANNÉE 2020 — 6. PÉRIPHÉRIQUE PI_/PE_
+====================================================================================================
+    lignes  tronçons distincts  référence actuelle
+PE  746640                  85                  85
+PI  720288                  82                  82
+PI vs arcs.csv : absents = aucun ; supplémentaires = aucun
+PE vs arcs.csv : absents = aucun ; supplémentaires = aucun
+
+--- Tronçons présents par mois et par sens ---
+sens     PE  PI
+ts             
+2020-01  85  82
+2020-02  85  82
+2020-03  85  82
+2020-04  85  82
+2020-05  85  82
+2020-06  85  82
+2020-07  85  82
+2020-08  85  82
+2020-09  85  82
+2020-10  85  82
+2020-11  85  82
+2020-12  85  82
+2021-01  85  82
+
+--- Associations identifiant / libellé / sens ---
+Identifiants à plusieurs libellés : 0
+(aucun)
+Libellés à plusieurs identifiants : 0
+(aucun)
+Identifiants changeant de sens : 0
+(aucun)
+
+--- Couverture individuelle par tronçon (grille horaire de l'année : 8784 heures) ---
+heures_absentes = heures de la grille sans aucune ligne ; lignes_sans_q/k = lignes présentes mais sans mesure ; trous mesurés sur heures absentes, bornes de grille incluses.
+                     libelle sens  lignes  heures               début        fin  lignes_sans_q  lignes_sans_k  trous internes  heures_absentes (grille année)  plus long trou (h)
+iu_ac                                                                                                                                                                             
+5443                  PE_A13   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784           8784               0                               0                 0.0
+5268           PE_A6B_Italie   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784             79               0                               0                 0.0
+5433        PE_Ambass_Russie   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            119            105               0                               0                 0.0
+5405        PE_Andre_Brechet   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            111             96               0                               0                 0.0
+5430         PE_Armenonville   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           1227            151               0                               0                 0.0
+5233      PE_Arts_et_Metiers   PE    8784    8784 2020-01-01 01:00:00 2021-01-01             84             83               0                               0                 0.0
+5414             PE_Asnieres   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            192             86               0                               0                 0.0
+5369        PE_Aubervilliers   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            323            300               0                               0                 0.0
+5444              PE_Auteuil   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784            109               0                               0                 0.0
+5351             PE_Bagnolet   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784             91               0                               0                 0.0
+5406          PE_Batignolles   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            118             97               0                               0                 0.0
+5322                PE_Bercy   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            391            184               0                               0                 0.0
+5179             PE_Brancion   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784             69               0                               0                 0.0
+5350           PE_Cartellier   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784           8784               0                               0                 0.0
+5418           PE_Champerret   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784             98               0                               0                 0.0
+5375         PE_Chapelle_Est   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            150            100               0                               0                 0.0
+5376       PE_Chapelle_Ouest   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            484            150               0                               0                 0.0
+5324            PE_Charenton   PE    8784    8784 2020-01-01 01:00:00 2021-01-01             85             63               0                               0                 0.0
+5370      PE_Charles_Hermite   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            119             61               0                               0                 0.0
+5273        PE_Charles_Leroy   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           1138             95               0                               0                 0.0
+5182            PE_Chatillon   PE    8784    8784 2020-01-01 01:00:00 2021-01-01             82             59               0                               0                 0.0
+5363             PE_Chaumont   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            125             76               0                               0                 0.0
+5275               PE_Choisy   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            137             88               0                               0                 0.0
+5236   PE_Cite_Universitaire   PE    8784    8784 2020-01-01 01:00:00 2021-01-01             79             72               0                               0                 0.0
+5407               PE_Clichy   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            108            102               0                               0                 0.0
+5391         PE_Clignancourt   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           6602            114               0                               0                 0.0
+5366              PE_Cloture   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            155            142               0                               0                 0.0
+5416           PE_Courcelles   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           3789           3290               0                               0                 0.0
+5328           PE_Courteline   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            210            202               0                               0                 0.0
+5431             PE_Dauphine   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           1282           1029               0                               0                 0.0
+5326                PE_Doree   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            347             67               0                               0                 0.0
+5427      PE_General_Anselin   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784           8784               0                               0                 0.0
+5264             PE_Gentilly   PE    8784    8784 2020-01-01 01:00:00 2021-01-01             82             68               0                               0                 0.0
+5448       PE_Georges_Lafont   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784           8784               0                               0                 0.0
+5327               PE_Guyane   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            111             99               0                               0                 0.0
+5279              PE_Haubans   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           1922            240               0                               0                 0.0
+5172             PE_Heliport   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784           8784               0                               0                 0.0
+5352                PE_Ibsen   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784           8784               0                               0                 0.0
+5271               PE_Italie   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784           8784               0                               0                 0.0
+5277                 PE_Ivry   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            448            288               0                               0                 0.0
+5441        PE_Lac_Superieur   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            220             56               0                               0                 0.0
+5181           PE_Lafenestre   PE    8784    8784 2020-01-01 01:00:00 2021-01-01             80             59               0                               0                 0.0
+5330                PE_Lagny   PE    8784    8784 2020-01-01 01:00:00 2021-01-01             95             62               0                               0                 0.0
+5354          PE_Leon_Frapie   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            137             88               0                               0                 0.0
+5361                PE_Lilas   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            645             89               0                               0                 0.0
+5347        PE_Louis_Lumiere   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784             79               0                               0                 0.0
+5178          PE_Louis_Vicat   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784           8784               0                               0                 0.0
+5424              PE_Maillot   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784            159               0                               0                 0.0
+5426         PE_Maillot_Bois   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784           8784               0                               0                 0.0
+5353         PE_Menilmontant   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            279            160               0                               0                 0.0
+5445              PE_Molitor   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784           8784               0                               0                 0.0
+5392           PE_Montmartre   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            255            210               0                               0                 0.0
+5331            PE_Montreuil   PE    8784    8784 2020-01-01 01:00:00 2021-01-01             77             58               0                               0                 0.0
+5183            PE_Montrouge   PE    8784    8784 2020-01-01 01:00:00 2021-01-01             83             61               0                               0                 0.0
+5442            PE_Mortemart   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784             62               0                               0                 0.0
+5435               PE_Muette   PE    8784    8784 2020-01-01 01:00:00 2021-01-01             98             79               0                               0                 0.0
+5437         PE_Muette_Passy   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            216            192               0                               0                 0.0
+5232              PE_Orleans   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            198            109               0                               0                 0.0
+5364               PE_Pantin   PE    8784    8784 2020-01-01 01:00:00 2021-01-01             84             75               0                               0                 0.0
+5176        PE_Parc_Expo_Est   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            193             78               0                               0                 0.0
+5175      PE_Parc_Expo_Ouest   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            212            105               0                               0                 0.0
+5446         PE_Parc_Princes   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            135             79               0                               0                 0.0
+5438                PE_Passy   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            167             56               0                               0                 0.0
+5177               PE_Plaine   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784             76               0                               0                 0.0
+5184        PE_Point_du_Jour   PE    8784    8784 2020-01-01 01:00:00 2021-01-01             86             69               0                               0                 0.0
+5390         PE_Poissonniers   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            188            165               0                               0                 0.0
+5319           PE_Pont_Amont   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            559            189               0                               0                 0.0
+5169            PE_Pont_aval   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            279             61               0                               0                 0.0
+5266              PE_Poterne   PE    8784    8784 2020-01-01 01:00:00 2021-01-01             79             65               0                               0                 0.0
+5362       PE_Pre_St_Gervais   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            156             76               0                               0                 0.0
+5170            PE_Quai_Issy   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784             67               0                               0                 0.0
+5282            PE_Quai_Ivry   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            137             98               0                               0                 0.0
+5423                 PE_RN13   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784           8784               0                               0                 0.0
+5325              PE_Reuilly   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            196             64               0                               0                 0.0
+5408              PE_Revolte   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            110             96               0                               0                 0.0
+5173               PE_Sevres   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            180            127               0                               0                 0.0
+5447             PE_St_Cloud   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784             97               0                               0                 0.0
+5404              PE_St_Ouen   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            140            107               0                               0                 0.0
+5422               PE_Ternes   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784             82               0                               0                 0.0
+5180               PE_Vanves   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784           8784               0                               0                 0.0
+5367             PE_Villette   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            165            148               0                               0                 0.0
+5420             PE_Villiers   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           8784           8784               0                               0                 0.0
+5329            PE_Vincennes   PE    8784    8784 2020-01-01 01:00:00 2021-01-01             99             91               0                               0                 0.0
+5368      PE_Zac_Aubervillie   PE    8784    8784 2020-01-01 01:00:00 2021-01-01           2533           2508               0                               0                 0.0
+5365               PE_Zenith   PE    8784    8784 2020-01-01 01:00:00 2021-01-01            165            155               0                               0                 0.0
+5454                  PI_A13   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           8784           8784               0                               0                 0.0
+5358                   PI_A3   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           8784             82               0                               0                 0.0
+5301                  PI_A6B   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            146             90               0                               0                 0.0
+5434        PI_Ambass_Russie   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            127            105               0                               0                 0.0
+5412        PI_Andre_Brechet   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            181             96               0                               0                 0.0
+5429         PI_Armenonville   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           8784            150               0                               0                 0.0
+5315         PI_Arts_Metiers   PI    8784    8784 2020-01-01 01:00:00 2021-01-01             87             84               0                               0                 0.0
+5415             PI_Asnieres   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            292             85               0                               0                 0.0
+5380        PI_Aubervilliers   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            418            300               0                               0                 0.0
+5453              PI_Auteuil   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           8784            108               0                               0                 0.0
+5411          PI_Batignolles   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            107             96               0                               0                 0.0
+5343                PI_Bercy   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            342            178               0                               0                 0.0
+5200             PI_Brancion   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           8784             56               0                               0                 0.0
+5359           PI_Cartellier   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           8784           8784               0                               0                 0.0
+5419           PI_Champerret   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            114             95               0                               0                 0.0
+5378         PI_Chapelle_Est   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            276             98               0                               0                 0.0
+5377       PI_Chapelle_Ouest   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            531            148               0                               0                 0.0
+5339            PI_Charenton   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           8784             62               0                               0                 0.0
+5379      PI_Charles_Hermite   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            167             61               0                               0                 0.0
+5186            PI_Chatillon   PI    8784    8784 2020-01-01 01:00:00 2021-01-01             72             58               0                               0                 0.0
+5387             PI_Chaumont   PI    8784    8784 2020-01-01 01:00:00 2021-01-01             81             72               0                               0                 0.0
+5300               PI_Choisy   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           8784             88               0                               0                 0.0
+5930        PI_Choisy-Italie   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           8784           8784               0                               0                 0.0
+5314               PI_Cite_U   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            423             80               0                               0                 0.0
+5410               PI_Clichy   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            116            103               0                               0                 0.0
+5394         PI_Clignancourt   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            129            107               0                               0                 0.0
+5384              PI_Cloture   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            177            140               0                               0                 0.0
+5417           PI_Courcelles   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           3532           3280               0                               0                 0.0
+5335           PI_Courteline   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           2032            203               0                               0                 0.0
+5432             PI_Dauphine   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           1062           1029               0                               0                 0.0
+5337                PI_Doree   PI    8784    8784 2020-01-01 01:00:00 2021-01-01             84             68               0                               0                 0.0
+5312             PI_Gentilly   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            102             71               0                               0                 0.0
+5449       PI_Georges_Lafont   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           8784           8784               0                               0                 0.0
+5336               PI_Guyane   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            115            100               0                               0                 0.0
+5298              PI_Haubans   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           1008            143               0                               0                 0.0
+5212             PI_Heliport   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           8784           8784               0                               0                 0.0
+5357                PI_Ibsen   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           8784           8784               0                               0                 0.0
+5302               PI_Italie   PI    8784    8784 2020-01-01 01:00:00 2021-01-01             96             80               0                               0                 0.0
+5299                 PI_Ivry   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            356            287               0                               0                 0.0
+5456        PI_Lac_Superieur   PI    8784    8784 2020-01-01 01:00:00 2021-01-01             70             57               0                               0                 0.0
+5187           PI_Lafenestre   PI    8784    8784 2020-01-01 01:00:00 2021-01-01             69             62               0                               0                 0.0
+5333                PI_Lagny   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            125             62               0                               0                 0.0
+5341          PI_Langle_Cary   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           8784           8784               0                               0                 0.0
+5355          PI_Leon_Frapie   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            170             85               0                               0                 0.0
+5389                PI_Lilas   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            164             84               0                               0                 0.0
+5360        PI_Louis_Lumiere   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            371             83               0                               0                 0.0
+5202          PI_Louis_Vicat   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           8784           8784               0                               0                 0.0
+5425              PI_Maillot   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            192            159               0                               0                 0.0
+5356         PI_Menilmontant   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           8784            116               0                               0                 0.0
+5452              PI_Molitor   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           8784           8784               0                               0                 0.0
+5393           PI_Montmartre   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            259            208               0                               0                 0.0
+5332            PI_Montreuil   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           1752             60               0                               0                 0.0
+5185            PI_Montrouge   PI    8784    8784 2020-01-01 01:00:00 2021-01-01             86             62               0                               0                 0.0
+5455            PI_Mortemart   PI    8784    8784 2020-01-01 01:00:00 2021-01-01             99             62               0                               0                 0.0
+5436               PI_Muette   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            109             79               0                               0                 0.0
+5317              PI_Orleans   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            181            112               0                               0                 0.0
+5386               PI_Pantin   PI    8784    8784 2020-01-01 01:00:00 2021-01-01             78             72               0                               0                 0.0
+5207        PI_Parc_Expo_Est   PI    8784    8784 2020-01-01 01:00:00 2021-01-01             86             77               0                               0                 0.0
+5208      PI_Parc_Expo_Ouest   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            128            103               0                               0                 0.0
+5451         PI_Parc_Princes   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           8784             79               0                               0                 0.0
+5440                PI_Passy   PI    8784    8784 2020-01-01 01:00:00 2021-01-01             63             56               0                               0                 0.0
+5439         PI_Passy_Muette   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            305            191               0                               0                 0.0
+5205               PI_Plaine   PI    8784    8784 2020-01-01 01:00:00 2021-01-01             79             77               0                               0                 0.0
+5217        PI_Point_du_Jour   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           8784             70               0                               0                 0.0
+5395         PI_Poissonniers   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            180            164               0                               0                 0.0
+5346           PI_Pont_Amont   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            435            184               0                               0                 0.0
+5215            PI_Pont_Aval   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            213             62               0                               0                 0.0
+5310              PI_Poterne   PI    8784    8784 2020-01-01 01:00:00 2021-01-01             74             65               0                               0                 0.0
+5388       PI_Pre_St_Gervais   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            102             77               0                               0                 0.0
+5214            PI_Quai_Issy   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           2182             71               0                               0                 0.0
+5289            PI_Quai_Ivry   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            450             98               0                               0                 0.0
+5428                 PI_RN13   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           8784           8784               0                               0                 0.0
+5338              PI_Reuilly   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           1001             66               0                               0                 0.0
+5409              PI_Revolte   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            112            100               0                               0                 0.0
+5210               PI_Sevres   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           8784            127               0                               0                 0.0
+5450             PI_St_Cloud   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            313             96               0                               0                 0.0
+5413              PI_St_Ouen   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            130            106               0                               0                 0.0
+5421               PI_Ternes   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            224             84               0                               0                 0.0
+5382             PI_Villette   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            176            144               0                               0                 0.0
+5334            PI_Vincennes   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            130             91               0                               0                 0.0
+5381    PI_Zac_Aubervilliers   PI    8784    8784 2020-01-01 01:00:00 2021-01-01           2524           2506               0                               0                 0.0
+5385               PI_Zenith   PI    8784    8784 2020-01-01 01:00:00 2021-01-01            163            153               0                               0                 0.0
+
+--- Lignes par tronçon : résumé par sens ---
+      tronçons     min     max  moyenne  médiane
+sens                                            
+PE        85.0  8784.0  8784.0   8784.0   8784.0
+PI        82.0  8784.0  8784.0   8784.0   8784.0
+
+--- 10 tronçons les moins représentés ---
+                  libelle sens  lignes  heures               début        fin
+iu_ac                                                                        
+5443               PE_A13   PE    8784    8784 2020-01-01 01:00:00 2021-01-01
+5268        PE_A6B_Italie   PE    8784    8784 2020-01-01 01:00:00 2021-01-01
+5433     PE_Ambass_Russie   PE    8784    8784 2020-01-01 01:00:00 2021-01-01
+5405     PE_Andre_Brechet   PE    8784    8784 2020-01-01 01:00:00 2021-01-01
+5430      PE_Armenonville   PE    8784    8784 2020-01-01 01:00:00 2021-01-01
+5233   PE_Arts_et_Metiers   PE    8784    8784 2020-01-01 01:00:00 2021-01-01
+5414          PE_Asnieres   PE    8784    8784 2020-01-01 01:00:00 2021-01-01
+5369     PE_Aubervilliers   PE    8784    8784 2020-01-01 01:00:00 2021-01-01
+5444           PE_Auteuil   PE    8784    8784 2020-01-01 01:00:00 2021-01-01
+5351          PE_Bagnolet   PE    8784    8784 2020-01-01 01:00:00 2021-01-01
+
+====================================================================================================
+ANNÉE 2020 — 7. VARIABLES NUMÉRIQUES (PI/PE)
+====================================================================================================
+
+--- Variables numériques — lignes : toutes ---
+                          q PI         q PE      q PI+PE       k PI       k PE    k PI+PE
+lignes                  720288       746640      1466928     720288     746640    1466928
+disponibles             519640       498774      1018414     618435     618238    1236673
+manquantes (vide)       200648       247866       448514     101853     128402     230255
+% manquantes           27.86 %      33.20 %      30.58 %    14.14 %    17.20 %    15.70 %
+non numériques               0            0            0          0          0          0
+infinies                     0            0            0          0          0          0
+min                        0.0          0.0          0.0        0.0        0.0        0.0
+Q1                      1605.0       1628.0       1616.0       3.75        3.7       3.75
+médiane                 3550.0       3588.0       3568.0       9.15        8.9       9.05
+Q3                      5329.0       5449.0       5376.0      15.85       15.6       15.7
+max                     8815.0      11239.0      11239.0      84.65      82.25      84.65
+moyenne            3505.036252  3587.545359  3545.445553  11.929288  11.785332  11.857322
+écart-type         2064.741932  2139.942953  2102.311869  10.796996  10.912057  10.854904
+= 0                        485          308          793       3411       3007       6418
+< 0                          0            0            0          0          0          0
+> 100                        -            -            -          0          0          0
+
+--- Variables numériques — lignes : etat_barre=1 ---
+                          q PI         q PE      q PI+PE       k PI       k PE    k PI+PE
+lignes                  623288       624127      1247415     623288     624127    1247415
+disponibles             512854       493134      1005988     609682     610369    1220051
+manquantes (vide)       110434       130993       241427      13606      13758      27364
+% manquantes           17.72 %      20.99 %      19.35 %     2.18 %     2.20 %     2.19 %
+non numériques               0            0            0          0          0          0
+infinies                     0            0            0          0          0          0
+min                        0.0          0.0          0.0        0.0        0.0        0.0
+Q1                      1661.0       1675.0       1668.0        3.9       3.85       3.85
+médiane                 3605.0       3632.0       3619.0        9.3       9.05        9.2
+Q3                      5345.0       5469.0       5394.0       16.0       15.7      15.85
+max                     8815.0      11239.0      11239.0      84.65      82.25      84.65
+moyenne             3545.47216  3622.887957  3583.421282  12.082232  11.921093  12.001617
+écart-type         2045.537085  2123.704275  2084.579114  10.793153  10.911612  10.852872
+= 0                          4            5            9        316        355        671
+< 0                          0            0            0          0          0          0
+> 100                        -            -            -          0          0          0
+Quantiles EXACTS (calculés sur les effectifs exhaustifs de chaque valeur, interpolation linéaire identique à numpy.quantile). Écart-type d'échantillon (ddof=1).
+'manquantes (vide)' = cellule vide ; 'non numériques' = cellule non vide non convertible.
+
+====================================================================================================
+ANNÉE 2020 — 8. VARIABLES CATÉGORIELLES
+====================================================================================================
+
+--- etat_trafic — modalités observées ---
+  libellé documenté  toutes lignes % toutes   PI/PE  % PI/PE
+0           inconnu       12892154  44.37 %  230255  15.70 %
+1            fluide       14819577  51.00 %  902567  61.53 %
+2        pré-saturé         891150   3.07 %  230433  15.71 %
+3            saturé         336465   1.16 %   93843   6.40 %
+4            bloqué         118126   0.41 %    9830   0.67 %
+
+--- etat_barre — modalités observées ---
+  libellé documenté  toutes lignes % toutes    PI/PE  % PI/PE
+1            ouvert        3140425  10.81 %  1247415  85.04 %
+2             barré         352096   1.21 %    20473   1.40 %
+3          invalide       25564951  87.98 %   199040  13.57 %
+
+--- etat_barre × disponibilité de q et k (PI/PE) ---
+q dispo      False             True      All
+k dispo      False    True     True         
+etat_barre                                  
+1            27364  214063  1005988  1247415
+2             3851    4196    12426    20473
+3           199040       0        0   199040
+All         230255  218259  1018414  1466928
+Lignes ouvertes (etat_barre=1) : 1,247,415 (85.04 %) | q manquant : 241,427 (19.35 %) | k manquant : 27,364 (2.19 %)
+Tronçons PI/PE sans aucune ligne ouverte : ['5172', '5178', '5180', '5202', '5212', '5271', '5341', '5350', '5352', '5357', '5359', '5420', '5423', '5426', '5427', '5428', '5443', '5445', '5448', '5449', '5452', '5454', '5930']
+
+--- Tronçons sans aucune mesure de q sur leurs lignes ouvertes : 22 ---
+                libelle sens  lignes_ouvertes
+iu_ac                                        
+5170       PE_Quai_Issy   PE             8691
+5177          PE_Plaine   PE             8679
+5179        PE_Brancion   PE             8557
+5200        PI_Brancion   PI             8646
+5210          PI_Sevres   PI             8656
+5217   PI_Point_du_Jour   PI             8679
+5268      PE_A6B_Italie   PE             8651
+5300          PI_Choisy   PI             8672
+5339       PI_Charenton   PI             8665
+5347   PE_Louis_Lumiere   PE             8689
+5351        PE_Bagnolet   PE             8689
+5356    PI_Menilmontant   PI             8622
+5358              PI_A3   PI             8622
+5418      PE_Champerret   PE             8547
+5422          PE_Ternes   PE             8664
+5424         PE_Maillot   PE             8561
+5429    PI_Armenonville   PI             8536
+5442       PE_Mortemart   PE             8676
+5444         PE_Auteuil   PE             8676
+5447        PE_St_Cloud   PE             8695
+5451    PI_Parc_Princes   PI             8688
+5453         PI_Auteuil   PI             8688
+
+--- Tronçons sans aucune mesure de k sur leurs lignes ouvertes : 0 ---
+(aucun)
+
+--- k (classes de la notice) × etat_trafic (PI/PE, sans modification) ---
+etat_trafic            0       1       2      3     4      All
+k                                                             
+15≤k<30                0       0  230433      0     0   230433
+30≤k<50                0       0       0  93843     0    93843
+k non disponible  230255       0       0      0     0   230255
+k<15                   0  902567       0      0     0   902567
+k≥50                   0       0       0      0  9830     9830
+All               230255  902567  230433  93843  9830  1466928
+
+====================================================================================================
+ANNÉE 2020 — 9. CONTRÔLES DE QUALITÉ (PI/PE)
+====================================================================================================
+Lignes PI/PE : 1,466,928 | iu_ac manquant : 0 | t_1h vide : 0 | t_1h non parsable : 0
+
+--- Doublons sur (iu_ac, t_1h) — PI/PE, dans l'année ---
+Aucun doublon.
+
+--- Interruptions collectives ---
+Heures sans aucune ligne (tout le réseau) : 0
+Heures sans aucune ligne PI/PE : 0
+(aucun)
+Heures avec lignes PI/PE présentes mais aucun k disponible : 54
+              début                 fin  nombre
+2020-01-09 16:00:00 2020-01-09 16:00:00       1
+2020-01-12 07:00:00 2020-01-12 09:00:00       3
+2020-01-13 10:00:00 2020-01-13 11:00:00       2
+2020-01-16 12:00:00 2020-01-16 12:00:00       1
+2020-01-17 11:00:00 2020-01-17 12:00:00       2
+2020-01-27 16:00:00 2020-01-27 16:00:00       1
+2020-01-30 04:00:00 2020-01-30 04:00:00       1
+2020-02-24 15:00:00 2020-02-24 15:00:00       1
+2020-02-25 21:00:00 2020-02-25 21:00:00       1
+2020-03-03 12:00:00 2020-03-03 12:00:00       1
+2020-03-09 08:00:00 2020-03-09 08:00:00       1
+2020-03-09 20:00:00 2020-03-09 20:00:00       1
+2020-03-29 02:00:00 2020-03-29 03:00:00       2
+2020-04-07 15:00:00 2020-04-07 15:00:00       1
+2020-04-27 15:00:00 2020-04-27 15:00:00       1
+2020-04-28 12:00:00 2020-04-28 12:00:00       1
+2020-05-03 03:00:00 2020-05-03 03:00:00       1
+2020-05-19 14:00:00 2020-05-19 14:00:00       1
+2020-06-07 00:00:00 2020-06-07 00:00:00       1
+2020-06-10 23:00:00 2020-06-10 23:00:00       1
+2020-06-11 18:00:00 2020-06-11 18:00:00       1
+2020-07-06 10:00:00 2020-07-06 10:00:00       1
+2020-07-08 12:00:00 2020-07-08 13:00:00       2
+2020-07-09 13:00:00 2020-07-09 13:00:00       1
+2020-07-22 13:00:00 2020-07-22 13:00:00       1
+2020-07-24 10:00:00 2020-07-24 10:00:00       1
+2020-07-30 12:00:00 2020-07-30 12:00:00       1
+2020-08-10 12:00:00 2020-08-10 12:00:00       1
+2020-08-11 20:00:00 2020-08-11 20:00:00       1
+2020-08-12 13:00:00 2020-08-12 13:00:00       1
+2020-08-13 13:00:00 2020-08-13 13:00:00       1
+2020-08-16 04:00:00 2020-08-16 04:00:00       1
+2020-08-25 14:00:00 2020-08-25 14:00:00       1
+2020-08-31 14:00:00 2020-08-31 14:00:00       1
+2020-09-03 14:00:00 2020-09-03 14:00:00       1
+2020-09-28 13:00:00 2020-09-28 13:00:00       1
+2020-10-01 15:00:00 2020-10-01 15:00:00       1
+2020-10-02 15:00:00 2020-10-02 16:00:00       2
+2020-10-25 03:00:00 2020-10-25 03:00:00       1
+2020-10-29 12:00:00 2020-10-29 12:00:00       1
+2020-11-13 15:00:00 2020-11-13 15:00:00       1
+2020-11-17 17:00:00 2020-11-17 17:00:00       1
+2020-11-19 01:00:00 2020-11-19 01:00:00       1
+2020-12-11 16:00:00 2020-12-11 16:00:00       1
+2020-12-18 15:00:00 2020-12-18 15:00:00       1
+2020-12-18 18:00:00 2020-12-18 18:00:00       1
+2020-12-21 23:00:00 2020-12-21 23:00:00       1
+(Les interruptions individuelles figurent dans le tableau de couverture par tronçon.)
+
+--- Nœuds amont/aval : identifiants associés à plusieurs couples (iu_nd_amont, iu_nd_aval) ---
+Tronçons concernés : 0
+(aucun)

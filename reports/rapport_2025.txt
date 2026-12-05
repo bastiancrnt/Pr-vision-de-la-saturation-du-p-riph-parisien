@@ -1,0 +1,695 @@
+
+[2025] 63 fichiers détectés dans data\2025
+[2025] 1/63 trafic_capteurs_2025_W00_20250101_20250108.txt ... 554,736 lignes, 0 rejetées, 0.6 s
+[2025] 2/63 trafic_capteurs_2025_W01_20250108_20250115.txt ... 554,736 lignes, 0 rejetées, 0.9 s
+[2025] 3/63 trafic_capteurs_2025_W02_20250115_20250122.txt ... 554,736 lignes, 0 rejetées, 0.9 s
+[2025] 4/63 trafic_capteurs_2025_W03_20250122_20250129.txt ... 554,736 lignes, 0 rejetées, 0.7 s
+[2025] 5/63 trafic_capteurs_2025_W04_20250129_20250201.txt ... 237,744 lignes, 0 rejetées, 0.4 s
+[2025] 6/63 trafic_capteurs_2025_W04_20250201_20250205.txt ... 316,992 lignes, 0 rejetées, 0.6 s
+[2025] 7/63 trafic_capteurs_2025_W05_20250205_20250212.txt ... 554,736 lignes, 0 rejetées, 0.7 s
+[2025] 8/63 trafic_capteurs_2025_W06_20250212_20250219.txt ... 554,736 lignes, 0 rejetées, 0.6 s
+[2025] 9/63 trafic_capteurs_2025_W07_20250219_20250226.txt ... 554,736 lignes, 0 rejetées, 0.5 s
+[2025] 10/63 trafic_capteurs_2025_W08_20250226_20250301.txt ... 237,744 lignes, 0 rejetées, 0.3 s
+[2025] 11/63 trafic_capteurs_2025_W08_20250301_20250305.txt ... 316,992 lignes, 0 rejetées, 0.3 s
+[2025] 12/63 trafic_capteurs_2025_W09_20250305_20250312.txt ... 554,736 lignes, 0 rejetées, 0.5 s
+[2025] 13/63 trafic_capteurs_2025_W10_20250312_20250319.txt ... 554,736 lignes, 0 rejetées, 0.5 s
+[2025] 14/63 trafic_capteurs_2025_W11_20250319_20250326.txt ... 554,736 lignes, 0 rejetées, 0.5 s
+[2025] 15/63 trafic_capteurs_2025_W12_20250326_20250401.txt ... 475,488 lignes, 0 rejetées, 0.4 s
+[2025] 16/63 trafic_capteurs_2025_W13_20250401_20250402.txt ... 79,248 lignes, 0 rejetées, 0.1 s
+[2025] 17/63 trafic_capteurs_2025_W13_20250402_20250409.txt ... 554,736 lignes, 0 rejetées, 0.5 s
+[2025] 18/63 trafic_capteurs_2025_W14_20250409_20250416.txt ... 554,736 lignes, 0 rejetées, 0.5 s
+[2025] 19/63 trafic_capteurs_2025_W15_20250416_20250423.txt ... 554,736 lignes, 0 rejetées, 0.6 s
+[2025] 20/63 trafic_capteurs_2025_W16_20250423_20250430.txt ... 554,736 lignes, 0 rejetées, 0.8 s
+[2025] 21/63 trafic_capteurs_2025_W17_20250430_20250501.txt ... 79,248 lignes, 0 rejetées, 0.1 s
+[2025] 22/63 trafic_capteurs_2025_W17_20250501_20250507.txt ... 475,488 lignes, 0 rejetées, 0.6 s
+[2025] 23/63 trafic_capteurs_2025_W18_20250507_20250514.txt ... 554,736 lignes, 0 rejetées, 0.7 s
+[2025] 24/63 trafic_capteurs_2025_W19_20250514_20250521.txt ... 554,736 lignes, 0 rejetées, 0.6 s
+[2025] 25/63 trafic_capteurs_2025_W20_20250521_20250528.txt ... 554,736 lignes, 0 rejetées, 0.8 s
+[2025] 26/63 trafic_capteurs_2025_W21_20250528_20250601.txt ... 316,992 lignes, 0 rejetées, 0.5 s
+[2025] 27/63 trafic_capteurs_2025_W21_20250601_20250604.txt ... 237,744 lignes, 0 rejetées, 0.3 s
+[2025] 28/63 trafic_capteurs_2025_W22_20250604_20250611.txt ... 554,632 lignes, 0 rejetées, 0.6 s
+[2025] 29/63 trafic_capteurs_2025_W23_20250611_20250618.txt ... 554,568 lignes, 0 rejetées, 0.7 s
+[2025] 30/63 trafic_capteurs_2025_W24_20250618_20250625.txt ... 554,568 lignes, 0 rejetées, 0.6 s
+[2025] 31/63 trafic_capteurs_2025_W25_20250625_20250701.txt ... 475,344 lignes, 0 rejetées, 0.5 s
+[2025] 32/63 trafic_capteurs_2025_W26_20250701_20250702.txt ... 79,224 lignes, 0 rejetées, 0.1 s
+[2025] 33/63 trafic_capteurs_2025_W26_20250702_20250709.txt ... 554,568 lignes, 0 rejetées, 0.7 s
+[2025] 34/63 trafic_capteurs_2025_W27_20250709_20250716.txt ... 554,568 lignes, 0 rejetées, 0.7 s
+[2025] 35/63 trafic_capteurs_2025_W28_20250716_20250723.txt ... 554,568 lignes, 0 rejetées, 0.6 s
+[2025] 36/63 trafic_capteurs_2025_W29_20250723_20250730.txt ... 554,568 lignes, 0 rejetées, 0.6 s
+[2025] 37/63 trafic_capteurs_2025_W30_20250730_20250801.txt ... 158,448 lignes, 0 rejetées, 0.3 s
+[2025] 38/63 trafic_capteurs_2025_W30_20250801_20250806.txt ... 396,120 lignes, 0 rejetées, 0.9 s
+[2025] 39/63 trafic_capteurs_2025_W31_20250806_20250813.txt ... 554,568 lignes, 0 rejetées, 1.4 s
+[2025] 40/63 trafic_capteurs_2025_W32_20250813_20250820.txt ... 554,568 lignes, 0 rejetées, 1.2 s
+[2025] 41/63 trafic_capteurs_2025_W33_20250820_20250827.txt ... 554,568 lignes, 0 rejetées, 1.0 s
+[2025] 42/63 trafic_capteurs_2025_W34_20250827_20250901.txt ... 395,960 lignes, 0 rejetées, 0.6 s
+[2025] 43/63 trafic_capteurs_2025_W35_20250901_20250903.txt ... 158,352 lignes, 0 rejetées, 0.2 s
+[2025] 44/63 trafic_capteurs_2025_W35_20250903_20250910.txt ... 554,232 lignes, 0 rejetées, 0.6 s
+[2025] 45/63 trafic_capteurs_2025_W36_20250910_20250917.txt ... 554,232 lignes, 0 rejetées, 0.6 s
+[2025] 46/63 trafic_capteurs_2025_W37_20250917_20250924.txt ... 554,232 lignes, 0 rejetées, 0.6 s
+[2025] 47/63 trafic_capteurs_2025_W38_20250924_20251001.txt ... 554,232 lignes, 0 rejetées, 0.6 s
+[2025] 48/63 trafic_capteurs_2025_W39_20251001_20251008.txt ... 554,232 lignes, 0 rejetées, 0.7 s
+[2025] 49/63 trafic_capteurs_2025_W40_20251008_20251015.txt ... 554,201 lignes, 0 rejetées, 0.7 s
+[2025] 50/63 trafic_capteurs_2025_W41_20251015_20251022.txt ... 554,064 lignes, 0 rejetées, 0.7 s
+[2025] 51/63 trafic_capteurs_2025_W42_20251022_20251029.txt ... 554,064 lignes, 0 rejetées, 0.7 s
+[2025] 52/63 trafic_capteurs_2025_W43_20251029_20251101.txt ... 237,456 lignes, 0 rejetées, 0.3 s
+[2025] 53/63 trafic_capteurs_2025_W43_20251101_20251105.txt ... 316,608 lignes, 0 rejetées, 0.4 s
+[2025] 54/63 trafic_capteurs_2025_W44_20251105_20251112.txt ... 554,064 lignes, 0 rejetées, 0.6 s
+[2025] 55/63 trafic_capteurs_2025_W45_20251112_20251119.txt ... 554,064 lignes, 0 rejetées, 0.5 s
+[2025] 56/63 trafic_capteurs_2025_W46_20251119_20251126.txt ... 554,064 lignes, 0 rejetées, 0.6 s
+[2025] 57/63 trafic_capteurs_2025_W47_20251126_20251201.txt ... 395,760 lignes, 0 rejetées, 0.7 s
+[2025] 58/63 trafic_capteurs_2025_W48_20251201_20251203.txt ... 158,304 lignes, 0 rejetées, 0.3 s
+[2025] 59/63 trafic_capteurs_2025_W48_20251203_20251210.txt ... 554,064 lignes, 0 rejetées, 0.7 s
+[2025] 60/63 trafic_capteurs_2025_W49_20251210_20251217.txt ... 554,064 lignes, 0 rejetées, 0.6 s
+[2025] 61/63 trafic_capteurs_2025_W50_20251217_20251224.txt ... 554,064 lignes, 0 rejetées, 0.5 s
+[2025] 62/63 trafic_capteurs_2025_W51_20251224_20251231.txt ... 554,064 lignes, 0 rejetées, 0.6 s
+[2025] 63/63 trafic_capteurs_2025_W52_20251231_20260101.txt ... 79,152 lignes, 0 rejetées, 0.1 s
+
+====================================================================================================
+ANNÉE 2025 — 4. INFORMATIONS GÉNÉRALES
+====================================================================================================
+
+--- Fichiers ---
+                                       fichier    Mo       encodage  colonnes  lignes  rejetées  secondes erreur
+trafic_capteurs_2025_W00_20250101_20250108.txt 127.2 UTF-8 sans BOM        12  554736         0       0.6       
+trafic_capteurs_2025_W01_20250108_20250115.txt 127.2 UTF-8 sans BOM        12  554736         0       0.9       
+trafic_capteurs_2025_W02_20250115_20250122.txt 127.2 UTF-8 sans BOM        12  554736         0       0.9       
+trafic_capteurs_2025_W03_20250122_20250129.txt 127.3 UTF-8 sans BOM        12  554736         0       0.7       
+trafic_capteurs_2025_W04_20250129_20250201.txt  54.6 UTF-8 sans BOM        12  237744         0       0.4       
+trafic_capteurs_2025_W04_20250201_20250205.txt  72.7 UTF-8 sans BOM        12  316992         0       0.6       
+trafic_capteurs_2025_W05_20250205_20250212.txt 127.3 UTF-8 sans BOM        12  554736         0       0.7       
+trafic_capteurs_2025_W06_20250212_20250219.txt 127.3 UTF-8 sans BOM        12  554736         0       0.6       
+trafic_capteurs_2025_W07_20250219_20250226.txt 127.3 UTF-8 sans BOM        12  554736         0       0.5       
+trafic_capteurs_2025_W08_20250226_20250301.txt  54.6 UTF-8 sans BOM        12  237744         0       0.3       
+trafic_capteurs_2025_W08_20250301_20250305.txt  72.8 UTF-8 sans BOM        12  316992         0       0.3       
+trafic_capteurs_2025_W09_20250305_20250312.txt 127.2 UTF-8 sans BOM        12  554736         0       0.5       
+trafic_capteurs_2025_W10_20250312_20250319.txt 127.3 UTF-8 sans BOM        12  554736         0       0.5       
+trafic_capteurs_2025_W11_20250319_20250326.txt 127.4 UTF-8 sans BOM        12  554736         0       0.5       
+trafic_capteurs_2025_W12_20250326_20250401.txt 109.1 UTF-8 sans BOM        12  475488         0       0.4       
+trafic_capteurs_2025_W13_20250401_20250402.txt  18.2 UTF-8 sans BOM        12   79248         0       0.1       
+trafic_capteurs_2025_W13_20250402_20250409.txt 127.4 UTF-8 sans BOM        12  554736         0       0.5       
+trafic_capteurs_2025_W14_20250409_20250416.txt 127.4 UTF-8 sans BOM        12  554736         0       0.5       
+trafic_capteurs_2025_W15_20250416_20250423.txt 127.2 UTF-8 sans BOM        12  554736         0       0.6       
+trafic_capteurs_2025_W16_20250423_20250430.txt 127.4 UTF-8 sans BOM        12  554736         0       0.8       
+trafic_capteurs_2025_W17_20250430_20250501.txt  18.2 UTF-8 sans BOM        12   79248         0       0.1       
+trafic_capteurs_2025_W17_20250501_20250507.txt 109.2 UTF-8 sans BOM        12  475488         0       0.6       
+trafic_capteurs_2025_W18_20250507_20250514.txt 127.4 UTF-8 sans BOM        12  554736         0       0.7       
+trafic_capteurs_2025_W19_20250514_20250521.txt 127.3 UTF-8 sans BOM        12  554736         0       0.6       
+trafic_capteurs_2025_W20_20250521_20250528.txt 127.4 UTF-8 sans BOM        12  554736         0       0.8       
+trafic_capteurs_2025_W21_20250528_20250601.txt  72.8 UTF-8 sans BOM        12  316992         0       0.5       
+trafic_capteurs_2025_W21_20250601_20250604.txt  54.6 UTF-8 sans BOM        12  237744         0       0.3       
+trafic_capteurs_2025_W22_20250604_20250611.txt 127.3 UTF-8 sans BOM        12  554632         0       0.6       
+trafic_capteurs_2025_W23_20250611_20250618.txt 127.3 UTF-8 sans BOM        12  554568         0       0.7       
+trafic_capteurs_2025_W24_20250618_20250625.txt 127.2 UTF-8 sans BOM        12  554568         0       0.6       
+trafic_capteurs_2025_W25_20250625_20250701.txt 109.1 UTF-8 sans BOM        12  475344         0       0.5       
+trafic_capteurs_2025_W26_20250701_20250702.txt  18.2 UTF-8 sans BOM        12   79224         0       0.1       
+trafic_capteurs_2025_W26_20250702_20250709.txt 127.2 UTF-8 sans BOM        12  554568         0       0.7       
+trafic_capteurs_2025_W27_20250709_20250716.txt 127.3 UTF-8 sans BOM        12  554568         0       0.7       
+trafic_capteurs_2025_W28_20250716_20250723.txt 127.3 UTF-8 sans BOM        12  554568         0       0.6       
+trafic_capteurs_2025_W29_20250723_20250730.txt 127.4 UTF-8 sans BOM        12  554568         0       0.6       
+trafic_capteurs_2025_W30_20250730_20250801.txt  36.4 UTF-8 sans BOM        12  158448         0       0.3       
+trafic_capteurs_2025_W30_20250801_20250806.txt  91.0 UTF-8 sans BOM        12  396120         0       0.9       
+trafic_capteurs_2025_W31_20250806_20250813.txt 127.3 UTF-8 sans BOM        12  554568         0       1.4       
+trafic_capteurs_2025_W32_20250813_20250820.txt 127.3 UTF-8 sans BOM        12  554568         0       1.2       
+trafic_capteurs_2025_W33_20250820_20250827.txt 127.3 UTF-8 sans BOM        12  554568         0       1.0       
+trafic_capteurs_2025_W34_20250827_20250901.txt  90.9 UTF-8 sans BOM        12  395960         0       0.6       
+trafic_capteurs_2025_W35_20250901_20250903.txt  36.4 UTF-8 sans BOM        12  158352         0       0.2       
+trafic_capteurs_2025_W35_20250903_20250910.txt 127.3 UTF-8 sans BOM        12  554232         0       0.6       
+trafic_capteurs_2025_W36_20250910_20250917.txt 127.3 UTF-8 sans BOM        12  554232         0       0.6       
+trafic_capteurs_2025_W37_20250917_20250924.txt 127.3 UTF-8 sans BOM        12  554232         0       0.6       
+trafic_capteurs_2025_W38_20250924_20251001.txt 127.3 UTF-8 sans BOM        12  554232         0       0.6       
+trafic_capteurs_2025_W39_20251001_20251008.txt 127.3 UTF-8 sans BOM        12  554232         0       0.7       
+trafic_capteurs_2025_W40_20251008_20251015.txt 127.3 UTF-8 sans BOM        12  554201         0       0.7       
+trafic_capteurs_2025_W41_20251015_20251022.txt 127.2 UTF-8 sans BOM        12  554064         0       0.7       
+trafic_capteurs_2025_W42_20251022_20251029.txt 127.2 UTF-8 sans BOM        12  554064         0       0.7       
+trafic_capteurs_2025_W43_20251029_20251101.txt  54.5 UTF-8 sans BOM        12  237456         0       0.3       
+trafic_capteurs_2025_W43_20251101_20251105.txt  72.7 UTF-8 sans BOM        12  316608         0       0.4       
+trafic_capteurs_2025_W44_20251105_20251112.txt 127.2 UTF-8 sans BOM        12  554064         0       0.6       
+trafic_capteurs_2025_W45_20251112_20251119.txt 127.2 UTF-8 sans BOM        12  554064         0       0.5       
+trafic_capteurs_2025_W46_20251119_20251126.txt 127.2 UTF-8 sans BOM        12  554064         0       0.6       
+trafic_capteurs_2025_W47_20251126_20251201.txt  90.9 UTF-8 sans BOM        12  395760         0       0.7       
+trafic_capteurs_2025_W48_20251201_20251203.txt  36.3 UTF-8 sans BOM        12  158304         0       0.3       
+trafic_capteurs_2025_W48_20251203_20251210.txt 127.2 UTF-8 sans BOM        12  554064         0       0.7       
+trafic_capteurs_2025_W49_20251210_20251217.txt 127.3 UTF-8 sans BOM        12  554064         0       0.6       
+trafic_capteurs_2025_W50_20251217_20251224.txt 127.2 UTF-8 sans BOM        12  554064         0       0.5       
+trafic_capteurs_2025_W51_20251224_20251231.txt 127.2 UTF-8 sans BOM        12  554064         0       0.6       
+trafic_capteurs_2025_W52_20251231_20260101.txt  18.2 UTF-8 sans BOM        12   79152         0       0.1       
+Fichiers détectés : 63 | lus sans erreur : 63 | avec erreur : 0
+Taille totale : 6,959,454,330 octets (6.481 Gio)
+Lignes lues : 28,912,601 | lignes rejetées : 0
+
+--- Colonnes : présence, types observés (premier bloc de chaque fichier), valeurs manquantes ---
+                  fichiers avec la colonne types observés    lignes  manquants % manquants
+etat_barre                              63         entier  28912601          0      0.00 %
+etat_trafic                             63         entier  28912601          0      0.00 %
+iu_ac                                   63         entier  28912601          0      0.00 %
+k                                       63        décimal  28912601   13782332     47.67 %
+libelle                                 63          texte  28912601          0      0.00 %
+q                                       63        décimal  28912601   14399400     49.80 %
+t_1h                                    63     date-heure  28912601          0      0.00 %
+iu_nd_amont                             63         entier  28912601          0      0.00 %
+iu_nd_aval                              63         entier  28912601          0      0.00 %
+libelle_nd_amont                        63          texte  28912601          0      0.00 %
+libelle_nd_aval                         63          texte  28912601          0      0.00 %
+Colonnes géométriques présentes mais non chargées : ['dessin']
+Tronçons distincts (iu_ac, toutes lignes) : 3,302
+
+====================================================================================================
+ANNÉE 2025 — 5. COUVERTURE TEMPORELLE (toutes lignes)
+====================================================================================================
+
+--- Formats d'horodatage (chiffres remplacés par 9) et offsets ---
+                       lignes
+motif                        
+9999-99-99 99:99:99  28912601
+                  lignes
+offset                  
+<aucun offset>  28912601
+Horodatages vides : 0 | non parsables : 0 lignes (0 valeurs distinctes)
+Convention : heure murale telle qu'écrite (offset éventuel retiré, aucun fuseau attribué).
+Min : 2025-01-01 01:00:00 | Max : 2026-01-01 00:00:00
+Jours distincts : 366 | horodatages distincts : 8,760
+Lignes dont l'année de comptage ≠ dossier 2025 : 3,298
+      lignes
+ts          
+2026    3298
+
+--- Lignes et tronçons distincts par mois (toutes lignes) ---
+          lignes  tronçons distincts
+ts                                  
+2025-01  2453386                3302
+2025-02  2218944                3302
+2025-03  2456688                3302
+2025-04  2377440                3302
+2025-05  2456688                3302
+2025-06  2376857                3302
+2025-07  2455944                3301
+2025-08  2455786                3301
+2025-09  2375280                3299
+2025-10  2454018                3299
+2025-11  2374560                3298
+2025-12  2453712                3298
+2026-01     3298                3298
+
+--- Lignes par jour ---
+min 3,298 | max 79,248 | moyenne 78,996.2 | médiane 79,224.0
+10 jours les moins représentés :
+            lignes
+ts                
+2026-01-01    3298
+2025-01-01   75946
+2025-10-14   79152
+2025-10-15   79152
+2025-10-16   79152
+2025-10-17   79152
+2025-10-18   79152
+2025-10-19   79152
+2025-10-20   79152
+2025-10-21   79152
+
+--- Jours entièrement absents (calendrier 2025) : 0 ---
+(aucun)
+
+--- Heures manquantes entre min et max observés : 0 (intervalles) ---
+(aucun)
+Horodatages hors grille horaire pleine (minutes/secondes ≠ 0) : 0
+
+--- Bornes temporelles par fichier et chevauchements ---
+                                       fichier                 min        max  horodatages
+trafic_capteurs_2025_W00_20250101_20250108.txt 2025-01-01 01:00:00 2025-01-08          168
+trafic_capteurs_2025_W01_20250108_20250115.txt 2025-01-08 01:00:00 2025-01-15          168
+trafic_capteurs_2025_W02_20250115_20250122.txt 2025-01-15 01:00:00 2025-01-22          168
+trafic_capteurs_2025_W03_20250122_20250129.txt 2025-01-22 01:00:00 2025-01-29          168
+trafic_capteurs_2025_W04_20250129_20250201.txt 2025-01-29 01:00:00 2025-02-01           72
+trafic_capteurs_2025_W04_20250201_20250205.txt 2025-02-01 01:00:00 2025-02-05           96
+trafic_capteurs_2025_W05_20250205_20250212.txt 2025-02-05 01:00:00 2025-02-12          168
+trafic_capteurs_2025_W06_20250212_20250219.txt 2025-02-12 01:00:00 2025-02-19          168
+trafic_capteurs_2025_W07_20250219_20250226.txt 2025-02-19 01:00:00 2025-02-26          168
+trafic_capteurs_2025_W08_20250226_20250301.txt 2025-02-26 01:00:00 2025-03-01           72
+trafic_capteurs_2025_W08_20250301_20250305.txt 2025-03-01 01:00:00 2025-03-05           96
+trafic_capteurs_2025_W09_20250305_20250312.txt 2025-03-05 01:00:00 2025-03-12          168
+trafic_capteurs_2025_W10_20250312_20250319.txt 2025-03-12 01:00:00 2025-03-19          168
+trafic_capteurs_2025_W11_20250319_20250326.txt 2025-03-19 01:00:00 2025-03-26          168
+trafic_capteurs_2025_W12_20250326_20250401.txt 2025-03-26 01:00:00 2025-04-01          144
+trafic_capteurs_2025_W13_20250401_20250402.txt 2025-04-01 01:00:00 2025-04-02           24
+trafic_capteurs_2025_W13_20250402_20250409.txt 2025-04-02 01:00:00 2025-04-09          168
+trafic_capteurs_2025_W14_20250409_20250416.txt 2025-04-09 01:00:00 2025-04-16          168
+trafic_capteurs_2025_W15_20250416_20250423.txt 2025-04-16 01:00:00 2025-04-23          168
+trafic_capteurs_2025_W16_20250423_20250430.txt 2025-04-23 01:00:00 2025-04-30          168
+trafic_capteurs_2025_W17_20250430_20250501.txt 2025-04-30 01:00:00 2025-05-01           24
+trafic_capteurs_2025_W17_20250501_20250507.txt 2025-05-01 01:00:00 2025-05-07          144
+trafic_capteurs_2025_W18_20250507_20250514.txt 2025-05-07 01:00:00 2025-05-14          168
+trafic_capteurs_2025_W19_20250514_20250521.txt 2025-05-14 01:00:00 2025-05-21          168
+trafic_capteurs_2025_W20_20250521_20250528.txt 2025-05-21 01:00:00 2025-05-28          168
+trafic_capteurs_2025_W21_20250528_20250601.txt 2025-05-28 01:00:00 2025-06-01           96
+trafic_capteurs_2025_W21_20250601_20250604.txt 2025-06-01 01:00:00 2025-06-04           72
+trafic_capteurs_2025_W22_20250604_20250611.txt 2025-06-04 01:00:00 2025-06-11          168
+trafic_capteurs_2025_W23_20250611_20250618.txt 2025-06-11 01:00:00 2025-06-18          168
+trafic_capteurs_2025_W24_20250618_20250625.txt 2025-06-18 01:00:00 2025-06-25          168
+trafic_capteurs_2025_W25_20250625_20250701.txt 2025-06-25 01:00:00 2025-07-01          144
+trafic_capteurs_2025_W26_20250701_20250702.txt 2025-07-01 01:00:00 2025-07-02           24
+trafic_capteurs_2025_W26_20250702_20250709.txt 2025-07-02 01:00:00 2025-07-09          168
+trafic_capteurs_2025_W27_20250709_20250716.txt 2025-07-09 01:00:00 2025-07-16          168
+trafic_capteurs_2025_W28_20250716_20250723.txt 2025-07-16 01:00:00 2025-07-23          168
+trafic_capteurs_2025_W29_20250723_20250730.txt 2025-07-23 01:00:00 2025-07-30          168
+trafic_capteurs_2025_W30_20250730_20250801.txt 2025-07-30 01:00:00 2025-08-01           48
+trafic_capteurs_2025_W30_20250801_20250806.txt 2025-08-01 01:00:00 2025-08-06          120
+trafic_capteurs_2025_W31_20250806_20250813.txt 2025-08-06 01:00:00 2025-08-13          168
+trafic_capteurs_2025_W32_20250813_20250820.txt 2025-08-13 01:00:00 2025-08-20          168
+trafic_capteurs_2025_W33_20250820_20250827.txt 2025-08-20 01:00:00 2025-08-27          168
+trafic_capteurs_2025_W34_20250827_20250901.txt 2025-08-27 01:00:00 2025-09-01          120
+trafic_capteurs_2025_W35_20250901_20250903.txt 2025-09-01 01:00:00 2025-09-03           48
+trafic_capteurs_2025_W35_20250903_20250910.txt 2025-09-03 01:00:00 2025-09-10          168
+trafic_capteurs_2025_W36_20250910_20250917.txt 2025-09-10 01:00:00 2025-09-17          168
+trafic_capteurs_2025_W37_20250917_20250924.txt 2025-09-17 01:00:00 2025-09-24          168
+trafic_capteurs_2025_W38_20250924_20251001.txt 2025-09-24 01:00:00 2025-10-01          168
+trafic_capteurs_2025_W39_20251001_20251008.txt 2025-10-01 01:00:00 2025-10-08          168
+trafic_capteurs_2025_W40_20251008_20251015.txt 2025-10-08 01:00:00 2025-10-15          168
+trafic_capteurs_2025_W41_20251015_20251022.txt 2025-10-15 01:00:00 2025-10-22          168
+trafic_capteurs_2025_W42_20251022_20251029.txt 2025-10-22 01:00:00 2025-10-29          168
+trafic_capteurs_2025_W43_20251029_20251101.txt 2025-10-29 01:00:00 2025-11-01           72
+trafic_capteurs_2025_W43_20251101_20251105.txt 2025-11-01 01:00:00 2025-11-05           96
+trafic_capteurs_2025_W44_20251105_20251112.txt 2025-11-05 01:00:00 2025-11-12          168
+trafic_capteurs_2025_W45_20251112_20251119.txt 2025-11-12 01:00:00 2025-11-19          168
+trafic_capteurs_2025_W46_20251119_20251126.txt 2025-11-19 01:00:00 2025-11-26          168
+trafic_capteurs_2025_W47_20251126_20251201.txt 2025-11-26 01:00:00 2025-12-01          120
+trafic_capteurs_2025_W48_20251201_20251203.txt 2025-12-01 01:00:00 2025-12-03           48
+trafic_capteurs_2025_W48_20251203_20251210.txt 2025-12-03 01:00:00 2025-12-10          168
+trafic_capteurs_2025_W49_20251210_20251217.txt 2025-12-10 01:00:00 2025-12-17          168
+trafic_capteurs_2025_W50_20251217_20251224.txt 2025-12-17 01:00:00 2025-12-24          168
+trafic_capteurs_2025_W51_20251224_20251231.txt 2025-12-24 01:00:00 2025-12-31          168
+trafic_capteurs_2025_W52_20251231_20260101.txt 2025-12-31 01:00:00 2026-01-01           24
+Paires de fichiers consécutifs qui se chevauchent : 0
+Horodatages présents dans plusieurs fichiers : 0
+
+--- Changements d'heure (dernier dimanche de mars / octobre), heures 00:00 à 05:00 ---
+         horodatage  lignes (toutes)  lignes PI/PE  clés PI/PE dupliquées
+2025-03-30 00:00:00             3302           167                      0
+2025-03-30 01:00:00             3302           167                      0
+2025-03-30 02:00:00             3302           167                      0
+2025-03-30 03:00:00             3302           167                      0
+2025-03-30 04:00:00             3302           167                      0
+2025-03-30 05:00:00             3302           167                      0
+2025-10-26 00:00:00             3298           167                      0
+2025-10-26 01:00:00             3298           167                      0
+2025-10-26 02:00:00             3298           167                      0
+2025-10-26 03:00:00             3298           167                      0
+2025-10-26 04:00:00             3298           167                      0
+2025-10-26 05:00:00             3298           167                      0
+
+====================================================================================================
+ANNÉE 2025 — 6. PÉRIPHÉRIQUE PI_/PE_
+====================================================================================================
+    lignes  tronçons distincts  référence actuelle
+PE  744600                  85                  85
+PI  718320                  82                  82
+PI vs arcs.csv : absents = aucun ; supplémentaires = aucun
+PE vs arcs.csv : absents = aucun ; supplémentaires = aucun
+
+--- Tronçons présents par mois et par sens ---
+sens     PE  PI
+ts             
+2025-01  85  82
+2025-02  85  82
+2025-03  85  82
+2025-04  85  82
+2025-05  85  82
+2025-06  85  82
+2025-07  85  82
+2025-08  85  82
+2025-09  85  82
+2025-10  85  82
+2025-11  85  82
+2025-12  85  82
+2026-01  85  82
+
+--- Associations identifiant / libellé / sens ---
+Identifiants à plusieurs libellés : 0
+(aucun)
+Libellés à plusieurs identifiants : 0
+(aucun)
+Identifiants changeant de sens : 0
+(aucun)
+
+--- Couverture individuelle par tronçon (grille horaire de l'année : 8760 heures) ---
+heures_absentes = heures de la grille sans aucune ligne ; lignes_sans_q/k = lignes présentes mais sans mesure ; trous mesurés sur heures absentes, bornes de grille incluses.
+                     libelle sens  lignes  heures               début        fin  lignes_sans_q  lignes_sans_k  trous internes  heures_absentes (grille année)  plus long trou (h)
+iu_ac                                                                                                                                                                             
+5443                  PE_A13   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           8760               0                               0                 0.0
+5268           PE_A6B_Italie   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760            240               0                               0                 0.0
+5433        PE_Ambass_Russie   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            441            419               0                               0                 0.0
+5405        PE_Andre_Brechet   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            199            193               0                               0                 0.0
+5430         PE_Armenonville   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            258            204               0                               0                 0.0
+5233      PE_Arts_et_Metiers   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            200            186               0                               0                 0.0
+5414             PE_Asnieres   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            516            242               0                               0                 0.0
+5369        PE_Aubervilliers   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            406            373               0                               0                 0.0
+5444              PE_Auteuil   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           6767               0                               0                 0.0
+5351             PE_Bagnolet   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760            205               0                               0                 0.0
+5406          PE_Batignolles   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            213            208               0                               0                 0.0
+5322                PE_Bercy   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           1023            191               0                               0                 0.0
+5179             PE_Brancion   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760            249               0                               0                 0.0
+5350           PE_Cartellier   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           8760               0                               0                 0.0
+5418           PE_Champerret   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           1467               0                               0                 0.0
+5375         PE_Chapelle_Est   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            223            184               0                               0                 0.0
+5376       PE_Chapelle_Ouest   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            496            189               0                               0                 0.0
+5324            PE_Charenton   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           2774           2719               0                               0                 0.0
+5370      PE_Charles_Hermite   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           1088            369               0                               0                 0.0
+5273        PE_Charles_Leroy   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           1365            309               0                               0                 0.0
+5182            PE_Chatillon   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            238            177               0                               0                 0.0
+5363             PE_Chaumont   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            208            174               0                               0                 0.0
+5275               PE_Choisy   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            274            242               0                               0                 0.0
+5236   PE_Cite_Universitaire   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            307            188               0                               0                 0.0
+5407               PE_Clichy   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            193            183               0                               0                 0.0
+5391         PE_Clignancourt   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           1498            309               0                               0                 0.0
+5366              PE_Cloture   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            238            180               0                               0                 0.0
+5416           PE_Courcelles   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            271            265               0                               0                 0.0
+5328           PE_Courteline   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            186            176               0                               0                 0.0
+5431             PE_Dauphine   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            363            192               0                               0                 0.0
+5326                PE_Doree   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            242            175               0                               0                 0.0
+5427      PE_General_Anselin   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           8760               0                               0                 0.0
+5264             PE_Gentilly   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            270            180               0                               0                 0.0
+5448       PE_Georges_Lafont   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           8760               0                               0                 0.0
+5327               PE_Guyane   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            245            180               0                               0                 0.0
+5279              PE_Haubans   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           1439            200               0                               0                 0.0
+5172             PE_Heliport   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           8760               0                               0                 0.0
+5352                PE_Ibsen   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           8760               0                               0                 0.0
+5271               PE_Italie   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           8760               0                               0                 0.0
+5277                 PE_Ivry   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            412            240               0                               0                 0.0
+5441        PE_Lac_Superieur   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            305            275               0                               0                 0.0
+5181           PE_Lafenestre   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            208            173               0                               0                 0.0
+5330                PE_Lagny   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            692            192               0                               0                 0.0
+5354          PE_Leon_Frapie   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            257            187               0                               0                 0.0
+5361                PE_Lilas   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            740            181               0                               0                 0.0
+5347        PE_Louis_Lumiere   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760            178               0                               0                 0.0
+5178          PE_Louis_Vicat   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           8760               0                               0                 0.0
+5424              PE_Maillot   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760            228               0                               0                 0.0
+5426         PE_Maillot_Bois   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           8760               0                               0                 0.0
+5353         PE_Menilmontant   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            248            240               0                               0                 0.0
+5445              PE_Molitor   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           8760               0                               0                 0.0
+5392           PE_Montmartre   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            388            355               0                               0                 0.0
+5331            PE_Montreuil   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           1911           1866               0                               0                 0.0
+5183            PE_Montrouge   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            331            307               0                               0                 0.0
+5442            PE_Mortemart   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760            336               0                               0                 0.0
+5435               PE_Muette   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            396            392               0                               0                 0.0
+5437         PE_Muette_Passy   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            719            703               0                               0                 0.0
+5232              PE_Orleans   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            562            545               0                               0                 0.0
+5364               PE_Pantin   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            191            174               0                               0                 0.0
+5176        PE_Parc_Expo_Est   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            353            242               0                               0                 0.0
+5175      PE_Parc_Expo_Ouest   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            476            305               0                               0                 0.0
+5446         PE_Parc_Princes   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           4352           4340               0                               0                 0.0
+5438                PE_Passy   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            725            701               0                               0                 0.0
+5177               PE_Plaine   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760            242               0                               0                 0.0
+5184        PE_Point_du_Jour   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           1810           1793               0                               0                 0.0
+5390         PE_Poissonniers   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            208            193               0                               0                 0.0
+5319           PE_Pont_Amont   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           1164            188               0                               0                 0.0
+5169            PE_Pont_aval   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            522            182               0                               0                 0.0
+5266              PE_Poterne   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            204            178               0                               0                 0.0
+5362       PE_Pre_St_Gervais   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            228            204               0                               0                 0.0
+5170            PE_Quai_Issy   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760            304               0                               0                 0.0
+5282            PE_Quai_Ivry   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            312            256               0                               0                 0.0
+5423                 PE_RN13   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           8760               0                               0                 0.0
+5325              PE_Reuilly   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            779            177               0                               0                 0.0
+5408              PE_Revolte   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            181            170               0                               0                 0.0
+5173               PE_Sevres   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            620            440               0                               0                 0.0
+5447             PE_St_Cloud   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           4359               0                               0                 0.0
+5404              PE_St_Ouen   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            208            193               0                               0                 0.0
+5422               PE_Ternes   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760            312               0                               0                 0.0
+5180               PE_Vanves   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           8760               0                               0                 0.0
+5367             PE_Villette   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            228            189               0                               0                 0.0
+5420             PE_Villiers   PE    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           8760               0                               0                 0.0
+5329            PE_Vincennes   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            826            808               0                               0                 0.0
+5368      PE_Zac_Aubervillie   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            250            249               0                               0                 0.0
+5365               PE_Zenith   PE    8760    8760 2025-01-01 01:00:00 2026-01-01            186            174               0                               0                 0.0
+5454                  PI_A13   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           8760               0                               0                 0.0
+5358                   PI_A3   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           8760            205               0                               0                 0.0
+5301                  PI_A6B   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            937            314               0                               0                 0.0
+5434        PI_Ambass_Russie   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            452            418               0                               0                 0.0
+5412        PI_Andre_Brechet   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            260            199               0                               0                 0.0
+5429         PI_Armenonville   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           8760            206               0                               0                 0.0
+5315         PI_Arts_Metiers   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            417            187               0                               0                 0.0
+5415             PI_Asnieres   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            534            247               0                               0                 0.0
+5380        PI_Aubervilliers   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            383            372               0                               0                 0.0
+5453              PI_Auteuil   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           6767               0                               0                 0.0
+5411          PI_Batignolles   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            246            208               0                               0                 0.0
+5343                PI_Bercy   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            573            190               0                               0                 0.0
+5200             PI_Brancion   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           8760            177               0                               0                 0.0
+5359           PI_Cartellier   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           8760               0                               0                 0.0
+5419           PI_Champerret   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           1511           1470               0                               0                 0.0
+5378         PI_Chapelle_Est   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            186            182               0                               0                 0.0
+5377       PI_Chapelle_Ouest   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            301            188               0                               0                 0.0
+5339            PI_Charenton   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           2719               0                               0                 0.0
+5379      PI_Charles_Hermite   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            422            369               0                               0                 0.0
+5186            PI_Chatillon   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            355            177               0                               0                 0.0
+5387             PI_Chaumont   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            195            175               0                               0                 0.0
+5300               PI_Choisy   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           8760            242               0                               0                 0.0
+5930        PI_Choisy-Italie   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           8760               0                               0                 0.0
+5314               PI_Cite_U   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            203            189               0                               0                 0.0
+5410               PI_Clichy   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            230            186               0                               0                 0.0
+5394         PI_Clignancourt   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            320            303               0                               0                 0.0
+5384              PI_Cloture   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            199            180               0                               0                 0.0
+5417           PI_Courcelles   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            295            268               0                               0                 0.0
+5335           PI_Courteline   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            249            176               0                               0                 0.0
+5432             PI_Dauphine   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            206            192               0                               0                 0.0
+5337                PI_Doree   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            220            174               0                               0                 0.0
+5312             PI_Gentilly   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            228            179               0                               0                 0.0
+5449       PI_Georges_Lafont   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           8760               0                               0                 0.0
+5336               PI_Guyane   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            224            181               0                               0                 0.0
+5298              PI_Haubans   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           1048            199               0                               0                 0.0
+5212             PI_Heliport   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           8760               0                               0                 0.0
+5357                PI_Ibsen   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           8760               0                               0                 0.0
+5302               PI_Italie   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            536            238               0                               0                 0.0
+5299                 PI_Ivry   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            314            240               0                               0                 0.0
+5456        PI_Lac_Superieur   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            314            278               0                               0                 0.0
+5187           PI_Lafenestre   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            200            175               0                               0                 0.0
+5333                PI_Lagny   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            237            192               0                               0                 0.0
+5341          PI_Langle_Cary   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           8760               0                               0                 0.0
+5355          PI_Leon_Frapie   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            262            179               0                               0                 0.0
+5389                PI_Lilas   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            190            179               0                               0                 0.0
+5360        PI_Louis_Lumiere   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            956            178               0                               0                 0.0
+5202          PI_Louis_Vicat   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           8760               0                               0                 0.0
+5425              PI_Maillot   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            244            230               0                               0                 0.0
+5356         PI_Menilmontant   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           8760            239               0                               0                 0.0
+5452              PI_Molitor   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           8760               0                               0                 0.0
+5393           PI_Montmartre   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            381            360               0                               0                 0.0
+5332            PI_Montreuil   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           1877            176               0                               0                 0.0
+5185            PI_Montrouge   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            317            307               0                               0                 0.0
+5455            PI_Mortemart   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            379            339               0                               0                 0.0
+5436               PI_Muette   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            407            392               0                               0                 0.0
+5317              PI_Orleans   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            790            545               0                               0                 0.0
+5386               PI_Pantin   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            196            175               0                               0                 0.0
+5207        PI_Parc_Expo_Est   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            250            240               0                               0                 0.0
+5208      PI_Parc_Expo_Ouest   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            312            304               0                               0                 0.0
+5451         PI_Parc_Princes   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           4340               0                               0                 0.0
+5440                PI_Passy   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            719            703               0                               0                 0.0
+5439         PI_Passy_Muette   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            735            703               0                               0                 0.0
+5205               PI_Plaine   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            251            243               0                               0                 0.0
+5217        PI_Point_du_Jour   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           1793               0                               0                 0.0
+5395         PI_Poissonniers   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            235            194               0                               0                 0.0
+5346           PI_Pont_Amont   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           1701            207               0                               0                 0.0
+5215            PI_Pont_Aval   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            290            182               0                               0                 0.0
+5310              PI_Poterne   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            184            177               0                               0                 0.0
+5388       PI_Pre_St_Gervais   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            227            204               0                               0                 0.0
+5214            PI_Quai_Issy   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            322            304               0                               0                 0.0
+5289            PI_Quai_Ivry   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            604            256               0                               0                 0.0
+5428                 PI_RN13   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           8760           8760               0                               0                 0.0
+5338              PI_Reuilly   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            699            176               0                               0                 0.0
+5409              PI_Revolte   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            194            173               0                               0                 0.0
+5210               PI_Sevres   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           8760            439               0                               0                 0.0
+5450             PI_St_Cloud   PI    8760    8760 2025-01-01 01:00:00 2026-01-01           4433           4358               0                               0                 0.0
+5413              PI_St_Ouen   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            225            199               0                               0                 0.0
+5421               PI_Ternes   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            335            311               0                               0                 0.0
+5382             PI_Villette   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            192            183               0                               0                 0.0
+5334            PI_Vincennes   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            869            808               0                               0                 0.0
+5381    PI_Zac_Aubervilliers   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            273            249               0                               0                 0.0
+5385               PI_Zenith   PI    8760    8760 2025-01-01 01:00:00 2026-01-01            187            174               0                               0                 0.0
+
+--- Lignes par tronçon : résumé par sens ---
+      tronçons     min     max  moyenne  médiane
+sens                                            
+PE        85.0  8760.0  8760.0   8760.0   8760.0
+PI        82.0  8760.0  8760.0   8760.0   8760.0
+
+--- 10 tronçons les moins représentés ---
+                  libelle sens  lignes  heures               début        fin
+iu_ac                                                                        
+5443               PE_A13   PE    8760    8760 2025-01-01 01:00:00 2026-01-01
+5268        PE_A6B_Italie   PE    8760    8760 2025-01-01 01:00:00 2026-01-01
+5433     PE_Ambass_Russie   PE    8760    8760 2025-01-01 01:00:00 2026-01-01
+5405     PE_Andre_Brechet   PE    8760    8760 2025-01-01 01:00:00 2026-01-01
+5430      PE_Armenonville   PE    8760    8760 2025-01-01 01:00:00 2026-01-01
+5233   PE_Arts_et_Metiers   PE    8760    8760 2025-01-01 01:00:00 2026-01-01
+5414          PE_Asnieres   PE    8760    8760 2025-01-01 01:00:00 2026-01-01
+5369     PE_Aubervilliers   PE    8760    8760 2025-01-01 01:00:00 2026-01-01
+5444           PE_Auteuil   PE    8760    8760 2025-01-01 01:00:00 2026-01-01
+5351          PE_Bagnolet   PE    8760    8760 2025-01-01 01:00:00 2026-01-01
+
+====================================================================================================
+ANNÉE 2025 — 7. VARIABLES NUMÉRIQUES (PI/PE)
+====================================================================================================
+
+--- Variables numériques — lignes : toutes ---
+                          q PI         q PE      q PI+PE       k PI       k PE    k PI+PE
+lignes                  718320       744600      1462920     718320     744600    1462920
+disponibles             512089       489434      1001523     592139     590414    1182553
+manquantes (vide)       206231       255166       461397     126181     154186     280367
+% manquantes           28.71 %      34.27 %      31.54 %    17.57 %    20.71 %    19.16 %
+non numériques               0            0            0          0          0          0
+infinies                     0            0            0          0          0          0
+min                        0.0          0.0          0.0        0.0        0.0        0.0
+Q1                      2269.0       2362.0       2312.0       7.05        7.2        7.1
+médiane                 3732.0       3907.0       3821.0       12.4      12.95       12.7
+Q3                      4894.0       5231.0       5047.0       19.9      19.65      19.75
+max                     8038.0       8143.0       8143.0       85.2       82.4       85.2
+moyenne            3563.542113  3745.497044  3652.461618   15.05935  15.043749  15.051561
+écart-type         1628.633741  1721.503679  1677.129191  10.909742  10.709706  10.810331
+= 0                        504          360          864       3649       3043       6692
+< 0                          0            0            0          0          0          0
+> 100                        -            -            -          0          0          0
+
+--- Variables numériques — lignes : etat_barre=1 ---
+                          q PI         q PE      q PI+PE       k PI       k PE    k PI+PE
+lignes                  611604       612692      1224296     611604     612692    1224296
+disponibles             504040       482638       986678     582067     581430    1163497
+manquantes (vide)       107564       130054       237618      29537      31262      60799
+% manquantes           17.59 %      21.23 %      19.41 %     4.83 %     5.10 %     4.97 %
+non numériques               0            0            0          0          0          0
+infinies                     0            0            0          0          0          0
+min                        0.0          0.0          0.0        0.0        0.0        0.0
+Q1                      2340.0       2431.0       2383.0       7.35        7.5        7.4
+médiane                 3777.0       3944.0       3862.0       12.6      13.15      12.85
+Q3                      4909.0       5245.0       5065.0      20.15      19.75      19.95
+max                     8038.0       8143.0       8143.0       85.2       82.4       85.2
+moyenne            3614.390189  3792.788529  3701.654543  15.296899  15.254751  15.275837
+écart-type          1588.05673  1684.114967  1638.177278  10.845974  10.648357   10.74769
+= 0                          5           16           21         22        127        149
+< 0                          0            0            0          0          0          0
+> 100                        -            -            -          0          0          0
+Quantiles EXACTS (calculés sur les effectifs exhaustifs de chaque valeur, interpolation linéaire identique à numpy.quantile). Écart-type d'échantillon (ddof=1).
+'manquantes (vide)' = cellule vide ; 'non numériques' = cellule non vide non convertible.
+
+====================================================================================================
+ANNÉE 2025 — 8. VARIABLES CATÉGORIELLES
+====================================================================================================
+
+--- etat_trafic — modalités observées ---
+  libellé documenté  toutes lignes % toutes   PI/PE  % PI/PE
+0           inconnu       13782332  47.67 %  280367  19.16 %
+1            fluide       13211526  45.69 %  705244  48.21 %
+2        pré-saturé        1246707   4.31 %  348411  23.82 %
+3            saturé         487412   1.69 %  119534   8.17 %
+4            bloqué         184624   0.64 %    9364   0.64 %
+
+--- etat_barre — modalités observées ---
+  libellé documenté  toutes lignes % toutes    PI/PE  % PI/PE
+1            ouvert        3077739  10.64 %  1224296  83.69 %
+2             barré         516258   1.79 %    23682   1.62 %
+3          invalide       25318604  87.57 %   214942  14.69 %
+
+--- etat_barre × disponibilité de q et k (PI/PE) ---
+q dispo      False             True      All
+k dispo      False    True     True         
+etat_barre                                  
+1            60799  176819   986678  1224296
+2             4626    4211    14845    23682
+3           214942       0        0   214942
+All         280367  181030  1001523  1462920
+Lignes ouvertes (etat_barre=1) : 1,224,296 (83.69 %) | q manquant : 237,618 (19.41 %) | k manquant : 60,799 (4.97 %)
+Tronçons PI/PE sans aucune ligne ouverte : ['5172', '5178', '5180', '5202', '5212', '5271', '5341', '5350', '5352', '5357', '5359', '5420', '5423', '5426', '5427', '5428', '5443', '5445', '5448', '5449', '5452', '5454', '5930']
+
+--- Tronçons sans aucune mesure de q sur leurs lignes ouvertes : 22 ---
+                libelle sens  lignes_ouvertes
+iu_ac                                        
+5170       PE_Quai_Issy   PE             8549
+5177          PE_Plaine   PE             8512
+5179        PE_Brancion   PE             8379
+5200        PI_Brancion   PI             8424
+5210          PI_Sevres   PI             8444
+5217   PI_Point_du_Jour   PI             8516
+5268      PE_A6B_Italie   PE             8523
+5300          PI_Choisy   PI             8530
+5339       PI_Charenton   PI             8517
+5347   PE_Louis_Lumiere   PE             8523
+5351        PE_Bagnolet   PE             8523
+5356    PI_Menilmontant   PI             8433
+5358              PI_A3   PI             8433
+5418      PE_Champerret   PE             8509
+5422          PE_Ternes   PE             8495
+5424         PE_Maillot   PE             8414
+5429    PI_Armenonville   PI             8521
+5442       PE_Mortemart   PE             8514
+5444         PE_Auteuil   PE             8514
+5447        PE_St_Cloud   PE             8524
+5451    PI_Parc_Princes   PI             8519
+5453         PI_Auteuil   PI             8513
+
+--- Tronçons sans aucune mesure de k sur leurs lignes ouvertes : 0 ---
+(aucun)
+
+--- k (classes de la notice) × etat_trafic (PI/PE, sans modification) ---
+etat_trafic            0       1       2       3     4      All
+k                                                              
+15≤k<30                0       0  348411       0     0   348411
+30≤k<50                0       0       0  119534     0   119534
+k non disponible  280367       0       0       0     0   280367
+k<15                   0  705244       0       0     0   705244
+k≥50                   0       0       0       0  9364     9364
+All               280367  705244  348411  119534  9364  1462920
+
+====================================================================================================
+ANNÉE 2025 — 9. CONTRÔLES DE QUALITÉ (PI/PE)
+====================================================================================================
+Lignes PI/PE : 1,462,920 | iu_ac manquant : 0 | t_1h vide : 0 | t_1h non parsable : 0
+
+--- Doublons sur (iu_ac, t_1h) — PI/PE, dans l'année ---
+Aucun doublon.
+
+--- Interruptions collectives ---
+Heures sans aucune ligne (tout le réseau) : 0
+Heures sans aucune ligne PI/PE : 0
+(aucun)
+Heures avec lignes PI/PE présentes mais aucun k disponible : 167
+              début                 fin  nombre
+2025-01-09 13:00:00 2025-01-09 13:00:00       1
+2025-01-27 11:00:00 2025-01-27 11:00:00       1
+2025-02-04 16:00:00 2025-02-04 16:00:00       1
+2025-02-05 13:00:00 2025-02-05 13:00:00       1
+2025-02-27 11:00:00 2025-02-27 11:00:00       1
+2025-02-27 15:00:00 2025-02-27 15:00:00       1
+2025-03-05 12:00:00 2025-03-05 12:00:00       1
+2025-03-10 13:00:00 2025-03-10 13:00:00       1
+2025-03-27 12:00:00 2025-03-27 12:00:00       1
+2025-03-30 02:00:00 2025-03-30 03:00:00       2
+2025-04-10 13:00:00 2025-04-10 13:00:00       1
+2025-04-17 14:00:00 2025-04-17 14:00:00       1
+2025-04-18 19:00:00 2025-04-23 10:00:00     112
+2025-04-29 16:00:00 2025-04-29 16:00:00       1
+2025-05-12 09:00:00 2025-05-12 09:00:00       1
+2025-05-13 12:00:00 2025-05-13 12:00:00       1
+2025-05-15 01:00:00 2025-05-15 08:00:00       8
+2025-06-02 16:00:00 2025-06-02 17:00:00       2
+2025-06-04 11:00:00 2025-06-04 11:00:00       1
+2025-06-12 13:00:00 2025-06-12 15:00:00       3
+2025-06-18 13:00:00 2025-06-18 13:00:00       1
+2025-06-19 13:00:00 2025-06-19 13:00:00       1
+2025-06-23 15:00:00 2025-06-23 15:00:00       1
+2025-06-26 11:00:00 2025-06-26 12:00:00       2
+2025-07-03 12:00:00 2025-07-03 12:00:00       1
+2025-07-24 22:00:00 2025-07-25 01:00:00       4
+2025-08-01 22:00:00 2025-08-01 22:00:00       1
+2025-08-28 11:00:00 2025-08-28 11:00:00       1
+2025-09-17 11:00:00 2025-09-17 11:00:00       1
+2025-09-24 15:00:00 2025-09-24 15:00:00       1
+2025-09-25 11:00:00 2025-09-25 11:00:00       1
+2025-09-25 17:00:00 2025-09-25 17:00:00       1
+2025-10-02 11:00:00 2025-10-02 11:00:00       1
+2025-10-15 17:00:00 2025-10-15 17:00:00       1
+2025-10-26 03:00:00 2025-10-26 03:00:00       1
+2025-11-18 11:00:00 2025-11-18 11:00:00       1
+2025-11-29 14:00:00 2025-11-29 14:00:00       1
+2025-12-03 10:00:00 2025-12-03 10:00:00       1
+2025-12-11 10:00:00 2025-12-11 11:00:00       2
+2025-12-18 13:00:00 2025-12-18 13:00:00       1
+(Les interruptions individuelles figurent dans le tableau de couverture par tronçon.)
+
+--- Nœuds amont/aval : identifiants associés à plusieurs couples (iu_nd_amont, iu_nd_aval) ---
+Tronçons concernés : 0
+(aucun)

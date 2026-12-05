@@ -1,0 +1,788 @@
+
+[2024] 62 fichiers détectés dans data\2024
+[2024] 1/62 trafic_capteurs_2024_W01_20240101_20240108.txt ... 555,240 lignes, 0 rejetées, 0.5 s
+[2024] 2/62 trafic_capteurs_2024_W02_20240108_20240115.txt ... 555,240 lignes, 0 rejetées, 0.5 s
+[2024] 3/62 trafic_capteurs_2024_W03_20240115_20240122.txt ... 555,240 lignes, 0 rejetées, 0.5 s
+[2024] 4/62 trafic_capteurs_2024_W04_20240122_20240129.txt ... 555,240 lignes, 0 rejetées, 0.5 s
+[2024] 5/62 trafic_capteurs_2024_W05_20240129_20240201.txt ... 237,960 lignes, 0 rejetées, 0.2 s
+[2024] 6/62 trafic_capteurs_2024_W05_20240201_20240205.txt ... 317,280 lignes, 0 rejetées, 0.3 s
+[2024] 7/62 trafic_capteurs_2024_W06_20240205_20240212.txt ... 555,240 lignes, 0 rejetées, 0.6 s
+[2024] 8/62 trafic_capteurs_2024_W07_20240212_20240219.txt ... 555,185 lignes, 0 rejetées, 0.5 s
+[2024] 9/62 trafic_capteurs_2024_W08_20240219_20240226.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 10/62 trafic_capteurs_2024_W09_20240226_20240301.txt ... 317,184 lignes, 0 rejetées, 0.3 s
+[2024] 11/62 trafic_capteurs_2024_W09_20240301_20240304.txt ... 237,888 lignes, 0 rejetées, 0.2 s
+[2024] 12/62 trafic_capteurs_2024_W10_20240304_20240311.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 13/62 trafic_capteurs_2024_W11_20240311_20240318.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 14/62 trafic_capteurs_2024_W12_20240318_20240325.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 15/62 trafic_capteurs_2024_W13_20240325_20240401.txt ... 247,800 lignes, 0 rejetées, 0.2 s
+[2024] 16/62 trafic_capteurs_2024_W14_20240401_20240408.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 17/62 trafic_capteurs_2024_W15_20240408_20240415.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 18/62 trafic_capteurs_2024_W16_20240415_20240422.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 19/62 trafic_capteurs_2024_W17_20240422_20240429.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 20/62 trafic_capteurs_2024_W18_20240429_20240501.txt ... 158,592 lignes, 0 rejetées, 0.3 s
+[2024] 21/62 trafic_capteurs_2024_W18_20240501_20240506.txt ... 396,480 lignes, 0 rejetées, 0.6 s
+[2024] 22/62 trafic_capteurs_2024_W19_20240506_20240513.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 23/62 trafic_capteurs_2024_W20_20240513_20240520.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 24/62 trafic_capteurs_2024_W21_20240520_20240527.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 25/62 trafic_capteurs_2024_W22_20240527_20240601.txt ... 396,480 lignes, 0 rejetées, 0.4 s
+[2024] 26/62 trafic_capteurs_2024_W22_20240601_20240603.txt ... 158,592 lignes, 0 rejetées, 0.2 s
+[2024] 27/62 trafic_capteurs_2024_W23_20240603_20240610.txt ... 551,768 lignes, 0 rejetées, 0.5 s
+[2024] 28/62 trafic_capteurs_2024_W24_20240610_20240617.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 29/62 trafic_capteurs_2024_W25_20240617_20240624.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 30/62 trafic_capteurs_2024_W26_20240624_20240701.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 31/62 trafic_capteurs_2024_W27_20240701_20240708.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 32/62 trafic_capteurs_2024_W28_20240708_20240715.txt ... 555,072 lignes, 0 rejetées, 0.6 s
+[2024] 33/62 trafic_capteurs_2024_W29_20240715_20240722.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 34/62 trafic_capteurs_2024_W30_20240722_20240729.txt ... 555,072 lignes, 0 rejetées, 0.6 s
+[2024] 35/62 trafic_capteurs_2024_W31_20240729_20240801.txt ... 237,888 lignes, 0 rejetées, 0.2 s
+[2024] 36/62 trafic_capteurs_2024_W31_20240801_20240805.txt ... 317,184 lignes, 0 rejetées, 0.3 s
+[2024] 37/62 trafic_capteurs_2024_W32_20240805_20240812.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 38/62 trafic_capteurs_2024_W33_20240812_20240819.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 39/62 trafic_capteurs_2024_W34_20240819_20240826.txt ... 555,072 lignes, 0 rejetées, 0.6 s
+[2024] 40/62 trafic_capteurs_2024_W35_20240826_20240901.txt ... 475,776 lignes, 0 rejetées, 0.5 s
+[2024] 41/62 trafic_capteurs_2024_W35_20240901_20240902.txt ... 79,296 lignes, 0 rejetées, 0.1 s
+[2024] 42/62 trafic_capteurs_2024_W36_20240902_20240909.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 43/62 trafic_capteurs_2024_W37_20240909_20240916.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 44/62 trafic_capteurs_2024_W38_20240916_20240923.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 45/62 trafic_capteurs_2024_W39_20240923_20240930.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 46/62 trafic_capteurs_2024_W40_20240930_20241001.txt ... 79,296 lignes, 0 rejetées, 0.1 s
+[2024] 47/62 trafic_capteurs_2024_W40_20241001_20241007.txt ... 475,776 lignes, 0 rejetées, 0.5 s
+[2024] 48/62 trafic_capteurs_2024_W41_20241007_20241014.txt ... 555,072 lignes, 0 rejetées, 0.6 s
+[2024] 49/62 trafic_capteurs_2024_W42_20241014_20241021.txt ... 555,072 lignes, 0 rejetées, 0.6 s
+[2024] 50/62 trafic_capteurs_2024_W43_20241021_20241028.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 51/62 trafic_capteurs_2024_W44_20241028_20241101.txt ... 317,184 lignes, 0 rejetées, 0.3 s
+[2024] 52/62 trafic_capteurs_2024_W44_20241101_20241104.txt ... 237,888 lignes, 0 rejetées, 0.3 s
+[2024] 53/62 trafic_capteurs_2024_W45_20241104_20241111.txt ... 555,072 lignes, 0 rejetées, 0.5 s
+[2024] 54/62 trafic_capteurs_2024_W46_20241111_20241118.txt ... 135,464 lignes, 0 rejetées, 0.2 s
+[2024] 55/62 trafic_capteurs_2024_W47_20241118_20241125.txt ... 19,824 lignes, 0 rejetées, 0.1 s
+[2024] 56/62 trafic_capteurs_2024_W48_20241125_20241201.txt ... 59,436 lignes, 0 rejetées, 0.1 s
+[2024] 57/62 trafic_capteurs_2024_W48_20241201_20241202.txt ... 72,644 lignes, 0 rejetées, 0.1 s
+[2024] 58/62 trafic_capteurs_2024_W49_20241202_20241209.txt ... 554,736 lignes, 0 rejetées, 0.7 s
+[2024] 59/62 trafic_capteurs_2024_W50_20241209_20241216.txt ... 554,736 lignes, 0 rejetées, 0.5 s
+[2024] 60/62 trafic_capteurs_2024_W51_20241216_20241223.txt ... 554,736 lignes, 0 rejetées, 0.5 s
+[2024] 61/62 trafic_capteurs_2024_W52_20241223_20241230.txt ... 554,736 lignes, 0 rejetées, 0.5 s
+[2024] 62/62 trafic_capteurs_2024_W53_20241230_20250101.txt ... 158,496 lignes, 0 rejetées, 0.2 s
+
+====================================================================================================
+ANNÉE 2024 — 4. INFORMATIONS GÉNÉRALES
+====================================================================================================
+
+--- Fichiers ---
+                                       fichier    Mo       encodage  colonnes  lignes  rejetées  secondes erreur
+trafic_capteurs_2024_W01_20240101_20240108.txt 127.4 UTF-8 sans BOM        12  555240         0       0.5       
+trafic_capteurs_2024_W02_20240108_20240115.txt 127.4 UTF-8 sans BOM        12  555240         0       0.5       
+trafic_capteurs_2024_W03_20240115_20240122.txt 127.4 UTF-8 sans BOM        12  555240         0       0.5       
+trafic_capteurs_2024_W04_20240122_20240129.txt 127.4 UTF-8 sans BOM        12  555240         0       0.5       
+trafic_capteurs_2024_W05_20240129_20240201.txt  54.6 UTF-8 sans BOM        12  237960         0       0.2       
+trafic_capteurs_2024_W05_20240201_20240205.txt  72.8 UTF-8 sans BOM        12  317280         0       0.3       
+trafic_capteurs_2024_W06_20240205_20240212.txt 127.3 UTF-8 sans BOM        12  555240         0       0.6       
+trafic_capteurs_2024_W07_20240212_20240219.txt 126.5 UTF-8 sans BOM        12  555185         0       0.5       
+trafic_capteurs_2024_W08_20240219_20240226.txt 126.5 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W09_20240226_20240301.txt  72.6 UTF-8 sans BOM        12  317184         0       0.3       
+trafic_capteurs_2024_W09_20240301_20240304.txt  54.5 UTF-8 sans BOM        12  237888         0       0.2       
+trafic_capteurs_2024_W10_20240304_20240311.txt 127.1 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W11_20240311_20240318.txt 127.1 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W12_20240318_20240325.txt 127.1 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W13_20240325_20240401.txt  56.8 UTF-8 sans BOM        12  247800         0       0.2       
+trafic_capteurs_2024_W14_20240401_20240408.txt 126.8 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W15_20240408_20240415.txt 127.1 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W16_20240415_20240422.txt 127.1 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W17_20240422_20240429.txt 127.1 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W18_20240429_20240501.txt  36.3 UTF-8 sans BOM        12  158592         0       0.3       
+trafic_capteurs_2024_W18_20240501_20240506.txt  90.7 UTF-8 sans BOM        12  396480         0       0.6       
+trafic_capteurs_2024_W19_20240506_20240513.txt 126.4 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W20_20240513_20240520.txt 126.3 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W21_20240520_20240527.txt 126.4 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W22_20240527_20240601.txt  90.3 UTF-8 sans BOM        12  396480         0       0.4       
+trafic_capteurs_2024_W22_20240601_20240603.txt  36.1 UTF-8 sans BOM        12  158592         0       0.2       
+trafic_capteurs_2024_W23_20240603_20240610.txt 125.7 UTF-8 sans BOM        12  551768         0       0.5       
+trafic_capteurs_2024_W24_20240610_20240617.txt 126.9 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W25_20240617_20240624.txt 126.9 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W26_20240624_20240701.txt 127.1 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W27_20240701_20240708.txt 127.1 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W28_20240708_20240715.txt 126.9 UTF-8 sans BOM        12  555072         0       0.6       
+trafic_capteurs_2024_W29_20240715_20240722.txt 127.0 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W30_20240722_20240729.txt 127.0 UTF-8 sans BOM        12  555072         0       0.6       
+trafic_capteurs_2024_W31_20240729_20240801.txt  54.4 UTF-8 sans BOM        12  237888         0       0.2       
+trafic_capteurs_2024_W31_20240801_20240805.txt  72.6 UTF-8 sans BOM        12  317184         0       0.3       
+trafic_capteurs_2024_W32_20240805_20240812.txt 127.0 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W33_20240812_20240819.txt 127.1 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W34_20240819_20240826.txt 127.1 UTF-8 sans BOM        12  555072         0       0.6       
+trafic_capteurs_2024_W35_20240826_20240901.txt 109.0 UTF-8 sans BOM        12  475776         0       0.5       
+trafic_capteurs_2024_W35_20240901_20240902.txt  18.2 UTF-8 sans BOM        12   79296         0       0.1       
+trafic_capteurs_2024_W36_20240902_20240909.txt 127.2 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W37_20240909_20240916.txt 127.3 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W38_20240916_20240923.txt 127.1 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W39_20240923_20240930.txt 127.2 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W40_20240930_20241001.txt  18.2 UTF-8 sans BOM        12   79296         0       0.1       
+trafic_capteurs_2024_W40_20241001_20241007.txt 109.1 UTF-8 sans BOM        12  475776         0       0.5       
+trafic_capteurs_2024_W41_20241007_20241014.txt 127.2 UTF-8 sans BOM        12  555072         0       0.6       
+trafic_capteurs_2024_W42_20241014_20241021.txt 127.2 UTF-8 sans BOM        12  555072         0       0.6       
+trafic_capteurs_2024_W43_20241021_20241028.txt 127.3 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W44_20241028_20241101.txt  72.8 UTF-8 sans BOM        12  317184         0       0.3       
+trafic_capteurs_2024_W44_20241101_20241104.txt  54.5 UTF-8 sans BOM        12  237888         0       0.3       
+trafic_capteurs_2024_W45_20241104_20241111.txt 127.3 UTF-8 sans BOM        12  555072         0       0.5       
+trafic_capteurs_2024_W46_20241111_20241118.txt  31.1 UTF-8 sans BOM        12  135464         0       0.2       
+trafic_capteurs_2024_W47_20241118_20241125.txt   4.5 UTF-8 sans BOM        12   19824         0       0.1       
+trafic_capteurs_2024_W48_20241125_20241201.txt  13.6 UTF-8 sans BOM        12   59436         0       0.1       
+trafic_capteurs_2024_W48_20241201_20241202.txt  16.7 UTF-8 sans BOM        12   72644         0       0.1       
+trafic_capteurs_2024_W49_20241202_20241209.txt 127.2 UTF-8 sans BOM        12  554736         0       0.7       
+trafic_capteurs_2024_W50_20241209_20241216.txt 127.2 UTF-8 sans BOM        12  554736         0       0.5       
+trafic_capteurs_2024_W51_20241216_20241223.txt 127.3 UTF-8 sans BOM        12  554736         0       0.5       
+trafic_capteurs_2024_W52_20241223_20241230.txt 127.2 UTF-8 sans BOM        12  554736         0       0.5       
+trafic_capteurs_2024_W53_20241230_20250101.txt  36.3 UTF-8 sans BOM        12  158496         0       0.2       
+Fichiers détectés : 62 | lus sans erreur : 62 | avec erreur : 0
+Taille totale : 6,560,452,201 octets (6.110 Gio)
+Lignes lues : 27,333,593 | lignes rejetées : 0
+
+--- Colonnes : présence, types observés (premier bloc de chaque fichier), valeurs manquantes ---
+                  fichiers avec la colonne types observés    lignes  manquants % manquants
+etat_barre                              62         entier  27333593          0      0.00 %
+etat_trafic                             62         entier  27333593          0      0.00 %
+iu_ac                                   62         entier  27333593          0      0.00 %
+k                                       62        décimal  27333593   15289124     55.94 %
+libelle                                 62          texte  27333593          0      0.00 %
+q                                       62        décimal  27333593   15671278     57.33 %
+t_1h                                    62     date-heure  27333593          0      0.00 %
+iu_nd_amont                             62         entier  27333593          0      0.00 %
+iu_nd_aval                              62         entier  27333593          0      0.00 %
+libelle_nd_amont                        62          texte  27333593          0      0.00 %
+libelle_nd_aval                         62          texte  27333593          0      0.00 %
+Colonnes géométriques présentes mais non chargées : ['dessin']
+Tronçons distincts (iu_ac, toutes lignes) : 3,305
+
+====================================================================================================
+ANNÉE 2024 — 5. COUVERTURE TEMPORELLE (toutes lignes)
+====================================================================================================
+
+--- Formats d'horodatage (chiffres remplacés par 9) et offsets ---
+                       lignes
+motif                        
+9999-99-99 99:99:99  27333593
+                  lignes
+offset                  
+<aucun offset>  27333593
+Horodatages vides : 0 | non parsables : 0 lignes (0 valeurs distinctes)
+Convention : heure murale telle qu'écrite (offset éventuel retiré, aucun fuseau attribué).
+Min : 2024-01-01 01:00:00 | Max : 2025-01-01 00:00:00
+Jours distincts : 355 | horodatages distincts : 8,273
+Lignes dont l'année de comptage ≠ dossier 2024 : 3,302
+      lignes
+ts          
+2025    3302
+
+--- Lignes et tronçons distincts par mois (toutes lignes) ---
+          lignes  tronçons distincts
+ts                                  
+2024-01  2455615                3305
+2024-02  2299962                3305
+2024-03  2154208                3304
+2024-04  2375576                3304
+2024-05  2458176                3304
+2024-06  2375576                3304
+2024-07  2458176                3304
+2024-08  2458176                3304
+2024-09  2378880                3304
+2024-10  2458176                3304
+2024-11  1010988                3304
+2024-12  2446782                3302
+2025-01     3302                3302
+
+--- Lignes par jour ---
+min 3,302 | max 79,320 | moyenne 76,996.0 | médiane 79,296.0
+10 jours les moins représentés :
+            lignes
+ts                
+2024-11-30    3302
+2025-01-01    3302
+2024-11-15    3304
+2024-11-24    3304
+2024-11-28    6604
+2024-11-29    6604
+2024-11-25    9906
+2024-11-27    9906
+2024-03-28   13216
+2024-11-22   16520
+
+--- Jours entièrement absents (calendrier 2024) : 12 ---
+     début        fin  nombre
+2024-03-29 2024-03-31       3
+2024-11-13 2024-11-14       2
+2024-11-16 2024-11-21       6
+2024-11-23 2024-11-23       1
+
+--- Heures manquantes entre min et max observés : 511 (intervalles) ---
+              début                 fin  nombre
+2024-03-28 04:00:00 2024-04-01 00:00:00      93
+2024-06-09 15:00:00 2024-06-09 15:00:00       1
+2024-11-12 17:00:00 2024-11-15 09:00:00      65
+2024-11-15 11:00:00 2024-11-22 04:00:00     162
+2024-11-22 10:00:00 2024-11-24 02:00:00      41
+2024-11-24 04:00:00 2024-11-25 13:00:00      34
+2024-11-25 16:00:00 2024-11-25 22:00:00       7
+2024-11-26 02:00:00 2024-11-26 09:00:00       8
+2024-11-26 12:00:00 2024-11-26 13:00:00       2
+2024-11-26 16:00:00 2024-11-26 22:00:00       7
+2024-11-27 01:00:00 2024-11-27 05:00:00       5
+2024-11-27 08:00:00 2024-11-28 02:00:00      19
+2024-11-28 05:00:00 2024-11-29 15:00:00      35
+2024-11-29 18:00:00 2024-11-29 23:00:00       6
+2024-11-30 01:00:00 2024-12-01 02:00:00      26
+Horodatages hors grille horaire pleine (minutes/secondes ≠ 0) : 0
+
+--- Bornes temporelles par fichier et chevauchements ---
+                                       fichier                 min                 max  horodatages
+trafic_capteurs_2024_W01_20240101_20240108.txt 2024-01-01 01:00:00 2024-01-08 00:00:00          168
+trafic_capteurs_2024_W02_20240108_20240115.txt 2024-01-08 01:00:00 2024-01-15 00:00:00          168
+trafic_capteurs_2024_W03_20240115_20240122.txt 2024-01-15 01:00:00 2024-01-22 00:00:00          168
+trafic_capteurs_2024_W04_20240122_20240129.txt 2024-01-22 01:00:00 2024-01-29 00:00:00          168
+trafic_capteurs_2024_W05_20240129_20240201.txt 2024-01-29 01:00:00 2024-02-01 00:00:00           72
+trafic_capteurs_2024_W05_20240201_20240205.txt 2024-02-01 01:00:00 2024-02-05 00:00:00           96
+trafic_capteurs_2024_W06_20240205_20240212.txt 2024-02-05 01:00:00 2024-02-12 00:00:00          168
+trafic_capteurs_2024_W07_20240212_20240219.txt 2024-02-12 01:00:00 2024-02-19 00:00:00          168
+trafic_capteurs_2024_W08_20240219_20240226.txt 2024-02-19 01:00:00 2024-02-26 00:00:00          168
+trafic_capteurs_2024_W09_20240226_20240301.txt 2024-02-26 01:00:00 2024-03-01 00:00:00           96
+trafic_capteurs_2024_W09_20240301_20240304.txt 2024-03-01 01:00:00 2024-03-04 00:00:00           72
+trafic_capteurs_2024_W10_20240304_20240311.txt 2024-03-04 01:00:00 2024-03-11 00:00:00          168
+trafic_capteurs_2024_W11_20240311_20240318.txt 2024-03-11 01:00:00 2024-03-18 00:00:00          168
+trafic_capteurs_2024_W12_20240318_20240325.txt 2024-03-18 01:00:00 2024-03-25 00:00:00          168
+trafic_capteurs_2024_W13_20240325_20240401.txt 2024-03-25 01:00:00 2024-03-28 03:00:00           75
+trafic_capteurs_2024_W14_20240401_20240408.txt 2024-04-01 01:00:00 2024-04-08 00:00:00          168
+trafic_capteurs_2024_W15_20240408_20240415.txt 2024-04-08 01:00:00 2024-04-15 00:00:00          168
+trafic_capteurs_2024_W16_20240415_20240422.txt 2024-04-15 01:00:00 2024-04-22 00:00:00          168
+trafic_capteurs_2024_W17_20240422_20240429.txt 2024-04-22 01:00:00 2024-04-29 00:00:00          168
+trafic_capteurs_2024_W18_20240429_20240501.txt 2024-04-29 01:00:00 2024-05-01 00:00:00           48
+trafic_capteurs_2024_W18_20240501_20240506.txt 2024-05-01 01:00:00 2024-05-06 00:00:00          120
+trafic_capteurs_2024_W19_20240506_20240513.txt 2024-05-06 01:00:00 2024-05-13 00:00:00          168
+trafic_capteurs_2024_W20_20240513_20240520.txt 2024-05-13 01:00:00 2024-05-20 00:00:00          168
+trafic_capteurs_2024_W21_20240520_20240527.txt 2024-05-20 01:00:00 2024-05-27 00:00:00          168
+trafic_capteurs_2024_W22_20240527_20240601.txt 2024-05-27 01:00:00 2024-06-01 00:00:00          120
+trafic_capteurs_2024_W22_20240601_20240603.txt 2024-06-01 01:00:00 2024-06-03 00:00:00           48
+trafic_capteurs_2024_W23_20240603_20240610.txt 2024-06-03 01:00:00 2024-06-10 00:00:00          167
+trafic_capteurs_2024_W24_20240610_20240617.txt 2024-06-10 01:00:00 2024-06-17 00:00:00          168
+trafic_capteurs_2024_W25_20240617_20240624.txt 2024-06-17 01:00:00 2024-06-24 00:00:00          168
+trafic_capteurs_2024_W26_20240624_20240701.txt 2024-06-24 01:00:00 2024-07-01 00:00:00          168
+trafic_capteurs_2024_W27_20240701_20240708.txt 2024-07-01 01:00:00 2024-07-08 00:00:00          168
+trafic_capteurs_2024_W28_20240708_20240715.txt 2024-07-08 01:00:00 2024-07-15 00:00:00          168
+trafic_capteurs_2024_W29_20240715_20240722.txt 2024-07-15 01:00:00 2024-07-22 00:00:00          168
+trafic_capteurs_2024_W30_20240722_20240729.txt 2024-07-22 01:00:00 2024-07-29 00:00:00          168
+trafic_capteurs_2024_W31_20240729_20240801.txt 2024-07-29 01:00:00 2024-08-01 00:00:00           72
+trafic_capteurs_2024_W31_20240801_20240805.txt 2024-08-01 01:00:00 2024-08-05 00:00:00           96
+trafic_capteurs_2024_W32_20240805_20240812.txt 2024-08-05 01:00:00 2024-08-12 00:00:00          168
+trafic_capteurs_2024_W33_20240812_20240819.txt 2024-08-12 01:00:00 2024-08-19 00:00:00          168
+trafic_capteurs_2024_W34_20240819_20240826.txt 2024-08-19 01:00:00 2024-08-26 00:00:00          168
+trafic_capteurs_2024_W35_20240826_20240901.txt 2024-08-26 01:00:00 2024-09-01 00:00:00          144
+trafic_capteurs_2024_W35_20240901_20240902.txt 2024-09-01 01:00:00 2024-09-02 00:00:00           24
+trafic_capteurs_2024_W36_20240902_20240909.txt 2024-09-02 01:00:00 2024-09-09 00:00:00          168
+trafic_capteurs_2024_W37_20240909_20240916.txt 2024-09-09 01:00:00 2024-09-16 00:00:00          168
+trafic_capteurs_2024_W38_20240916_20240923.txt 2024-09-16 01:00:00 2024-09-23 00:00:00          168
+trafic_capteurs_2024_W39_20240923_20240930.txt 2024-09-23 01:00:00 2024-09-30 00:00:00          168
+trafic_capteurs_2024_W40_20240930_20241001.txt 2024-09-30 01:00:00 2024-10-01 00:00:00           24
+trafic_capteurs_2024_W40_20241001_20241007.txt 2024-10-01 01:00:00 2024-10-07 00:00:00          144
+trafic_capteurs_2024_W41_20241007_20241014.txt 2024-10-07 01:00:00 2024-10-14 00:00:00          168
+trafic_capteurs_2024_W42_20241014_20241021.txt 2024-10-14 01:00:00 2024-10-21 00:00:00          168
+trafic_capteurs_2024_W43_20241021_20241028.txt 2024-10-21 01:00:00 2024-10-28 00:00:00          168
+trafic_capteurs_2024_W44_20241028_20241101.txt 2024-10-28 01:00:00 2024-11-01 00:00:00           96
+trafic_capteurs_2024_W44_20241101_20241104.txt 2024-11-01 01:00:00 2024-11-04 00:00:00           72
+trafic_capteurs_2024_W45_20241104_20241111.txt 2024-11-04 01:00:00 2024-11-11 00:00:00          168
+trafic_capteurs_2024_W46_20241111_20241118.txt 2024-11-11 01:00:00 2024-11-15 10:00:00           41
+trafic_capteurs_2024_W47_20241118_20241125.txt 2024-11-22 05:00:00 2024-11-24 03:00:00            6
+trafic_capteurs_2024_W48_20241125_20241201.txt 2024-11-25 14:00:00 2024-11-30 00:00:00           18
+trafic_capteurs_2024_W48_20241201_20241202.txt 2024-12-01 03:00:00 2024-12-02 00:00:00           22
+trafic_capteurs_2024_W49_20241202_20241209.txt 2024-12-02 01:00:00 2024-12-09 00:00:00          168
+trafic_capteurs_2024_W50_20241209_20241216.txt 2024-12-09 01:00:00 2024-12-16 00:00:00          168
+trafic_capteurs_2024_W51_20241216_20241223.txt 2024-12-16 01:00:00 2024-12-23 00:00:00          168
+trafic_capteurs_2024_W52_20241223_20241230.txt 2024-12-23 01:00:00 2024-12-30 00:00:00          168
+trafic_capteurs_2024_W53_20241230_20250101.txt 2024-12-30 01:00:00 2025-01-01 00:00:00           48
+Paires de fichiers consécutifs qui se chevauchent : 0
+Horodatages présents dans plusieurs fichiers : 0
+
+--- Changements d'heure (dernier dimanche de mars / octobre), heures 00:00 à 05:00 ---
+         horodatage  lignes (toutes)  lignes PI/PE  clés PI/PE dupliquées
+2024-03-31 00:00:00                0             0                      0
+2024-03-31 01:00:00                0             0                      0
+2024-03-31 02:00:00                0             0                      0
+2024-03-31 03:00:00                0             0                      0
+2024-03-31 04:00:00                0             0                      0
+2024-03-31 05:00:00                0             0                      0
+2024-10-27 00:00:00             3304           167                      0
+2024-10-27 01:00:00             3304           167                      0
+2024-10-27 02:00:00             3304           167                      0
+2024-10-27 03:00:00             3304           167                      0
+2024-10-27 04:00:00             3304           167                      0
+2024-10-27 05:00:00             3304           167                      0
+
+====================================================================================================
+ANNÉE 2024 — 6. PÉRIPHÉRIQUE PI_/PE_
+====================================================================================================
+    lignes  tronçons distincts  référence actuelle
+PE  703205                  85                  85
+PI  678386                  82                  82
+PI vs arcs.csv : absents = aucun ; supplémentaires = aucun
+PE vs arcs.csv : absents = aucun ; supplémentaires = aucun
+
+--- Tronçons présents par mois et par sens ---
+sens     PE  PI
+ts             
+2024-01  85  82
+2024-02  85  82
+2024-03  85  82
+2024-04  85  82
+2024-05  85  82
+2024-06  85  82
+2024-07  85  82
+2024-08  85  82
+2024-09  85  82
+2024-10  85  82
+2024-11  85  82
+2024-12  85  82
+2025-01  85  82
+
+--- Associations identifiant / libellé / sens ---
+Identifiants à plusieurs libellés : 0
+(aucun)
+Libellés à plusieurs identifiants : 0
+(aucun)
+Identifiants changeant de sens : 0
+(aucun)
+
+--- Couverture individuelle par tronçon (grille horaire de l'année : 8784 heures) ---
+heures_absentes = heures de la grille sans aucune ligne ; lignes_sans_q/k = lignes présentes mais sans mesure ; trous mesurés sur heures absentes, bornes de grille incluses.
+                     libelle sens  lignes  heures               début        fin  lignes_sans_q  lignes_sans_k  trous internes  heures_absentes (grille année)  plus long trou (h)
+iu_ac                                                                                                                                                                             
+5443                  PE_A13   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           8273              15                             511               162.0
+5268           PE_A6B_Italie   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273            217              15                             511               162.0
+5433        PE_Ambass_Russie   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            407            382              15                             511               162.0
+5405        PE_Andre_Brechet   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            913            902              15                             511               162.0
+5430         PE_Armenonville   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            387            283              15                             511               162.0
+5233      PE_Arts_et_Metiers   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            184            183              15                             511               162.0
+5414             PE_Asnieres   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            340            181              15                             511               162.0
+5369        PE_Aubervilliers   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            628            612              15                             511               162.0
+5444              PE_Auteuil   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           5346              15                             511               162.0
+5351             PE_Bagnolet   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273            169              15                             511               162.0
+5406          PE_Batignolles   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            410            394              15                             511               162.0
+5322                PE_Bercy   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            680            177              15                             511               162.0
+5179             PE_Brancion   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273            250              15                             511               162.0
+5350           PE_Cartellier   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           8273              15                             511               162.0
+5418           PE_Champerret   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273            216              15                             511               162.0
+5375         PE_Chapelle_Est   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            432            168              15                             511               162.0
+5376       PE_Chapelle_Ouest   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            886            172              15                             511               162.0
+5324            PE_Charenton   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           1463           1170              15                             511               162.0
+5370      PE_Charles_Hermite   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            836            607              15                             511               162.0
+5273        PE_Charles_Leroy   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           2771            201              15                             511               162.0
+5182            PE_Chatillon   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            210            176              15                             511               162.0
+5363             PE_Chaumont   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            201            162              15                             511               162.0
+5275               PE_Choisy   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            225            207              15                             511               162.0
+5236   PE_Cite_Universitaire   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            182            170              15                             511               162.0
+5407               PE_Clichy   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            399            393              15                             511               162.0
+5391         PE_Clignancourt   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            211            186              15                             511               162.0
+5366              PE_Cloture   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            186            163              15                             511               162.0
+5416           PE_Courcelles   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            188            177              15                             511               162.0
+5328           PE_Courteline   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            212            162              15                             511               162.0
+5431             PE_Dauphine   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            436            286              15                             511               162.0
+5326                PE_Doree   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            575            160              15                             511               162.0
+5427      PE_General_Anselin   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           8273              15                             511               162.0
+5264             PE_Gentilly   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            197            172              15                             511               162.0
+5448       PE_Georges_Lafont   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           8273              15                             511               162.0
+5327               PE_Guyane   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            182            159              15                             511               162.0
+5279              PE_Haubans   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           1057            210              15                             511               162.0
+5172             PE_Heliport   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           8273              15                             511               162.0
+5352                PE_Ibsen   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           8273              15                             511               162.0
+5271               PE_Italie   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           8273              15                             511               162.0
+5277                 PE_Ivry   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            551            207              15                             511               162.0
+5441        PE_Lac_Superieur   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            736            657              15                             511               162.0
+5181           PE_Lafenestre   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            206            183              15                             511               162.0
+5330                PE_Lagny   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            254            161              15                             511               162.0
+5354          PE_Leon_Frapie   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            245            164              15                             511               162.0
+5361                PE_Lilas   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            570            161              15                             511               162.0
+5347        PE_Louis_Lumiere   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273            162              15                             511               162.0
+5178          PE_Louis_Vicat   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           8273              15                             511               162.0
+5424              PE_Maillot   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273            200              15                             511               162.0
+5426         PE_Maillot_Bois   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           8273              15                             511               162.0
+5353         PE_Menilmontant   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            267            234              15                             511               162.0
+5445              PE_Molitor   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           8273              15                             511               162.0
+5392           PE_Montmartre   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           1472           1453              15                             511               162.0
+5331            PE_Montreuil   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            623            504              15                             511               162.0
+5183            PE_Montrouge   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            178            167              15                             511               162.0
+5442            PE_Mortemart   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273            673              15                             511               162.0
+5435               PE_Muette   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            243            242              15                             511               162.0
+5437         PE_Muette_Passy   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            231            193              15                             511               162.0
+5232              PE_Orleans   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            513            451              15                             511               162.0
+5364               PE_Pantin   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            186            159              15                             511               162.0
+5176        PE_Parc_Expo_Est   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            283            230              15                             511               162.0
+5175      PE_Parc_Expo_Ouest   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            645            317              15                             511               162.0
+5446         PE_Parc_Princes   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            241            202              15                             511               162.0
+5438                PE_Passy   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            241            214              15                             511               162.0
+5177               PE_Plaine   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273            232              15                             511               162.0
+5184        PE_Point_du_Jour   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            229            187              15                             511               162.0
+5390         PE_Poissonniers   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            187            168              15                             511               162.0
+5319           PE_Pont_Amont   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           3736           1000              15                             511               162.0
+5169            PE_Pont_aval   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            485            178              15                             511               162.0
+5266              PE_Poterne   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            217            187              15                             511               162.0
+5362       PE_Pre_St_Gervais   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            188            162              15                             511               162.0
+5170            PE_Quai_Issy   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273            187              15                             511               162.0
+5282            PE_Quai_Ivry   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           1075            259              15                             511               162.0
+5423                 PE_RN13   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           8273              15                             511               162.0
+5325              PE_Reuilly   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            657            197              15                             511               162.0
+5408              PE_Revolte   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            181            165              15                             511               162.0
+5173               PE_Sevres   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            213            202              15                             511               162.0
+5447             PE_St_Cloud   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273            197              15                             511               162.0
+5404              PE_St_Ouen   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            493            480              15                             511               162.0
+5422               PE_Ternes   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273            200              15                             511               162.0
+5180               PE_Vanves   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           8273              15                             511               162.0
+5367             PE_Villette   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            215            169              15                             511               162.0
+5420             PE_Villiers   PE    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           8273              15                             511               162.0
+5329            PE_Vincennes   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            179            160              15                             511               162.0
+5368      PE_Zac_Aubervillie   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            288            286              15                             511               162.0
+5365               PE_Zenith   PE    8273    8273 2024-01-01 01:00:00 2025-01-01            170            159              15                             511               162.0
+5454                  PI_A13   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           8273              15                             511               162.0
+5358                   PI_A3   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           8273            168              15                             511               162.0
+5301                  PI_A6B   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            224            201              15                             511               162.0
+5434        PI_Ambass_Russie   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            399            378              15                             511               162.0
+5412        PI_Andre_Brechet   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            985            957              15                             511               162.0
+5429         PI_Armenonville   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           8273            278              15                             511               162.0
+5315         PI_Arts_Metiers   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            227            202              15                             511               162.0
+5415             PI_Asnieres   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           1349            189              15                             511               162.0
+5380        PI_Aubervilliers   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            622            612              15                             511               162.0
+5453              PI_Auteuil   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           5344              15                             511               162.0
+5411          PI_Batignolles   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            408            393              15                             511               162.0
+5343                PI_Bercy   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            331            177              15                             511               162.0
+5200             PI_Brancion   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           8273            171              15                             511               162.0
+5359           PI_Cartellier   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           8273              15                             511               162.0
+5419           PI_Champerret   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            248            212              15                             511               162.0
+5378         PI_Chapelle_Est   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            210            166              15                             511               162.0
+5377       PI_Chapelle_Ouest   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           2370            172              15                             511               162.0
+5339            PI_Charenton   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           1170              15                             511               162.0
+5379      PI_Charles_Hermite   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            729            607              15                             511               162.0
+5186            PI_Chatillon   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            244            159              15                             511               162.0
+5387             PI_Chaumont   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            180            162              15                             511               162.0
+5300               PI_Choisy   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           8273            207              15                             511               162.0
+5930        PI_Choisy-Italie   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           8273              15                             511               162.0
+5314               PI_Cite_U   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            205            187              15                             511               162.0
+5410               PI_Clichy   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            442            387              15                             511               162.0
+5394         PI_Clignancourt   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            199            186              15                             511               162.0
+5384              PI_Cloture   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            173            163              15                             511               162.0
+5417           PI_Courcelles   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            225            178              15                             511               162.0
+5335           PI_Courteline   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            204            160              15                             511               162.0
+5432             PI_Dauphine   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            317            279              15                             511               162.0
+5337                PI_Doree   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            194            159              15                             511               162.0
+5312             PI_Gentilly   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            223            183              15                             511               162.0
+5449       PI_Georges_Lafont   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           8273              15                             511               162.0
+5336               PI_Guyane   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            184            159              15                             511               162.0
+5298              PI_Haubans   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           1460            236              15                             511               162.0
+5212             PI_Heliport   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           8273              15                             511               162.0
+5357                PI_Ibsen   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           8273              15                             511               162.0
+5302               PI_Italie   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           1658            219              15                             511               162.0
+5299                 PI_Ivry   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            239            207              15                             511               162.0
+5456        PI_Lac_Superieur   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            756            666              15                             511               162.0
+5187           PI_Lafenestre   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            197            167              15                             511               162.0
+5333                PI_Lagny   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            188            161              15                             511               162.0
+5341          PI_Langle_Cary   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           8273              15                             511               162.0
+5355          PI_Leon_Frapie   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            245            160              15                             511               162.0
+5389                PI_Lilas   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            201            163              15                             511               162.0
+5360        PI_Louis_Lumiere   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            483            162              15                             511               162.0
+5202          PI_Louis_Vicat   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           8273              15                             511               162.0
+5425              PI_Maillot   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            216            193              15                             511               162.0
+5356         PI_Menilmontant   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           8273            234              15                             511               162.0
+5452              PI_Molitor   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           8273              15                             511               162.0
+5393           PI_Montmartre   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           1459           1453              15                             511               162.0
+5332            PI_Montreuil   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            522            161              15                             511               162.0
+5185            PI_Montrouge   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            189            161              15                             511               162.0
+5455            PI_Mortemart   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            788            682              15                             511               162.0
+5436               PI_Muette   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            267            239              15                             511               162.0
+5317              PI_Orleans   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            643            449              15                             511               162.0
+5386               PI_Pantin   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            170            159              15                             511               162.0
+5207        PI_Parc_Expo_Est   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            242            227              15                             511               162.0
+5208      PI_Parc_Expo_Ouest   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            394            315              15                             511               162.0
+5451         PI_Parc_Princes   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           8273            198              15                             511               162.0
+5440                PI_Passy   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            244            211              15                             511               162.0
+5439         PI_Passy_Muette   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            246            188              15                             511               162.0
+5205               PI_Plaine   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            266            229              15                             511               162.0
+5217        PI_Point_du_Jour   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           8273            197              15                             511               162.0
+5395         PI_Poissonniers   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            200            168              15                             511               162.0
+5346           PI_Pont_Amont   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           1169            187              15                             511               162.0
+5215            PI_Pont_Aval   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            260            176              15                             511               162.0
+5310              PI_Poterne   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            209            187              15                             511               162.0
+5388       PI_Pre_St_Gervais   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            205            162              15                             511               162.0
+5214            PI_Quai_Issy   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            324            184              15                             511               162.0
+5289            PI_Quai_Ivry   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            292            259              15                             511               162.0
+5428                 PI_RN13   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           8273           8273              15                             511               162.0
+5338              PI_Reuilly   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            588            197              15                             511               162.0
+5409              PI_Revolte   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            199            159              15                             511               162.0
+5210               PI_Sevres   PI    8273    8273 2024-01-01 01:00:00 2025-01-01           8273            204              15                             511               162.0
+5450             PI_St_Cloud   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            510            191              15                             511               162.0
+5413              PI_St_Ouen   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            487            479              15                             511               162.0
+5421               PI_Ternes   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            230            196              15                             511               162.0
+5382             PI_Villette   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            182            169              15                             511               162.0
+5334            PI_Vincennes   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            196            160              15                             511               162.0
+5381    PI_Zac_Aubervilliers   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            295            286              15                             511               162.0
+5385               PI_Zenith   PI    8273    8273 2024-01-01 01:00:00 2025-01-01            171            158              15                             511               162.0
+
+--- Lignes par tronçon : résumé par sens ---
+      tronçons     min     max  moyenne  médiane
+sens                                            
+PE        85.0  8273.0  8273.0   8273.0   8273.0
+PI        82.0  8273.0  8273.0   8273.0   8273.0
+
+--- 10 tronçons les moins représentés ---
+                  libelle sens  lignes  heures               début        fin
+iu_ac                                                                        
+5443               PE_A13   PE    8273    8273 2024-01-01 01:00:00 2025-01-01
+5268        PE_A6B_Italie   PE    8273    8273 2024-01-01 01:00:00 2025-01-01
+5433     PE_Ambass_Russie   PE    8273    8273 2024-01-01 01:00:00 2025-01-01
+5405     PE_Andre_Brechet   PE    8273    8273 2024-01-01 01:00:00 2025-01-01
+5430      PE_Armenonville   PE    8273    8273 2024-01-01 01:00:00 2025-01-01
+5233   PE_Arts_et_Metiers   PE    8273    8273 2024-01-01 01:00:00 2025-01-01
+5414          PE_Asnieres   PE    8273    8273 2024-01-01 01:00:00 2025-01-01
+5369     PE_Aubervilliers   PE    8273    8273 2024-01-01 01:00:00 2025-01-01
+5444           PE_Auteuil   PE    8273    8273 2024-01-01 01:00:00 2025-01-01
+5351          PE_Bagnolet   PE    8273    8273 2024-01-01 01:00:00 2025-01-01
+
+====================================================================================================
+ANNÉE 2024 — 7. VARIABLES NUMÉRIQUES (PI/PE)
+====================================================================================================
+
+--- Variables numériques — lignes : toutes ---
+                          q PI         q PE      q PI+PE       k PI       k PE    k PI+PE
+lignes                  678386       703205      1381591     678386     703205    1381591
+disponibles             485444       465384       950828     570731     569534    1140265
+manquantes (vide)       192942       237821       430763     107655     133671     241326
+% manquantes           28.44 %      33.82 %      31.18 %    15.87 %    19.01 %    17.47 %
+non numériques               0            0            0          0          0          0
+infinies                     0            0            0          0          0          0
+min                        0.0          0.0          0.0        0.0        0.0        0.0
+Q1                      2375.0       2453.0       2412.0        6.2        6.4        6.3
+médiane                 3856.0       3986.0       3919.0      10.95       11.3      11.15
+Q3                      5016.0       5293.0       5134.0       18.6      17.85       18.2
+max                     8633.0       8501.0       8633.0       82.6       84.1       84.1
+moyenne            3678.891788  3848.789688  3762.048535  14.156639  14.113908  14.135296
+écart-type         1668.502478  1755.389552  1713.685612    11.0636  11.028472  11.046084
+= 0                        741          332         1073       4983       3516       8499
+< 0                          0            0            0          0          0          0
+> 100                        -            -            -          0          0          0
+
+--- Variables numériques — lignes : etat_barre=1 ---
+                          q PI         q PE      q PI+PE       k PI       k PE    k PI+PE
+lignes                  581628       584089      1165717     581628     584089    1165717
+disponibles             475940       457938       933878     558407     559594    1118001
+manquantes (vide)       105688       126151       231839      23221      24495      47716
+% manquantes           18.17 %      21.60 %      19.89 %     3.99 %     4.19 %     4.09 %
+non numériques               0            0            0          0          0          0
+infinies                     0            0            0          0          0          0
+min                        0.0          0.0          0.0        0.0        0.0        0.0
+Q1                      2463.0       2528.0       2493.0       6.55        6.7        6.6
+médiane                 3906.0       4028.0       3966.0      11.15      11.45       11.3
+Q3                      5036.0       5314.0       5155.0       18.9      18.05      18.45
+max                     8633.0       8501.0       8633.0       82.6       84.1       84.1
+moyenne             3742.36238  3903.006894  3821.136296   14.43616  14.336124  14.386089
+écart-type         1617.102727  1712.330553  1666.415017  11.010568  10.985366  10.998069
+= 0                         11            4           15         22        133        155
+< 0                          0            0            0          0          0          0
+> 100                        -            -            -          0          0          0
+Quantiles EXACTS (calculés sur les effectifs exhaustifs de chaque valeur, interpolation linéaire identique à numpy.quantile). Écart-type d'échantillon (ddof=1).
+'manquantes (vide)' = cellule vide ; 'non numériques' = cellule non vide non convertible.
+
+====================================================================================================
+ANNÉE 2024 — 8. VARIABLES CATÉGORIELLES
+====================================================================================================
+
+--- etat_trafic — modalités observées ---
+  libellé documenté  toutes lignes % toutes   PI/PE  % PI/PE
+0           inconnu       15289124  55.94 %  241326  17.47 %
+1            fluide       10638134  38.92 %  759116  54.95 %
+2        pré-saturé         919090   3.36 %  257247  18.62 %
+3            saturé         367261   1.34 %  113265   8.20 %
+4            bloqué         119984   0.44 %   10637   0.77 %
+
+--- etat_barre — modalités observées ---
+  libellé documenté  toutes lignes % toutes    PI/PE  % PI/PE
+1            ouvert        2883344  10.55 %  1165717  84.37 %
+2             barré         653476   2.39 %    27564   2.00 %
+3          invalide       23796773  87.06 %   188310  13.63 %
+
+--- etat_barre × disponibilité de q et k (PI/PE) ---
+q dispo      False            True      All
+k dispo      False    True    True         
+etat_barre                                 
+1            47716  184123  933878  1165717
+2             5300    5314   16950    27564
+3           188310       0       0   188310
+All         241326  189437  950828  1381591
+Lignes ouvertes (etat_barre=1) : 1,165,717 (84.37 %) | q manquant : 231,839 (19.89 %) | k manquant : 47,716 (4.09 %)
+Tronçons PI/PE sans aucune ligne ouverte : ['5172', '5178', '5180', '5202', '5212', '5271', '5341', '5350', '5352', '5357', '5359', '5420', '5423', '5426', '5427', '5428', '5443', '5445', '5448', '5449', '5452', '5454', '5930']
+
+--- Tronçons sans aucune mesure de q sur leurs lignes ouvertes : 22 ---
+                libelle sens  lignes_ouvertes
+iu_ac                                        
+5170       PE_Quai_Issy   PE             8135
+5177          PE_Plaine   PE             8127
+5179        PE_Brancion   PE             8034
+5200        PI_Brancion   PI             8129
+5210          PI_Sevres   PI             8126
+5217   PI_Point_du_Jour   PI             7986
+5268      PE_A6B_Italie   PE             8145
+5300          PI_Choisy   PI             8147
+5339       PI_Charenton   PI             8117
+5347   PE_Louis_Lumiere   PE             8158
+5351        PE_Bagnolet   PE             8158
+5356    PI_Menilmontant   PI             7996
+5358              PI_A3   PI             7990
+5418      PE_Champerret   PE             8105
+5422          PE_Ternes   PE             8091
+5424         PE_Maillot   PE             8001
+5429    PI_Armenonville   PI             8077
+5442       PE_Mortemart   PE             8013
+5444         PE_Auteuil   PE             8013
+5447        PE_St_Cloud   PE             8113
+5451    PI_Parc_Princes   PI             7992
+5453         PI_Auteuil   PI             7992
+
+--- Tronçons sans aucune mesure de k sur leurs lignes ouvertes : 0 ---
+(aucun)
+
+--- k (classes de la notice) × etat_trafic (PI/PE, sans modification) ---
+etat_trafic            0       1       2       3      4      All
+k                                                               
+15≤k<30                0       0  257247       0      0   257247
+30≤k<50                0       0       0  113265      0   113265
+k non disponible  241326       0       0       0      0   241326
+k<15                   0  759116       0       0      0   759116
+k≥50                   0       0       0       0  10637    10637
+All               241326  759116  257247  113265  10637  1381591
+
+====================================================================================================
+ANNÉE 2024 — 9. CONTRÔLES DE QUALITÉ (PI/PE)
+====================================================================================================
+Lignes PI/PE : 1,381,591 | iu_ac manquant : 0 | t_1h vide : 0 | t_1h non parsable : 0
+
+--- Doublons sur (iu_ac, t_1h) — PI/PE, dans l'année ---
+Aucun doublon.
+
+--- Interruptions collectives ---
+Heures sans aucune ligne (tout le réseau) : 511
+Heures sans aucune ligne PI/PE : 511
+              début                 fin  nombre
+2024-03-28 04:00:00 2024-04-01 00:00:00      93
+2024-06-09 15:00:00 2024-06-09 15:00:00       1
+2024-11-12 17:00:00 2024-11-15 09:00:00      65
+2024-11-15 11:00:00 2024-11-22 04:00:00     162
+2024-11-22 10:00:00 2024-11-24 02:00:00      41
+2024-11-24 04:00:00 2024-11-25 13:00:00      34
+2024-11-25 16:00:00 2024-11-25 22:00:00       7
+2024-11-26 02:00:00 2024-11-26 09:00:00       8
+2024-11-26 12:00:00 2024-11-26 13:00:00       2
+2024-11-26 16:00:00 2024-11-26 22:00:00       7
+2024-11-27 01:00:00 2024-11-27 05:00:00       5
+2024-11-27 08:00:00 2024-11-28 02:00:00      19
+2024-11-28 05:00:00 2024-11-29 15:00:00      35
+2024-11-29 18:00:00 2024-11-29 23:00:00       6
+2024-11-30 01:00:00 2024-12-01 02:00:00      26
+Heures avec lignes PI/PE présentes mais aucun k disponible : 145
+              début                 fin  nombre
+2024-01-02 13:00:00 2024-01-02 13:00:00       1
+2024-01-03 13:00:00 2024-01-03 13:00:00       1
+2024-01-03 16:00:00 2024-01-03 16:00:00       1
+2024-01-08 11:00:00 2024-01-08 11:00:00       1
+2024-01-09 10:00:00 2024-01-09 10:00:00       1
+2024-01-10 09:00:00 2024-01-10 09:00:00       1
+2024-01-12 02:00:00 2024-01-12 02:00:00       1
+2024-01-12 09:00:00 2024-01-12 10:00:00       2
+2024-01-13 20:00:00 2024-01-13 20:00:00       1
+2024-01-15 07:00:00 2024-01-15 07:00:00       1
+2024-01-17 09:00:00 2024-01-17 09:00:00       1
+2024-01-17 11:00:00 2024-01-17 12:00:00       2
+2024-01-17 14:00:00 2024-01-17 14:00:00       1
+2024-01-18 14:00:00 2024-01-18 14:00:00       1
+2024-01-21 12:00:00 2024-01-21 12:00:00       1
+2024-01-25 10:00:00 2024-01-25 11:00:00       2
+2024-01-25 13:00:00 2024-01-25 13:00:00       1
+2024-01-27 17:00:00 2024-01-27 17:00:00       1
+2024-01-30 12:00:00 2024-01-30 12:00:00       1
+2024-02-01 11:00:00 2024-02-01 11:00:00       1
+2024-02-08 11:00:00 2024-02-08 12:00:00       2
+2024-02-08 23:00:00 2024-02-08 23:00:00       1
+2024-02-12 13:00:00 2024-02-12 13:00:00       1
+2024-02-14 13:00:00 2024-02-14 13:00:00       1
+2024-02-18 15:00:00 2024-02-18 15:00:00       1
+2024-02-20 09:00:00 2024-02-20 09:00:00       1
+2024-02-22 15:00:00 2024-02-22 15:00:00       1
+2024-02-22 17:00:00 2024-02-22 17:00:00       1
+2024-02-29 11:00:00 2024-02-29 11:00:00       1
+2024-03-03 19:00:00 2024-03-03 19:00:00       1
+2024-03-05 02:00:00 2024-03-05 02:00:00       1
+2024-03-07 14:00:00 2024-03-07 14:00:00       1
+2024-03-08 08:00:00 2024-03-08 08:00:00       1
+2024-03-11 06:00:00 2024-03-11 06:00:00       1
+2024-03-13 13:00:00 2024-03-13 13:00:00       1
+2024-03-19 17:00:00 2024-03-19 18:00:00       2
+2024-03-20 11:00:00 2024-03-20 11:00:00       1
+2024-03-20 16:00:00 2024-03-20 16:00:00       1
+2024-04-02 10:00:00 2024-04-02 10:00:00       1
+2024-04-02 17:00:00 2024-04-02 17:00:00       1
+2024-04-03 05:00:00 2024-04-03 06:00:00       2
+2024-04-04 11:00:00 2024-04-04 11:00:00       1
+2024-04-04 13:00:00 2024-04-04 13:00:00       1
+2024-04-04 16:00:00 2024-04-04 16:00:00       1
+2024-04-04 23:00:00 2024-04-04 23:00:00       1
+2024-04-05 03:00:00 2024-04-05 17:00:00      15
+2024-04-08 03:00:00 2024-04-08 03:00:00       1
+2024-04-10 13:00:00 2024-04-10 13:00:00       1
+2024-04-10 19:00:00 2024-04-10 19:00:00       1
+2024-04-12 12:00:00 2024-04-12 12:00:00       1
+2024-04-12 16:00:00 2024-04-12 17:00:00       2
+2024-04-12 19:00:00 2024-04-12 19:00:00       1
+2024-04-12 22:00:00 2024-04-12 23:00:00       2
+2024-04-13 01:00:00 2024-04-13 02:00:00       2
+2024-04-13 04:00:00 2024-04-13 04:00:00       1
+2024-04-20 14:00:00 2024-04-20 14:00:00       1
+2024-04-29 12:00:00 2024-04-29 12:00:00       1
+2024-04-29 19:00:00 2024-04-29 19:00:00       1
+2024-05-01 17:00:00 2024-05-01 17:00:00       1
+2024-05-11 23:00:00 2024-05-11 23:00:00       1
+2024-05-13 15:00:00 2024-05-13 15:00:00       1
+2024-05-13 19:00:00 2024-05-13 19:00:00       1
+2024-05-14 13:00:00 2024-05-14 13:00:00       1
+2024-05-14 15:00:00 2024-05-14 15:00:00       1
+2024-05-14 17:00:00 2024-05-14 17:00:00       1
+2024-05-14 19:00:00 2024-05-14 19:00:00       1
+2024-05-16 09:00:00 2024-05-16 09:00:00       1
+2024-05-16 12:00:00 2024-05-16 12:00:00       1
+2024-05-16 16:00:00 2024-05-16 16:00:00       1
+2024-05-16 19:00:00 2024-05-16 19:00:00       1
+2024-05-17 09:00:00 2024-05-17 10:00:00       2
+2024-05-17 12:00:00 2024-05-17 12:00:00       1
+2024-05-26 07:00:00 2024-05-26 08:00:00       2
+2024-05-29 10:00:00 2024-05-29 10:00:00       1
+2024-06-02 12:00:00 2024-06-02 13:00:00       2
+2024-06-04 19:00:00 2024-06-04 19:00:00       1
+2024-06-09 13:00:00 2024-06-09 13:00:00       1
+2024-06-10 15:00:00 2024-06-10 16:00:00       2
+2024-06-12 09:00:00 2024-06-12 09:00:00       1
+2024-06-13 09:00:00 2024-06-13 10:00:00       2
+2024-06-13 16:00:00 2024-06-13 17:00:00       2
+2024-06-20 16:00:00 2024-06-20 16:00:00       1
+2024-06-24 13:00:00 2024-06-24 14:00:00       2
+2024-07-04 15:00:00 2024-07-04 15:00:00       1
+2024-07-11 11:00:00 2024-07-11 12:00:00       2
+2024-07-17 07:00:00 2024-07-17 07:00:00       1
+2024-07-24 08:00:00 2024-07-24 08:00:00       1
+2024-07-25 09:00:00 2024-07-25 11:00:00       3
+2024-09-04 08:00:00 2024-09-04 09:00:00       2
+2024-09-12 12:00:00 2024-09-12 13:00:00       2
+2024-09-17 16:00:00 2024-09-17 16:00:00       1
+2024-09-21 09:00:00 2024-09-21 14:00:00       6
+2024-09-25 22:00:00 2024-09-26 01:00:00       4
+2024-10-17 11:00:00 2024-10-17 11:00:00       1
+2024-10-18 10:00:00 2024-10-18 10:00:00       1
+2024-10-27 03:00:00 2024-10-27 03:00:00       1
+2024-12-04 09:00:00 2024-12-04 09:00:00       1
+2024-12-09 12:00:00 2024-12-09 12:00:00       1
+2024-12-11 12:00:00 2024-12-11 12:00:00       1
+2024-12-16 00:00:00 2024-12-16 00:00:00       1
+2024-12-17 13:00:00 2024-12-17 13:00:00       1
+2024-12-19 10:00:00 2024-12-19 10:00:00       1
+(Les interruptions individuelles figurent dans le tableau de couverture par tronçon.)
+
+--- Nœuds amont/aval : identifiants associés à plusieurs couples (iu_nd_amont, iu_nd_aval) ---
+Tronçons concernés : 0
+(aucun)

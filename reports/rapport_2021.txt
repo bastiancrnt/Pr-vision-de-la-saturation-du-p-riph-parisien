@@ -1,0 +1,693 @@
+
+[2021] 59 fichiers détectés dans data\2021
+[2021] 1/59 trafic_capteurs_2021_W00_20210101_20210108.txt ... 555,744 lignes, 0 rejetées, 0.7 s
+[2021] 2/59 trafic_capteurs_2021_W01_20210108_20210115.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 3/59 trafic_capteurs_2021_W02_20210115_20210122.txt ... 555,744 lignes, 0 rejetées, 0.6 s
+[2021] 4/59 trafic_capteurs_2021_W03_20210122_20210129.txt ... 555,744 lignes, 0 rejetées, 0.6 s
+[2021] 5/59 trafic_capteurs_2021_W04_20210129_20210201.txt ... 238,176 lignes, 0 rejetées, 0.3 s
+[2021] 6/59 trafic_capteurs_2021_W05_20210201_20210208.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 7/59 trafic_capteurs_2021_W06_20210208_20210215.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 8/59 trafic_capteurs_2021_W07_20210215_20210222.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 9/59 trafic_capteurs_2021_W08_20210222_20210301.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 10/59 trafic_capteurs_2021_W09_20210301_20210308.txt ... 555,744 lignes, 0 rejetées, 0.6 s
+[2021] 11/59 trafic_capteurs_2021_W10_20210308_20210315.txt ... 555,744 lignes, 0 rejetées, 0.6 s
+[2021] 12/59 trafic_capteurs_2021_W11_20210315_20210322.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 13/59 trafic_capteurs_2021_W12_20210322_20210329.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 14/59 trafic_capteurs_2021_W13_20210329_20210401.txt ... 238,176 lignes, 0 rejetées, 0.3 s
+[2021] 15/59 trafic_capteurs_2021_W13_20210401_20210405.txt ... 317,568 lignes, 0 rejetées, 0.3 s
+[2021] 16/59 trafic_capteurs_2021_W14_20210405_20210412.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 17/59 trafic_capteurs_2021_W15_20210412_20210419.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 18/59 trafic_capteurs_2021_W16_20210419_20210426.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 19/59 trafic_capteurs_2021_W17_20210426_20210501.txt ... 396,960 lignes, 0 rejetées, 0.4 s
+[2021] 20/59 trafic_capteurs_2021_W17_20210501_20210508.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 21/59 trafic_capteurs_2021_W18_20210508_20210515.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 22/59 trafic_capteurs_2021_W19_20210515_20210522.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 23/59 trafic_capteurs_2021_W20_20210522_20210529.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 24/59 trafic_capteurs_2021_W21_20210529_20210601.txt ... 238,176 lignes, 0 rejetées, 0.3 s
+[2021] 25/59 trafic_capteurs_2021_W22_20210601_20210608.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 26/59 trafic_capteurs_2021_W23_20210608_20210615.txt ... 555,744 lignes, 0 rejetées, 0.6 s
+[2021] 27/59 trafic_capteurs_2021_W24_20210615_20210622.txt ... 552,436 lignes, 0 rejetées, 0.6 s
+[2021] 28/59 trafic_capteurs_2021_W25_20210622_20210629.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 29/59 trafic_capteurs_2021_W26_20210629_20210701.txt ... 158,784 lignes, 0 rejetées, 0.2 s
+[2021] 30/59 trafic_capteurs_2021_W26_20210701_20210706.txt ... 396,960 lignes, 0 rejetées, 0.5 s
+[2021] 31/59 trafic_capteurs_2021_W27_20210706_20210713.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 32/59 trafic_capteurs_2021_W28_20210713_20210720.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 33/59 trafic_capteurs_2021_W29_20210720_20210727.txt ... 555,744 lignes, 0 rejetées, 0.6 s
+[2021] 34/59 trafic_capteurs_2021_W30_20210727_20210801.txt ... 396,960 lignes, 0 rejetées, 0.4 s
+[2021] 35/59 trafic_capteurs_2021_W30_20210801_20210808.txt ... 552,436 lignes, 0 rejetées, 0.5 s
+[2021] 36/59 trafic_capteurs_2021_W31_20210808_20210815.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 37/59 trafic_capteurs_2021_W32_20210815_20210822.txt ... 555,744 lignes, 0 rejetées, 0.6 s
+[2021] 38/59 trafic_capteurs_2021_W33_20210822_20210829.txt ... 555,744 lignes, 0 rejetées, 0.6 s
+[2021] 39/59 trafic_capteurs_2021_W34_20210829_20210901.txt ... 238,176 lignes, 0 rejetées, 0.3 s
+[2021] 40/59 trafic_capteurs_2021_W35_20210901_20210908.txt ... 555,744 lignes, 0 rejetées, 0.6 s
+[2021] 41/59 trafic_capteurs_2021_W36_20210908_20210915.txt ... 555,744 lignes, 0 rejetées, 0.6 s
+[2021] 42/59 trafic_capteurs_2021_W37_20210915_20210922.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 43/59 trafic_capteurs_2021_W38_20210922_20210929.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 44/59 trafic_capteurs_2021_W39_20210929_20211001.txt ... 158,784 lignes, 0 rejetées, 0.2 s
+[2021] 45/59 trafic_capteurs_2021_W39_20211001_20211008.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 46/59 trafic_capteurs_2021_W40_20211008_20211015.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 47/59 trafic_capteurs_2021_W41_20211015_20211022.txt ... 555,744 lignes, 0 rejetées, 0.6 s
+[2021] 48/59 trafic_capteurs_2021_W42_20211022_20211029.txt ... 552,436 lignes, 0 rejetées, 0.5 s
+[2021] 49/59 trafic_capteurs_2021_W43_20211029_20211101.txt ... 238,176 lignes, 0 rejetées, 0.3 s
+[2021] 50/59 trafic_capteurs_2021_W44_20211101_20211108.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 51/59 trafic_capteurs_2021_W45_20211108_20211115.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 52/59 trafic_capteurs_2021_W46_20211115_20211122.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 53/59 trafic_capteurs_2021_W47_20211122_20211129.txt ... 555,744 lignes, 0 rejetées, 0.6 s
+[2021] 54/59 trafic_capteurs_2021_W48_20211129_20211201.txt ... 158,784 lignes, 0 rejetées, 0.2 s
+[2021] 55/59 trafic_capteurs_2021_W48_20211201_20211208.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 56/59 trafic_capteurs_2021_W49_20211208_20211215.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 57/59 trafic_capteurs_2021_W50_20211215_20211222.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 58/59 trafic_capteurs_2021_W51_20211222_20211229.txt ... 555,744 lignes, 0 rejetées, 0.5 s
+[2021] 59/59 trafic_capteurs_2021_W52_20211229_20220101.txt ... 238,176 lignes, 0 rejetées, 0.3 s
+
+====================================================================================================
+ANNÉE 2021 — 4. INFORMATIONS GÉNÉRALES
+====================================================================================================
+
+--- Fichiers ---
+                                       fichier    Mo       encodage  colonnes  lignes  rejetées  secondes erreur
+trafic_capteurs_2021_W00_20210101_20210108.txt 127.9 UTF-8 sans BOM        12  555744         0       0.7       
+trafic_capteurs_2021_W01_20210108_20210115.txt 128.1 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W02_20210115_20210122.txt 128.0 UTF-8 sans BOM        12  555744         0       0.6       
+trafic_capteurs_2021_W03_20210122_20210129.txt 128.0 UTF-8 sans BOM        12  555744         0       0.6       
+trafic_capteurs_2021_W04_20210129_20210201.txt  54.9 UTF-8 sans BOM        12  238176         0       0.3       
+trafic_capteurs_2021_W05_20210201_20210208.txt 128.0 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W06_20210208_20210215.txt 128.1 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W07_20210215_20210222.txt 128.1 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W08_20210222_20210301.txt 128.1 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W09_20210301_20210308.txt 128.1 UTF-8 sans BOM        12  555744         0       0.6       
+trafic_capteurs_2021_W10_20210308_20210315.txt 128.1 UTF-8 sans BOM        12  555744         0       0.6       
+trafic_capteurs_2021_W11_20210315_20210322.txt 128.1 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W12_20210322_20210329.txt 128.0 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W13_20210329_20210401.txt  54.9 UTF-8 sans BOM        12  238176         0       0.3       
+trafic_capteurs_2021_W13_20210401_20210405.txt  73.2 UTF-8 sans BOM        12  317568         0       0.3       
+trafic_capteurs_2021_W14_20210405_20210412.txt 128.1 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W15_20210412_20210419.txt 128.1 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W16_20210419_20210426.txt 127.9 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W17_20210426_20210501.txt  91.5 UTF-8 sans BOM        12  396960         0       0.4       
+trafic_capteurs_2021_W17_20210501_20210508.txt 128.1 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W18_20210508_20210515.txt 128.1 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W19_20210515_20210522.txt 128.1 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W20_20210522_20210529.txt 128.0 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W21_20210529_20210601.txt  54.9 UTF-8 sans BOM        12  238176         0       0.3       
+trafic_capteurs_2021_W22_20210601_20210608.txt 128.0 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W23_20210608_20210615.txt 128.1 UTF-8 sans BOM        12  555744         0       0.6       
+trafic_capteurs_2021_W24_20210615_20210622.txt 127.3 UTF-8 sans BOM        12  552436         0       0.6       
+trafic_capteurs_2021_W25_20210622_20210629.txt 128.0 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W26_20210629_20210701.txt  36.6 UTF-8 sans BOM        12  158784         0       0.2       
+trafic_capteurs_2021_W26_20210701_20210706.txt  91.4 UTF-8 sans BOM        12  396960         0       0.5       
+trafic_capteurs_2021_W27_20210706_20210713.txt 128.0 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W28_20210713_20210720.txt 127.9 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W29_20210720_20210727.txt 127.9 UTF-8 sans BOM        12  555744         0       0.6       
+trafic_capteurs_2021_W30_20210727_20210801.txt  91.4 UTF-8 sans BOM        12  396960         0       0.4       
+trafic_capteurs_2021_W30_20210801_20210808.txt 127.1 UTF-8 sans BOM        12  552436         0       0.5       
+trafic_capteurs_2021_W31_20210808_20210815.txt 127.8 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W32_20210815_20210822.txt 127.8 UTF-8 sans BOM        12  555744         0       0.6       
+trafic_capteurs_2021_W33_20210822_20210829.txt 127.9 UTF-8 sans BOM        12  555744         0       0.6       
+trafic_capteurs_2021_W34_20210829_20210901.txt  54.8 UTF-8 sans BOM        12  238176         0       0.3       
+trafic_capteurs_2021_W35_20210901_20210908.txt 127.9 UTF-8 sans BOM        12  555744         0       0.6       
+trafic_capteurs_2021_W36_20210908_20210915.txt 127.9 UTF-8 sans BOM        12  555744         0       0.6       
+trafic_capteurs_2021_W37_20210915_20210922.txt 127.9 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W38_20210922_20210929.txt 127.9 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W39_20210929_20211001.txt  36.6 UTF-8 sans BOM        12  158784         0       0.2       
+trafic_capteurs_2021_W39_20211001_20211008.txt 127.9 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W40_20211008_20211015.txt 127.9 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W41_20211015_20211022.txt 127.9 UTF-8 sans BOM        12  555744         0       0.6       
+trafic_capteurs_2021_W42_20211022_20211029.txt 127.1 UTF-8 sans BOM        12  552436         0       0.5       
+trafic_capteurs_2021_W43_20211029_20211101.txt  54.8 UTF-8 sans BOM        12  238176         0       0.3       
+trafic_capteurs_2021_W44_20211101_20211108.txt 127.9 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W45_20211108_20211115.txt 127.9 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W46_20211115_20211122.txt 127.9 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W47_20211122_20211129.txt 127.9 UTF-8 sans BOM        12  555744         0       0.6       
+trafic_capteurs_2021_W48_20211129_20211201.txt  36.5 UTF-8 sans BOM        12  158784         0       0.2       
+trafic_capteurs_2021_W48_20211201_20211208.txt 127.9 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W49_20211208_20211215.txt 127.8 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W50_20211215_20211222.txt 127.9 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W51_20211222_20211229.txt 127.9 UTF-8 sans BOM        12  555744         0       0.5       
+trafic_capteurs_2021_W52_20211229_20220101.txt  54.8 UTF-8 sans BOM        12  238176         0       0.3       
+Fichiers détectés : 59 | lus sans erreur : 59 | avec erreur : 0
+Taille totale : 6,994,072,367 octets (6.514 Gio)
+Lignes lues : 28,968,156 | lignes rejetées : 0
+
+--- Colonnes : présence, types observés (premier bloc de chaque fichier), valeurs manquantes ---
+                  fichiers avec la colonne types observés    lignes  manquants % manquants
+etat_barre                              59         entier  28968156          0      0.00 %
+etat_trafic                             59         entier  28968156          0      0.00 %
+iu_ac                                   59         entier  28968156          0      0.00 %
+k                                       59        décimal  28968156   13452687     46.44 %
+libelle                                 59          texte  28968156          0      0.00 %
+q                                       59        décimal  28968156   13751041     47.47 %
+t_1h                                    59     date-heure  28968156          0      0.00 %
+iu_nd_amont                             59         entier  28968156          0      0.00 %
+iu_nd_aval                              59         entier  28968156          0      0.00 %
+libelle_nd_amont                        59          texte  28968156          0      0.00 %
+libelle_nd_aval                         59          texte  28968156          0      0.00 %
+Colonnes géométriques présentes mais non chargées : ['dessin']
+Tronçons distincts (iu_ac, toutes lignes) : 3,308
+
+====================================================================================================
+ANNÉE 2021 — 5. COUVERTURE TEMPORELLE (toutes lignes)
+====================================================================================================
+
+--- Formats d'horodatage (chiffres remplacés par 9) et offsets ---
+                       lignes
+motif                        
+9999-99-99 99:99:99  28968156
+                  lignes
+offset                  
+<aucun offset>  28968156
+Horodatages vides : 0 | non parsables : 0 lignes (0 valeurs distinctes)
+Convention : heure murale telle qu'écrite (offset éventuel retiré, aucun fuseau attribué).
+Min : 2021-01-01 01:00:00 | Max : 2022-01-01 00:00:00
+Jours distincts : 366 | horodatages distincts : 8,757
+Lignes dont l'année de comptage ≠ dossier 2021 : 3,308
+      lignes
+ts          
+2022    3308
+
+--- Lignes et tronçons distincts par mois (toutes lignes) ---
+          lignes  tronçons distincts
+ts                                  
+2021-01  2457844                3308
+2021-02  2222976                3308
+2021-03  2461152                3308
+2021-04  2381760                3308
+2021-05  2461152                3308
+2021-06  2378452                3308
+2021-07  2461152                3308
+2021-08  2457844                3308
+2021-09  2381760                3308
+2021-10  2457844                3308
+2021-11  2381760                3308
+2021-12  2461152                3308
+2022-01     3308                3308
+
+--- Lignes par jour ---
+min 3,308 | max 79,392 | moyenne 79,148.0 | médiane 79,392.0
+10 jours les moins représentés :
+            lignes
+ts                
+2022-01-01    3308
+2021-01-01   76084
+2021-06-17   76084
+2021-08-05   76084
+2021-10-26   76084
+2021-01-02   79392
+2021-01-03   79392
+2021-01-04   79392
+2021-01-05   79392
+2021-01-06   79392
+
+--- Jours entièrement absents (calendrier 2021) : 0 ---
+(aucun)
+
+--- Heures manquantes entre min et max observés : 3 (intervalles) ---
+              début                 fin  nombre
+2021-06-17 16:00:00 2021-06-17 16:00:00       1
+2021-08-05 05:00:00 2021-08-05 05:00:00       1
+2021-10-26 22:00:00 2021-10-26 22:00:00       1
+Horodatages hors grille horaire pleine (minutes/secondes ≠ 0) : 0
+
+--- Bornes temporelles par fichier et chevauchements ---
+                                       fichier                 min        max  horodatages
+trafic_capteurs_2021_W00_20210101_20210108.txt 2021-01-01 01:00:00 2021-01-08          168
+trafic_capteurs_2021_W01_20210108_20210115.txt 2021-01-08 01:00:00 2021-01-15          168
+trafic_capteurs_2021_W02_20210115_20210122.txt 2021-01-15 01:00:00 2021-01-22          168
+trafic_capteurs_2021_W03_20210122_20210129.txt 2021-01-22 01:00:00 2021-01-29          168
+trafic_capteurs_2021_W04_20210129_20210201.txt 2021-01-29 01:00:00 2021-02-01           72
+trafic_capteurs_2021_W05_20210201_20210208.txt 2021-02-01 01:00:00 2021-02-08          168
+trafic_capteurs_2021_W06_20210208_20210215.txt 2021-02-08 01:00:00 2021-02-15          168
+trafic_capteurs_2021_W07_20210215_20210222.txt 2021-02-15 01:00:00 2021-02-22          168
+trafic_capteurs_2021_W08_20210222_20210301.txt 2021-02-22 01:00:00 2021-03-01          168
+trafic_capteurs_2021_W09_20210301_20210308.txt 2021-03-01 01:00:00 2021-03-08          168
+trafic_capteurs_2021_W10_20210308_20210315.txt 2021-03-08 01:00:00 2021-03-15          168
+trafic_capteurs_2021_W11_20210315_20210322.txt 2021-03-15 01:00:00 2021-03-22          168
+trafic_capteurs_2021_W12_20210322_20210329.txt 2021-03-22 01:00:00 2021-03-29          168
+trafic_capteurs_2021_W13_20210329_20210401.txt 2021-03-29 01:00:00 2021-04-01           72
+trafic_capteurs_2021_W13_20210401_20210405.txt 2021-04-01 01:00:00 2021-04-05           96
+trafic_capteurs_2021_W14_20210405_20210412.txt 2021-04-05 01:00:00 2021-04-12          168
+trafic_capteurs_2021_W15_20210412_20210419.txt 2021-04-12 01:00:00 2021-04-19          168
+trafic_capteurs_2021_W16_20210419_20210426.txt 2021-04-19 01:00:00 2021-04-26          168
+trafic_capteurs_2021_W17_20210426_20210501.txt 2021-04-26 01:00:00 2021-05-01          120
+trafic_capteurs_2021_W17_20210501_20210508.txt 2021-05-01 01:00:00 2021-05-08          168
+trafic_capteurs_2021_W18_20210508_20210515.txt 2021-05-08 01:00:00 2021-05-15          168
+trafic_capteurs_2021_W19_20210515_20210522.txt 2021-05-15 01:00:00 2021-05-22          168
+trafic_capteurs_2021_W20_20210522_20210529.txt 2021-05-22 01:00:00 2021-05-29          168
+trafic_capteurs_2021_W21_20210529_20210601.txt 2021-05-29 01:00:00 2021-06-01           72
+trafic_capteurs_2021_W22_20210601_20210608.txt 2021-06-01 01:00:00 2021-06-08          168
+trafic_capteurs_2021_W23_20210608_20210615.txt 2021-06-08 01:00:00 2021-06-15          168
+trafic_capteurs_2021_W24_20210615_20210622.txt 2021-06-15 01:00:00 2021-06-22          167
+trafic_capteurs_2021_W25_20210622_20210629.txt 2021-06-22 01:00:00 2021-06-29          168
+trafic_capteurs_2021_W26_20210629_20210701.txt 2021-06-29 01:00:00 2021-07-01           48
+trafic_capteurs_2021_W26_20210701_20210706.txt 2021-07-01 01:00:00 2021-07-06          120
+trafic_capteurs_2021_W27_20210706_20210713.txt 2021-07-06 01:00:00 2021-07-13          168
+trafic_capteurs_2021_W28_20210713_20210720.txt 2021-07-13 01:00:00 2021-07-20          168
+trafic_capteurs_2021_W29_20210720_20210727.txt 2021-07-20 01:00:00 2021-07-27          168
+trafic_capteurs_2021_W30_20210727_20210801.txt 2021-07-27 01:00:00 2021-08-01          120
+trafic_capteurs_2021_W30_20210801_20210808.txt 2021-08-01 01:00:00 2021-08-08          167
+trafic_capteurs_2021_W31_20210808_20210815.txt 2021-08-08 01:00:00 2021-08-15          168
+trafic_capteurs_2021_W32_20210815_20210822.txt 2021-08-15 01:00:00 2021-08-22          168
+trafic_capteurs_2021_W33_20210822_20210829.txt 2021-08-22 01:00:00 2021-08-29          168
+trafic_capteurs_2021_W34_20210829_20210901.txt 2021-08-29 01:00:00 2021-09-01           72
+trafic_capteurs_2021_W35_20210901_20210908.txt 2021-09-01 01:00:00 2021-09-08          168
+trafic_capteurs_2021_W36_20210908_20210915.txt 2021-09-08 01:00:00 2021-09-15          168
+trafic_capteurs_2021_W37_20210915_20210922.txt 2021-09-15 01:00:00 2021-09-22          168
+trafic_capteurs_2021_W38_20210922_20210929.txt 2021-09-22 01:00:00 2021-09-29          168
+trafic_capteurs_2021_W39_20210929_20211001.txt 2021-09-29 01:00:00 2021-10-01           48
+trafic_capteurs_2021_W39_20211001_20211008.txt 2021-10-01 01:00:00 2021-10-08          168
+trafic_capteurs_2021_W40_20211008_20211015.txt 2021-10-08 01:00:00 2021-10-15          168
+trafic_capteurs_2021_W41_20211015_20211022.txt 2021-10-15 01:00:00 2021-10-22          168
+trafic_capteurs_2021_W42_20211022_20211029.txt 2021-10-22 01:00:00 2021-10-29          167
+trafic_capteurs_2021_W43_20211029_20211101.txt 2021-10-29 01:00:00 2021-11-01           72
+trafic_capteurs_2021_W44_20211101_20211108.txt 2021-11-01 01:00:00 2021-11-08          168
+trafic_capteurs_2021_W45_20211108_20211115.txt 2021-11-08 01:00:00 2021-11-15          168
+trafic_capteurs_2021_W46_20211115_20211122.txt 2021-11-15 01:00:00 2021-11-22          168
+trafic_capteurs_2021_W47_20211122_20211129.txt 2021-11-22 01:00:00 2021-11-29          168
+trafic_capteurs_2021_W48_20211129_20211201.txt 2021-11-29 01:00:00 2021-12-01           48
+trafic_capteurs_2021_W48_20211201_20211208.txt 2021-12-01 01:00:00 2021-12-08          168
+trafic_capteurs_2021_W49_20211208_20211215.txt 2021-12-08 01:00:00 2021-12-15          168
+trafic_capteurs_2021_W50_20211215_20211222.txt 2021-12-15 01:00:00 2021-12-22          168
+trafic_capteurs_2021_W51_20211222_20211229.txt 2021-12-22 01:00:00 2021-12-29          168
+trafic_capteurs_2021_W52_20211229_20220101.txt 2021-12-29 01:00:00 2022-01-01           72
+Paires de fichiers consécutifs qui se chevauchent : 0
+Horodatages présents dans plusieurs fichiers : 0
+
+--- Changements d'heure (dernier dimanche de mars / octobre), heures 00:00 à 05:00 ---
+         horodatage  lignes (toutes)  lignes PI/PE  clés PI/PE dupliquées
+2021-03-28 00:00:00             3308           167                      0
+2021-03-28 01:00:00             3308           167                      0
+2021-03-28 02:00:00             3308           167                      0
+2021-03-28 03:00:00             3308           167                      0
+2021-03-28 04:00:00             3308           167                      0
+2021-03-28 05:00:00             3308           167                      0
+2021-10-31 00:00:00             3308           167                      0
+2021-10-31 01:00:00             3308           167                      0
+2021-10-31 02:00:00             3308           167                      0
+2021-10-31 03:00:00             3308           167                      0
+2021-10-31 04:00:00             3308           167                      0
+2021-10-31 05:00:00             3308           167                      0
+
+====================================================================================================
+ANNÉE 2021 — 6. PÉRIPHÉRIQUE PI_/PE_
+====================================================================================================
+    lignes  tronçons distincts  référence actuelle
+PE  744345                  85                  85
+PI  718074                  82                  82
+PI vs arcs.csv : absents = aucun ; supplémentaires = aucun
+PE vs arcs.csv : absents = aucun ; supplémentaires = aucun
+
+--- Tronçons présents par mois et par sens ---
+sens     PE  PI
+ts             
+2021-01  85  82
+2021-02  85  82
+2021-03  85  82
+2021-04  85  82
+2021-05  85  82
+2021-06  85  82
+2021-07  85  82
+2021-08  85  82
+2021-09  85  82
+2021-10  85  82
+2021-11  85  82
+2021-12  85  82
+2022-01  85  82
+
+--- Associations identifiant / libellé / sens ---
+Identifiants à plusieurs libellés : 0
+(aucun)
+Libellés à plusieurs identifiants : 0
+(aucun)
+Identifiants changeant de sens : 0
+(aucun)
+
+--- Couverture individuelle par tronçon (grille horaire de l'année : 8760 heures) ---
+heures_absentes = heures de la grille sans aucune ligne ; lignes_sans_q/k = lignes présentes mais sans mesure ; trous mesurés sur heures absentes, bornes de grille incluses.
+                     libelle sens  lignes  heures               début        fin  lignes_sans_q  lignes_sans_k  trous internes  heures_absentes (grille année)  plus long trou (h)
+iu_ac                                                                                                                                                                             
+5443                  PE_A13   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757           8757               3                               3                 1.0
+5268           PE_A6B_Italie   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757            333               3                               3                 1.0
+5433        PE_Ambass_Russie   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            198            169               3                               3                 1.0
+5405        PE_Andre_Brechet   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            168            164               3                               3                 1.0
+5430         PE_Armenonville   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            517            221               3                               3                 1.0
+5233      PE_Arts_et_Metiers   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            109            104               3                               3                 1.0
+5414             PE_Asnieres   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            291            149               3                               3                 1.0
+5369        PE_Aubervilliers   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           2440           2404               3                               3                 1.0
+5444              PE_Auteuil   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757            151               3                               3                 1.0
+5351             PE_Bagnolet   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757            102               3                               3                 1.0
+5406          PE_Batignolles   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            477            473               3                               3                 1.0
+5322                PE_Bercy   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            170             80               3                               3                 1.0
+5179             PE_Brancion   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757            204               3                               3                 1.0
+5350           PE_Cartellier   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757           8757               3                               3                 1.0
+5418           PE_Champerret   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757             69               3                               3                 1.0
+5375         PE_Chapelle_Est   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            544            344               3                               3                 1.0
+5376       PE_Chapelle_Ouest   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            552            100               3                               3                 1.0
+5324            PE_Charenton   PE    8757    8757 2021-01-01 01:00:00 2022-01-01             79             63               3                               3                 1.0
+5370      PE_Charles_Hermite   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            574            487               3                               3                 1.0
+5273        PE_Charles_Leroy   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            872            344               3                               3                 1.0
+5182            PE_Chatillon   PE    8757    8757 2021-01-01 01:00:00 2022-01-01             89             64               3                               3                 1.0
+5363             PE_Chaumont   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            118             88               3                               3                 1.0
+5275               PE_Choisy   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            396            371               3                               3                 1.0
+5236   PE_Cite_Universitaire   PE    8757    8757 2021-01-01 01:00:00 2022-01-01             87             71               3                               3                 1.0
+5407               PE_Clichy   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            137            132               3                               3                 1.0
+5391         PE_Clignancourt   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            253            230               3                               3                 1.0
+5366              PE_Cloture   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            345            337               3                               3                 1.0
+5416           PE_Courcelles   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            297            271               3                               3                 1.0
+5328           PE_Courteline   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           1148           1123               3                               3                 1.0
+5431             PE_Dauphine   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           1032            661               3                               3                 1.0
+5326                PE_Doree   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            191             61               3                               3                 1.0
+5427      PE_General_Anselin   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757           8757               3                               3                 1.0
+5264             PE_Gentilly   PE    8757    8757 2021-01-01 01:00:00 2022-01-01             87             67               3                               3                 1.0
+5448       PE_Georges_Lafont   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757           8757               3                               3                 1.0
+5327               PE_Guyane   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            123             91               3                               3                 1.0
+5279              PE_Haubans   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           1233            226               3                               3                 1.0
+5172             PE_Heliport   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757           8757               3                               3                 1.0
+5352                PE_Ibsen   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757           8757               3                               3                 1.0
+5271               PE_Italie   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757           8757               3                               3                 1.0
+5277                 PE_Ivry   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            600            378               3                               3                 1.0
+5441        PE_Lac_Superieur   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           1872             83               3                               3                 1.0
+5181           PE_Lafenestre   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            228             65               3                               3                 1.0
+5330                PE_Lagny   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            471            454               3                               3                 1.0
+5354          PE_Leon_Frapie   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            142             88               3                               3                 1.0
+5361                PE_Lilas   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            619             88               3                               3                 1.0
+5347        PE_Louis_Lumiere   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757             72               3                               3                 1.0
+5178          PE_Louis_Vicat   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757           8757               3                               3                 1.0
+5424              PE_Maillot   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757             68               3                               3                 1.0
+5426         PE_Maillot_Bois   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757           8757               3                               3                 1.0
+5353         PE_Menilmontant   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            447            420               3                               3                 1.0
+5445              PE_Molitor   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757           8757               3                               3                 1.0
+5392           PE_Montmartre   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           1299           1279               3                               3                 1.0
+5331            PE_Montreuil   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            478            454               3                               3                 1.0
+5183            PE_Montrouge   PE    8757    8757 2021-01-01 01:00:00 2022-01-01             79             69               3                               3                 1.0
+5442            PE_Mortemart   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757            141               3                               3                 1.0
+5435               PE_Muette   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            123            109               3                               3                 1.0
+5437         PE_Muette_Passy   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            138             90               3                               3                 1.0
+5232              PE_Orleans   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            577            117               3                               3                 1.0
+5364               PE_Pantin   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           1833            102               3                               3                 1.0
+5176        PE_Parc_Expo_Est   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            442            357               3                               3                 1.0
+5175      PE_Parc_Expo_Ouest   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            684            187               3                               3                 1.0
+5446         PE_Parc_Princes   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            156            138               3                               3                 1.0
+5438                PE_Passy   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           1860             91               3                               3                 1.0
+5177               PE_Plaine   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757            215               3                               3                 1.0
+5184        PE_Point_du_Jour   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            117             99               3                               3                 1.0
+5390         PE_Poissonniers   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            209            205               3                               3                 1.0
+5319           PE_Pont_Amont   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            483            110               3                               3                 1.0
+5169            PE_Pont_aval   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            515             61               3                               3                 1.0
+5266              PE_Poterne   PE    8757    8757 2021-01-01 01:00:00 2022-01-01             91             81               3                               3                 1.0
+5362       PE_Pre_St_Gervais   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            114             91               3                               3                 1.0
+5170            PE_Quai_Issy   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757             88               3                               3                 1.0
+5282            PE_Quai_Ivry   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            370            220               3                               3                 1.0
+5423                 PE_RN13   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757           8757               3                               3                 1.0
+5325              PE_Reuilly   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            234             70               3                               3                 1.0
+5408              PE_Revolte   PE    8757    8757 2021-01-01 01:00:00 2022-01-01             89             83               3                               3                 1.0
+5173               PE_Sevres   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            321            138               3                               3                 1.0
+5447             PE_St_Cloud   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757            136               3                               3                 1.0
+5404              PE_St_Ouen   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            202            175               3                               3                 1.0
+5422               PE_Ternes   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757             78               3                               3                 1.0
+5180               PE_Vanves   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757           8757               3                               3                 1.0
+5367             PE_Villette   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            350            341               3                               3                 1.0
+5420             PE_Villiers   PE    8757    8757 2021-01-01 01:00:00 2022-01-01           8757           8757               3                               3                 1.0
+5329            PE_Vincennes   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            477            453               3                               3                 1.0
+5368      PE_Zac_Aubervillie   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            250            226               3                               3                 1.0
+5365               PE_Zenith   PE    8757    8757 2021-01-01 01:00:00 2022-01-01            826            818               3                               3                 1.0
+5454                  PI_A13   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           8757           8757               3                               3                 1.0
+5358                   PI_A3   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           8757            107               3                               3                 1.0
+5301                  PI_A6B   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            370            344               3                               3                 1.0
+5434        PI_Ambass_Russie   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            176            170               3                               3                 1.0
+5412        PI_Andre_Brechet   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            188            165               3                               3                 1.0
+5429         PI_Armenonville   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           8757            227               3                               3                 1.0
+5315         PI_Arts_Metiers   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            138            105               3                               3                 1.0
+5415             PI_Asnieres   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            191            150               3                               3                 1.0
+5380        PI_Aubervilliers   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           2414           2405               3                               3                 1.0
+5453              PI_Auteuil   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           8757            154               3                               3                 1.0
+5411          PI_Batignolles   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            494            474               3                               3                 1.0
+5343                PI_Bercy   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            261             80               3                               3                 1.0
+5200             PI_Brancion   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           8757             65               3                               3                 1.0
+5359           PI_Cartellier   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           8757           8757               3                               3                 1.0
+5419           PI_Champerret   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            103             70               3                               3                 1.0
+5378         PI_Chapelle_Est   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            409            345               3                               3                 1.0
+5377       PI_Chapelle_Ouest   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           1201            101               3                               3                 1.0
+5339            PI_Charenton   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           8757             63               3                               3                 1.0
+5379      PI_Charles_Hermite   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            582            488               3                               3                 1.0
+5186            PI_Chatillon   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            109             65               3                               3                 1.0
+5387             PI_Chaumont   PI    8757    8757 2021-01-01 01:00:00 2022-01-01             97             88               3                               3                 1.0
+5300               PI_Choisy   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           8757            372               3                               3                 1.0
+5930        PI_Choisy-Italie   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           8757           8757               3                               3                 1.0
+5314               PI_Cite_U   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           1202            110               3                               3                 1.0
+5410               PI_Clichy   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            148            130               3                               3                 1.0
+5394         PI_Clignancourt   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            247            230               3                               3                 1.0
+5384              PI_Cloture   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            351            337               3                               3                 1.0
+5417           PI_Courcelles   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            311            271               3                               3                 1.0
+5335           PI_Courteline   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           1176           1123               3                               3                 1.0
+5432             PI_Dauphine   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            806            664               3                               3                 1.0
+5337                PI_Doree   PI    8757    8757 2021-01-01 01:00:00 2022-01-01             87             62               3                               3                 1.0
+5312             PI_Gentilly   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            126             68               3                               3                 1.0
+5449       PI_Georges_Lafont   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           8757           8757               3                               3                 1.0
+5336               PI_Guyane   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            112             91               3                               3                 1.0
+5298              PI_Haubans   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            720            224               3                               3                 1.0
+5212             PI_Heliport   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           8757           8757               3                               3                 1.0
+5357                PI_Ibsen   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           8757           8757               3                               3                 1.0
+5302               PI_Italie   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            380            332               3                               3                 1.0
+5299                 PI_Ivry   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            533            378               3                               3                 1.0
+5456        PI_Lac_Superieur   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            161             82               3                               3                 1.0
+5187           PI_Lafenestre   PI    8757    8757 2021-01-01 01:00:00 2022-01-01             71             64               3                               3                 1.0
+5333                PI_Lagny   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           1108            453               3                               3                 1.0
+5341          PI_Langle_Cary   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           8757           8757               3                               3                 1.0
+5355          PI_Leon_Frapie   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            169             90               3                               3                 1.0
+5389                PI_Lilas   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            129             93               3                               3                 1.0
+5360        PI_Louis_Lumiere   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            370             71               3                               3                 1.0
+5202          PI_Louis_Vicat   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           8757           8757               3                               3                 1.0
+5425              PI_Maillot   PI    8757    8757 2021-01-01 01:00:00 2022-01-01             94             69               3                               3                 1.0
+5356         PI_Menilmontant   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           8757            429               3                               3                 1.0
+5452              PI_Molitor   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           8757           8757               3                               3                 1.0
+5393           PI_Montmartre   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           1300           1282               3                               3                 1.0
+5332            PI_Montreuil   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           1634            458               3                               3                 1.0
+5185            PI_Montrouge   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           3591             69               3                               3                 1.0
+5455            PI_Mortemart   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           3375            141               3                               3                 1.0
+5436               PI_Muette   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            115            108               3                               3                 1.0
+5317              PI_Orleans   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            135            117               3                               3                 1.0
+5386               PI_Pantin   PI    8757    8757 2021-01-01 01:00:00 2022-01-01             97             91               3                               3                 1.0
+5207        PI_Parc_Expo_Est   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            364            356               3                               3                 1.0
+5208      PI_Parc_Expo_Ouest   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           2067            191               3                               3                 1.0
+5451         PI_Parc_Princes   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           8757            139               3                               3                 1.0
+5440                PI_Passy   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            196             90               3                               3                 1.0
+5439         PI_Passy_Muette   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            120             89               3                               3                 1.0
+5205               PI_Plaine   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            428            216               3                               3                 1.0
+5217        PI_Point_du_Jour   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           8757            101               3                               3                 1.0
+5395         PI_Poissonniers   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            235            206               3                               3                 1.0
+5346           PI_Pont_Amont   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            321            110               3                               3                 1.0
+5215            PI_Pont_Aval   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            191             64               3                               3                 1.0
+5310              PI_Poterne   PI    8757    8757 2021-01-01 01:00:00 2022-01-01             99             80               3                               3                 1.0
+5388       PI_Pre_St_Gervais   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            139             97               3                               3                 1.0
+5214            PI_Quai_Issy   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            260             91               3                               3                 1.0
+5289            PI_Quai_Ivry   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            380            220               3                               3                 1.0
+5428                 PI_RN13   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           8757           8757               3                               3                 1.0
+5338              PI_Reuilly   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           1089             71               3                               3                 1.0
+5409              PI_Revolte   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            111             84               3                               3                 1.0
+5210               PI_Sevres   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           8757            137               3                               3                 1.0
+5450             PI_St_Cloud   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            482            136               3                               3                 1.0
+5413              PI_St_Ouen   PI    8757    8757 2021-01-01 01:00:00 2022-01-01           1052            177               3                               3                 1.0
+5421               PI_Ternes   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            100             80               3                               3                 1.0
+5382             PI_Villette   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            348            342               3                               3                 1.0
+5334            PI_Vincennes   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            481            456               3                               3                 1.0
+5381    PI_Zac_Aubervilliers   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            243            227               3                               3                 1.0
+5385               PI_Zenith   PI    8757    8757 2021-01-01 01:00:00 2022-01-01            831            817               3                               3                 1.0
+
+--- Lignes par tronçon : résumé par sens ---
+      tronçons     min     max  moyenne  médiane
+sens                                            
+PE        85.0  8757.0  8757.0   8757.0   8757.0
+PI        82.0  8757.0  8757.0   8757.0   8757.0
+
+--- 10 tronçons les moins représentés ---
+                  libelle sens  lignes  heures               début        fin
+iu_ac                                                                        
+5443               PE_A13   PE    8757    8757 2021-01-01 01:00:00 2022-01-01
+5268        PE_A6B_Italie   PE    8757    8757 2021-01-01 01:00:00 2022-01-01
+5433     PE_Ambass_Russie   PE    8757    8757 2021-01-01 01:00:00 2022-01-01
+5405     PE_Andre_Brechet   PE    8757    8757 2021-01-01 01:00:00 2022-01-01
+5430      PE_Armenonville   PE    8757    8757 2021-01-01 01:00:00 2022-01-01
+5233   PE_Arts_et_Metiers   PE    8757    8757 2021-01-01 01:00:00 2022-01-01
+5414          PE_Asnieres   PE    8757    8757 2021-01-01 01:00:00 2022-01-01
+5369     PE_Aubervilliers   PE    8757    8757 2021-01-01 01:00:00 2022-01-01
+5444           PE_Auteuil   PE    8757    8757 2021-01-01 01:00:00 2022-01-01
+5351          PE_Bagnolet   PE    8757    8757 2021-01-01 01:00:00 2022-01-01
+
+====================================================================================================
+ANNÉE 2021 — 7. VARIABLES NUMÉRIQUES (PI/PE)
+====================================================================================================
+
+--- Variables numériques — lignes : toutes ---
+                          q PI         q PE      q PI+PE       k PI       k PE    k PI+PE
+lignes                  718074       744345      1462419     718074     744345    1462419
+disponibles             508116       496197      1004313     612252     612212    1224464
+manquantes (vide)       209958       248148       458106     105822     132133     237955
+% manquantes           29.24 %      33.34 %      31.33 %    14.74 %    17.75 %    16.27 %
+non numériques               0            0            0          0          0          0
+infinies                     0            0            0          0          0          0
+min                        0.0          0.0          0.0        0.0        0.0        0.0
+Q1                      1812.0       1915.0       1860.0       4.55        4.5        4.5
+médiane                 3886.0       4077.0       3981.0      10.55       10.6       10.6
+Q3                      5352.0       5562.0       5438.0      18.55       18.3       18.4
+max                     8520.0      10647.0      10647.0       83.9       81.2       83.9
+moyenne             3650.93196  3815.076665  3732.030293  13.551765  13.629709  13.590736
+écart-type         1975.019757   2071.67976  2025.016003  11.434731  11.721509  11.579064
+= 0                        574          440         1014       4168       3754       7922
+< 0                          0            0            0          0          0          0
+> 100                        -            -            -          0          0          0
+
+--- Variables numériques — lignes : etat_barre=1 ---
+                          q PI         q PE      q PI+PE       k PI       k PE    k PI+PE
+lignes                  618712       619626      1238338     618712     619626    1238338
+disponibles             499878       488901       988779     601223     602102    1203325
+manquantes (vide)       118834       130725       249559      17489      17524      35013
+% manquantes           19.21 %      21.10 %      20.15 %     2.83 %     2.83 %     2.83 %
+non numériques               0            0            0          0          0          0
+infinies                     0            0            0          0          0          0
+min                        0.0          0.0          0.0        0.0        0.0        0.0
+Q1                      1897.0       1997.0       1947.0        4.8        4.7       4.75
+médiane                 3943.5       4126.0       4036.0       10.7       10.8      10.75
+Q3                      5369.0       5584.0       5457.0      18.85       18.5      18.65
+max                     8520.0      10647.0      10647.0       83.9       81.2       83.9
+moyenne            3704.608022  3864.948597  3783.888294  13.778152  13.838059  13.808127
+écart-type         1943.529695  2042.801829  1994.843187  11.408501  11.701851  11.556248
+= 0                          4            5            9        123        102        225
+< 0                          0            0            0          0          0          0
+> 100                        -            -            -          0          0          0
+Quantiles EXACTS (calculés sur les effectifs exhaustifs de chaque valeur, interpolation linéaire identique à numpy.quantile). Écart-type d'échantillon (ddof=1).
+'manquantes (vide)' = cellule vide ; 'non numériques' = cellule non vide non convertible.
+
+====================================================================================================
+ANNÉE 2021 — 8. VARIABLES CATÉGORIELLES
+====================================================================================================
+
+--- etat_trafic — modalités observées ---
+  libellé documenté  toutes lignes % toutes   PI/PE  % PI/PE
+0           inconnu       13452687  46.44 %  237955  16.27 %
+1            fluide       13893632  47.96 %  816721  55.85 %
+2        pré-saturé        1049194   3.62 %  267941  18.32 %
+3            saturé         422903   1.46 %  129937   8.89 %
+4            bloqué         149740   0.52 %    9865   0.67 %
+
+--- etat_barre — modalités observées ---
+  libellé documenté  toutes lignes % toutes    PI/PE  % PI/PE
+1            ouvert        3111908  10.74 %  1238338  84.68 %
+2             barré         660572   2.28 %    26184   1.79 %
+3          invalide       25195676  86.98 %   197897  13.53 %
+
+--- etat_barre × disponibilité de q et k (PI/PE) ---
+q dispo      False             True      All
+k dispo      False    True     True         
+etat_barre                                  
+1            35013  214546   988779  1238338
+2             5045    5605    15534    26184
+3           197897       0        0   197897
+All         237955  220151  1004313  1462419
+Lignes ouvertes (etat_barre=1) : 1,238,338 (84.68 %) | q manquant : 249,559 (20.15 %) | k manquant : 35,013 (2.83 %)
+Tronçons PI/PE sans aucune ligne ouverte : ['5172', '5178', '5180', '5202', '5212', '5271', '5341', '5350', '5352', '5357', '5359', '5420', '5423', '5426', '5427', '5428', '5443', '5445', '5448', '5449', '5452', '5454', '5930']
+
+--- Tronçons sans aucune mesure de q sur leurs lignes ouvertes : 22 ---
+                libelle sens  lignes_ouvertes
+iu_ac                                        
+5170       PE_Quai_Issy   PE             8665
+5177          PE_Plaine   PE             8648
+5179        PE_Brancion   PE             8544
+5200        PI_Brancion   PI             8608
+5210          PI_Sevres   PI             8599
+5217   PI_Point_du_Jour   PI             8521
+5268      PE_A6B_Italie   PE             8637
+5300          PI_Choisy   PI             8658
+5339       PI_Charenton   PI             8640
+5347   PE_Louis_Lumiere   PE             8620
+5351        PE_Bagnolet   PE             8620
+5356    PI_Menilmontant   PI             8509
+5358              PI_A3   PI             8509
+5418      PE_Champerret   PE             8530
+5422          PE_Ternes   PE             8586
+5424         PE_Maillot   PE             8460
+5429    PI_Armenonville   PI             8518
+5442       PE_Mortemart   PE             8408
+5444         PE_Auteuil   PE             8408
+5447        PE_St_Cloud   PE             8665
+5451    PI_Parc_Princes   PI             8523
+5453         PI_Auteuil   PI             8523
+
+--- Tronçons sans aucune mesure de k sur leurs lignes ouvertes : 0 ---
+(aucun)
+
+--- k (classes de la notice) × etat_trafic (PI/PE, sans modification) ---
+etat_trafic            0       1       2       3     4      All
+k                                                              
+15≤k<30                0       0  267941       0     0   267941
+30≤k<50                0       0       0  129937     0   129937
+k non disponible  237955       0       0       0     0   237955
+k<15                   0  816721       0       0     0   816721
+k≥50                   0       0       0       0  9865     9865
+All               237955  816721  267941  129937  9865  1462419
+
+====================================================================================================
+ANNÉE 2021 — 9. CONTRÔLES DE QUALITÉ (PI/PE)
+====================================================================================================
+Lignes PI/PE : 1,462,419 | iu_ac manquant : 0 | t_1h vide : 0 | t_1h non parsable : 0
+
+--- Doublons sur (iu_ac, t_1h) — PI/PE, dans l'année ---
+Aucun doublon.
+
+--- Interruptions collectives ---
+Heures sans aucune ligne (tout le réseau) : 3
+Heures sans aucune ligne PI/PE : 3
+              début                 fin  nombre
+2021-06-17 16:00:00 2021-06-17 16:00:00       1
+2021-08-05 05:00:00 2021-08-05 05:00:00       1
+2021-10-26 22:00:00 2021-10-26 22:00:00       1
+Heures avec lignes PI/PE présentes mais aucun k disponible : 55
+              début                 fin  nombre
+2021-01-04 04:00:00 2021-01-04 04:00:00       1
+2021-01-21 16:00:00 2021-01-21 16:00:00       1
+2021-01-22 23:00:00 2021-01-22 23:00:00       1
+2021-01-29 13:00:00 2021-01-29 13:00:00       1
+2021-02-02 13:00:00 2021-02-02 15:00:00       3
+2021-02-05 13:00:00 2021-02-05 17:00:00       5
+2021-03-02 08:00:00 2021-03-02 08:00:00       1
+2021-03-16 21:00:00 2021-03-16 21:00:00       1
+2021-03-22 20:00:00 2021-03-22 20:00:00       1
+2021-03-25 03:00:00 2021-03-25 03:00:00       1
+2021-03-28 02:00:00 2021-03-28 03:00:00       2
+2021-04-22 10:00:00 2021-04-22 10:00:00       1
+2021-04-25 08:00:00 2021-04-25 08:00:00       1
+2021-04-26 12:00:00 2021-04-26 12:00:00       1
+2021-05-23 06:00:00 2021-05-23 07:00:00       2
+2021-05-28 12:00:00 2021-05-28 12:00:00       1
+2021-06-02 11:00:00 2021-06-02 11:00:00       1
+2021-06-02 15:00:00 2021-06-02 15:00:00       1
+2021-06-22 06:00:00 2021-06-22 06:00:00       1
+2021-07-03 15:00:00 2021-07-03 15:00:00       1
+2021-08-03 15:00:00 2021-08-03 15:00:00       1
+2021-08-20 14:00:00 2021-08-20 15:00:00       2
+2021-09-01 21:00:00 2021-09-01 21:00:00       1
+2021-09-02 21:00:00 2021-09-02 21:00:00       1
+2021-10-08 17:00:00 2021-10-08 17:00:00       1
+2021-10-13 18:00:00 2021-10-13 18:00:00       1
+2021-10-14 21:00:00 2021-10-14 21:00:00       1
+2021-10-23 06:00:00 2021-10-23 06:00:00       1
+2021-10-27 18:00:00 2021-10-27 18:00:00       1
+2021-10-31 03:00:00 2021-10-31 03:00:00       1
+2021-11-05 19:00:00 2021-11-05 20:00:00       2
+2021-11-12 22:00:00 2021-11-12 22:00:00       1
+2021-11-16 19:00:00 2021-11-16 19:00:00       1
+2021-12-06 11:00:00 2021-12-06 11:00:00       1
+2021-12-06 13:00:00 2021-12-06 13:00:00       1
+2021-12-08 18:00:00 2021-12-08 19:00:00       2
+2021-12-09 13:00:00 2021-12-09 13:00:00       1
+2021-12-10 17:00:00 2021-12-10 17:00:00       1
+2021-12-13 12:00:00 2021-12-13 12:00:00       1
+2021-12-13 14:00:00 2021-12-13 14:00:00       1
+2021-12-16 19:00:00 2021-12-16 19:00:00       1
+2021-12-17 03:00:00 2021-12-17 03:00:00       1
+2021-12-20 02:00:00 2021-12-20 02:00:00       1
+2021-12-30 07:00:00 2021-12-30 07:00:00       1
+(Les interruptions individuelles figurent dans le tableau de couverture par tronçon.)
+
+--- Nœuds amont/aval : identifiants associés à plusieurs couples (iu_nd_amont, iu_nd_aval) ---
+Tronçons concernés : 0
+(aucun)
