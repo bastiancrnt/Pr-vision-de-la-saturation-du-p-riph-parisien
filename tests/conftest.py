@@ -30,8 +30,13 @@ def make_arcs() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def synthetic_k(times_utc: pd.DatetimeIndex, n_seg: int, seed: int = 0) -> np.ndarray:
-    """k réaliste : profil journalier + effet tronçon + composante commune persistante + bruit."""
+def synthetic_k(times_utc: pd.DatetimeIndex, n_seg: int, seed: int = 0, annual_amplitude: float = 0.0,
+                shift_from: str | None = None, shift_factor: float = 1.0) -> np.ndarray:
+    """k réaliste : profil journalier + effet tronçon + composante commune persistante + bruit.
+
+    Options (prévision hebdomadaire) : saisonnalité annuelle multiplicative (creux en août) et rupture de
+    niveau multiplicative à partir de `shift_from` (date locale).
+    """
     rng = np.random.default_rng(seed)
     local = times_utc.tz_convert(TZ)
     hour = local.hour.to_numpy()
@@ -43,17 +48,24 @@ def synthetic_k(times_utc: pd.DatetimeIndex, n_seg: int, seed: int = 0) -> np.nd
         common[i] = 0.8 * common[i - 1] + eps[i]
     seg = rng.uniform(-3, 3, n_seg)
     k = base[:, None] + seg[None, :] + common[:, None] + rng.normal(0, 0.7, (len(times_utc), n_seg))
+    if annual_amplitude:
+        doy = local.day_of_year.to_numpy()
+        season = 1 + annual_amplitude * (np.cos(2 * np.pi * (doy - 30) / 365.25) - 1.5 * np.exp(-((doy - 225) ** 2) / 200))
+        k = k * season[:, None]
+    if shift_from is not None:
+        k = k * np.where(local.tz_localize(None) >= pd.Timestamp(shift_from), shift_factor, 1.0)[:, None]
     return np.clip(np.round(k, 2), 0, 100)
 
 
-def make_raw(start: str, end: str, seed: int = 0) -> pd.DataFrame:
+def make_raw(start: str, end: str, seed: int = 0, **seasonal) -> pd.DataFrame:
     """Lignes sources au format de l'extraction (toutes colonnes texte, t_1h naïf = fin d'heure locale)."""
     times = pd.date_range(pd.Timestamp(start, tz=TZ).tz_convert("UTC"),
                           pd.Timestamp(end, tz=TZ).tz_convert("UTC"), freq="h", inclusive="left")
     ids = PI_IDS + PE_IDS
     labels = [f"PI_S{i:02d}" for i in range(N_PER_RING)] + [f"PE_S{i:02d}" for i in range(N_PER_RING)]
-    k = synthetic_k(times, len(ids), seed)
-    t_end_local = (times + pd.Timedelta(hours=1)).tz_convert(TZ).tz_localize(None).strftime("%Y-%m-%d %H:%M:%S")
+    k = synthetic_k(times, len(ids), seed, **seasonal)
+    # Comme la source (D16) : t_1h = heure locale murale du début + 1 h (créneau impossible au printemps).
+    t_end_local = (times.tz_convert(TZ).tz_localize(None) + pd.Timedelta(hours=1)).strftime("%Y-%m-%d %H:%M:%S")
     frames = []
     for j, (iu, lib) in enumerate(zip(ids, labels)):
         frames.append(pd.DataFrame({
@@ -122,6 +134,7 @@ def build_test_config(tmp: Path) -> dict:
             m["params"]["max_train_rows"] = 20000
     cfg["models"].append({"name": "ridge_by_direction", "kind": "ridge", "grouping": "direction",
                           "params": {"alpha": 1.0}})
+    cfg["weekly_forecast"]["enabled"] = False   # 4 mois de données : pas d'année ISO complète à simuler
     return cfg
 
 
@@ -143,3 +156,37 @@ def project(tmp_path: Path):
 @pytest.fixture
 def settings(project):
     return project[0]
+
+
+# --------------------------------------------------------------------------- prévision hebdomadaire
+WEEKLY_VACATIONS = [
+    ("Vacances d'Hiver", "2021-02-13", "2021-03-01"), ("Vacances de Printemps", "2021-04-10", "2021-04-26"),
+    ("Vacances d'Été", "2021-07-06", "2021-09-02"), ("Vacances de la Toussaint", "2021-10-23", "2021-11-08"),
+    ("Vacances de Noël", "2021-12-18", "2022-01-03"), ("Vacances d'Hiver", "2022-02-19", "2022-03-07"),
+    ("Vacances de Printemps", "2022-04-23", "2022-05-09"), ("Vacances d'Été", "2022-07-07", "2022-09-01"),
+    ("Vacances de la Toussaint", "2022-10-22", "2022-11-07"), ("Vacances de Noël", "2022-12-17", "2023-01-03"),
+    ("Vacances d'Hiver", "2023-02-18", "2023-03-06"), ("Vacances de Printemps", "2023-04-22", "2023-05-09"),
+    ("Pont de l'Ascension", "2023-05-17", "2023-05-22"), ("Vacances d'Été", "2023-07-08", "2023-09-04"),
+    ("Vacances de la Toussaint", "2023-10-21", "2023-11-06"), ("Vacances de Noël", "2023-12-23", "2024-01-08"),
+]
+
+
+@pytest.fixture(scope="session")
+def weekly_project(tmp_path_factory):
+    """Projet synthétique de 3 ans (saisonnalité, rupture de niveau +15 % en mars 2023), année ISO 2023 simulée."""
+    tmp = tmp_path_factory.mktemp("weekly")
+    raw = make_raw("2020-12-20", "2024-01-08", annual_amplitude=0.15, shift_from="2023-03-01", shift_factor=1.15)
+    raw.to_parquet(tmp / "raw.parquet", index=False)
+    make_arcs().to_csv(tmp / "arcs.csv", index=False)
+    pd.DataFrame([{"Description": d, "Population": "-", "Date de début": f"{a}T00:00:00+01:00",
+                   "Date de fin": f"{b}T00:00:00+01:00", "Académies": "Paris", "Zones": "Zone C",
+                   "annee_scolaire": "-"} for d, a, b in WEEKLY_VACATIONS]).to_csv(tmp / "vacances.csv", index=False)
+    cfg = build_test_config(tmp)
+    cfg["periods"] = {"development_start": "2021-01-01", "development_end": "2024-01-01",
+                      "backtest_start": "2024-01-01", "backtest_end": "2025-01-01", "backtest_enabled": False}
+    cfg["splits"] = {"gap_hours": 0, "folds": [
+        {"name": "valid_2023", "train_start": "2021-01-01", "train_end": "2023-01-01", "valid_end": "2024-01-01"}]}
+    cfg["weekly_forecast"].update({"enabled": True, "validation_years": [2023]})
+    path = tmp / "config.yaml"
+    path.write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+    return load_settings(path), path

@@ -67,7 +67,7 @@ Format : contexte, options envisagées, décision, pourquoi.
   les données d'entraînement ; il n'est pas sélectionné automatiquement. Il peut être fourni explicitement ; à défaut,
   dénominateur théorique (tous les tronçons du périmètre), signalé dans les rapports.
 - **Définitif** : conventions de changement d'heure inchangées.
-  → Diagnostic réalisé, voir D16 (correction proposée, en attente de validation).
+  → Diagnostic réalisé, voir D16 (correction validée et appliquée le 2026-12-06).
 - **Provisoire** : `MIN_COVERAGE_SPATIAL = 0.80`, `MIN_COVERAGE_DAY = 0.90`, `MIN_COVERAGE_WEEK = 0.90`,
   `MIN_COVERAGE_MONTH = 0.90`, `MIN_COVERAGE_YEAR = 0.90`.
 
@@ -135,8 +135,10 @@ Format : contexte, options envisagées, décision, pourquoi.
   l'émission, jamais relativement à la seule cible (testé).
 - **Paramètre à décider** : heure d'émission de `day_ahead` (`issue_hour_local`, `issue_day_offset`). Valeur
   actuelle : minuit entre J-1 et J (h = 1 à 24). Exemple : la veille à 18 h → h = 7 à 30.
+- → **Mis en pause par D18 (2026-12-06)** : implémentation conservée et testée (groupe d'étapes `hourly`),
+  datasets complets non construits.
 
-## D16 — Fuseau horaire de `t_1h` (2026-12-06) — diagnostic réalisé, correction en attente de validation
+## D16 — Fuseau horaire de `t_1h` (2026-12-06) — validé, correction appliquée
 - **Diagnostic** : `diagnostic_fuseau_horaire.py` → `reports/diagnostic_fuseau_horaire/rapport_fuseau_horaire.md`.
 - **Constats** : horodates naïves `YYYY-MM-DD HH:MM:SS` sans fuseau ; métadonnée de l'historique « Fuseau horaire
   Europe Paris - Berlin UTC +1 » ; profils horaires non décalés aux changements d'heure (comme aux dates placebo),
@@ -147,6 +149,21 @@ Format : contexte, options envisagées, décision, pourquoi.
 - **Correction proposée (non appliquée)** : l'ingestion teste l'ambiguïté sur la fin d'intervalle (t_1h) au lieu
   du début ; elle exclut 839 valeurs valides (t_1h 02:00 en automne, heure réelle non ambiguë) et ne devrait
   exclure que des lignes vides si l'on localise le début (t_1h − 1 h).
+- **Validation (2026-12-06)** : heure légale de Paris (`Europe/Paris`), `t_1h` = fin d'intervalle, retenue comme
+  convention de travail (indices convergents ; notice officielle complète non consultée).
+- **Correction appliquée** (`ingestion.parse_interval_start`) : l'heure locale naïve localisée est le DÉBUT
+  d'intervalle (t_1h − 1 h). Ambiguïté testée sur ce début : en automne seul t_1h 03:00 (début 02:00 répété,
+  toujours vide) est rejeté ; t_1h 02:00 (839 valeurs) est conservé. Une ligne est rejetée comme inexistante si
+  son début OU sa fin tombe dans l'heure sautée : au printemps, t_1h 02:00 et 03:00 (toujours vides) restent
+  exclus ; aucun créneau impossible ne devient une observation valide.
+- **Tests de non-régression** : t_1h 02:00 d'automne conservé et daté 23:00 UTC la veille ; t_1h 03:00
+  d'automne ambigu (rejeté avec `drop`, daté 00:00 UTC avec `assume_dst`) ; créneaux impossibles du printemps
+  rejetés ; une journée complète de changement d'heure au format source ne produit aucun doublon UTC ;
+  générateur synthétique aligné sur la source (t_1h = heure murale du début + 1 h).
+- **Effet attendu sur les artefacts** : l'étape `ingest` (et l'aval) est rejouée automatiquement (empreinte du
+  code) ; jusqu'à 839 valeurs de k supplémentaires (t_1h 02:00 d'automne) ; les motifs
+  `dst_ambiguous_local_time` (t_1h 03:00 d'automne) et `dst_nonexistent_local_time` (t_1h 02:00 et 03:00 du
+  printemps) ne portent plus que sur des lignes sans valeur selon le diagnostic.
 
 ## D17 — Années 2020-2021 (2026-12-06) — à mesurer
 - **Décision** : ne pas exclure 2020-2021 sans mesure. Comparer un entraînement incluant 2020-2021 et un
@@ -155,12 +172,114 @@ Format : contexte, options envisagées, décision, pourquoi.
   ni les datasets (cache réutilisé, jeux d'évaluation identiques par construction) ;
   `configs/experiments/train_from_2022.yaml`. Comparaison non encore lancée.
 
+## D18 — Réorientation : prévision annuelle hebdomadaire révisée chaque semaine (2026-12-06) — définitif
+- **Décision** : la maille principale de prévision devient la **semaine ISO** ; la cible est le taux
+  d'occupation moyen hebdomadaire `k`. La prévision est désagrégée en jours, en heures et en tronçons.
+- **Trois stratégies comparées** : A (prévision annuelle initiale émise avant l'année, figée, jamais écrasée,
+  référence), B (A corrigée chaque semaine, dépendante de A), C (nouvelle prévision indépendante chaque semaine).
+- **Scénarios H+1, H+3, H+24, `day_ahead` (D15)** : en pause ; code et tests conservés (groupe `hourly`), retirés du
+  groupe `all` ; leurs datasets complets ne sont pas construits.
+- **Conservés provisoirement** : reconstruction ≤ 24 h (D12), sélection 0,80 (D13), 4 + 4 voisins (D14),
+  comparaison d'historiques 2020 / 2022 (D17), distinction reconstruction historique / causale (D12).
+- 2026 reste intégralement réservé au backtest final (D11) : ses observations pourront y être révélées
+  progressivement pour alimenter B et C, jamais pour choisir une méthode ou un paramètre ; toutes les règles de
+  révision seront figées avant.
+
+## D19 — Agrégations hebdomadaires et calendrier d'émission (2026-12-06) — provisoire
+- **Moyennes** : moyenne arithmétique de `k` sur les cellules (tronçon, heure) valides de la période ; jamais de
+  somme de taux. `k_mean_observed` (observations réelles, seule vérité terrain) et `k_mean_with_reconstructed`
+  (avec reconstructions hors ligne D12) publiés séparément ; cible d'entraînement `weekly_forecast.target_series`
+  = `observed` par défaut.
+- **Couvertures** (directes à chaque maille, D9) : `cell_coverage` (cellules observées / attendues),
+  `temporal_coverage` (heures valides / heures attendues ; cercle : heure où ≥ `min_spatial_coverage` des tronçons
+  sont observés), `spatial_coverage` (part des tronçons dont la couverture de la période atteint le seuil).
+  Heures attendues = heures locales réelles (167 / 168 / 169 par semaine). Seuils provisoires :
+  semaine 0,90, jour 0,90, profil horaire 0,95, comparaison réel / prévision 0,90, spatial 0,80.
+  Les semaines insuffisamment couvertes sont exclues de l'entraînement ; aucune semaine n'est reconstruite.
+- **Semaines ISO** : identifiées par (année ISO, n° de semaine), lundi → dimanche ; une semaine chevauchant deux
+  années civiles appartient à l'année ISO de son jeudi ; années de 53 semaines gérées par la position relative
+  `year_fraction` ; `same_week` : semaine 53 → semaine 52 si absente de l'historique. Catégorie D8 unique par
+  semaine (contrôlée) et indicateur journalier de vacances effectives conservé.
+- **Variables calendaires hebdomadaires** (connues à l'avance) : catégorie de vacances, jours de vacances
+  effectives, fériés (total, en semaine, en week-end, lundi/vendredi, mardi-jeudi), ponts, ponts scolaires,
+  rentrée, mois (du jeudi), jours dans le premier mois, chevauchement d'années, heures attendues.
+- **Émission (provisoire, à valider)** : hebdomadaire le lundi à 6 h ; date limite des données = minuit du jour
+  d'émission (`data_latency_days = 1`, hypothèse J-1 à vérifier ; `publication_hour_local` configurable) ;
+  prévision initiale le dimanche précédant la semaine ISO 1 ; horizon des révisions = toute l'année restante
+  (`revision_horizon_weeks: null`, hypothèse de travail). Horizon h = 1 : semaine qui suit immédiatement le
+  dernier jour disponible. Cibles = semaines sans aucune observation disponible.
+
+## D20 — Désagrégation et cohérence des niveaux (2026-12-06) — provisoire
+- **Chaîne** : k(h, s) = L(unité, semaine) × c_jour(unité, jour) × p(s, jour) × c_heure(s, h).
+- **Coefficient journalier** = moyenne du jour / moyenne de la semaine (même unité, observations réelles),
+  normalisé par semaine : Σ n_j c_j / Σ n_j = 1 (n_j = heures locales du jour).
+- **Profil horaire** = k horaire / moyenne du jour, par tronçon ; heure = heure locale du début d'intervalle
+  (D16) ; jour de 23 h sans heure 2, jour de 25 h avec deux heures 2 de même coefficient ; normalisé par
+  (tronçon, jour) : moyenne sur les heures réelles du jour = 1.
+- **Part spatiale** (approche `ring`) = moyenne du tronçon / moyenne du cercle ; normalisée : moyenne
+  équipondérée des parts des tronçons sélectionnés d'un cercle = 1 (le niveau d'un cercle est la moyenne
+  équipondérée de ses tronçons). Une part décrit un niveau relatif habituel, pas une relation causale.
+- **Repli hiérarchique** (niveaux configurables, du plus spécifique au plus général, effectif minimal) ; un
+  profil horaire n'est jamais assemblé à partir de niveaux différents. Ordres par défaut, à évaluer :
+  journalier [tronçon × type de jour × catégorie] → [sens × type de jour × catégorie] → [sens × type de jour ×
+  vacances effectives] → [sens × type de jour] → [type de jour] ; horaire [tronçon × type de jour × vacances
+  effectives] → [tronçon × type de jour] → [sens × type de jour × vacances] → [sens × type de jour] → général ;
+  spatial [tronçon × type de jour × vacances] → [tronçon × type de jour] → [tronçon]. Type de jour = jour de
+  semaine ou `holiday` (férié prioritaire). Mois et saison disponibles comme clés, non imposés.
+- **Ajustement** : sur les seules données antérieures à la date limite de la prévision initiale de l'année
+  cible ; figés pour l'année et **partagés par A, B et C** (isole la valeur ajoutée de la prévision hebdomadaire ;
+  actualisation ultérieure possible).
+- **Bornes** : k horaire hors [0, 100] ramené à la borne, excédent réparti sur les heures libres du même jour
+  (moyenne journalière conservée) ; jour dont la moyenne sort des bornes signalé.
+- **Contrôles automatisés** : horaire → journalier, journalier → hebdomadaire, tronçons → cercle (écarts ~1e-14
+  sur données synthétiques), bornes.
+- **Approches spatiales** `ring` et `segment` implémentées toutes deux ; aucune n'est retenue sans comparaison.
+
+## D21 — Méthodes initiales des stratégies (2026-12-06) — provisoire
+- **A (références simples)** : moyenne historique (52 dernières semaines), même semaine des 2 dernières années,
+  profil saisonnier (niveau annuel + Fourier 4 harmoniques), profil saisonnier + calendrier, profil saisonnier +
+  calendrier + tendance linéaire. Régressions ridge par unité sur log(k) ; niveau annuel en sauts pénalisés (une
+  année sans données reprend le niveau de la précédente). Référence : `seasonal_calendar`.
+- **B** : corrections additive et multiplicative ; fenêtres 1, 2, 4, 8, 12 semaines ; pondération uniforme ou
+  exponentielle (demi-vie 2) ; atténuation avec l'horizon (demi-vie 8) ; comparaisons appariées sur les mêmes
+  tronçons et heures valides ; corrections calculées sur les semaines complètes de l'année cible uniquement.
+  Base : `seasonal_calendar`. Aucune fenêtre ni méthode retenue sans évaluation.
+- **C** : même régression réajustée sur toutes les semaines disponibles (année cible incluse) tous les
+  `retrain_every_weeks` = 4 ; anomalie récente (4 semaines, atténuation demi-vie 4) actualisée à chaque
+  émission, sans réentraînement. Variante sans anomalie conservée.
+- **Historique** : 2020 → par défaut ; `configs/experiments/weekly_history_from_2022.yaml` pour la comparaison
+  D17 (les confinements 2020-2021 peuvent fausser la saisonnalité estimée).
+- Aucune dépendance lourde ; régressions, séries temporelles et gradient boosting pourront s'ajouter via
+  `WeeklyModel`.
+
+## D22 — Versions, validation chronologique et évaluation (2026-12-06)
+- **Versions** (définitif) : chaque prévision porte stratégie, méthode, approche, unité, granularités, cible,
+  émission (UTC et locale), date limite des données, horizon, délai, version du modèle, version de la
+  configuration, version des profils, date d'entraînement, exécution. Stockage Parquet en ajout seul, un fichier
+  par (stratégie, approche, émission) ; écrasement refusé. Requêtes : prévision initiale, dernière version à une
+  date, versions d'une cible, version à un horizon. Versions hebdomadaires stockées ; mailles journalière et
+  horaire déduites exactement des facteurs de forme figés.
+- **Validation** (provisoire) : simulation des émissions sur les années ISO 2024 et 2025 (préparation D13 ajustée
+  sur 2020-2023, cohérent avec les plis existants) ; validation de la configuration refusant toute année
+  débordant sur 2026.
+- **Évaluation** : MAE, RMSE, biais en points de k ; hebdomadaire apparié (même ensemble de cellules valides),
+  journalier et horaire par tronçon sur des cellules communes à toutes les prévisions comparées ; par horizon,
+  catégorie de vacances, classe de congestion, sens ; gain relatif face à la prévision initiale de référence ;
+  révisions successives (amplitude, stabilité, part améliorée / dégradée). Décomposition : oracle
+  hebdomadaire (erreur des seuls coefficients journaliers, parts et profils) et oracle journalier (erreur des
+  seuls profils horaires).
+
 ---
 
 ## Questions ouvertes
-- Validation du diagnostic de fuseau horaire et de la correction de l'ingestion (D16).
-- Heure d'émission de la prévision du lendemain (D15).
+- ~~Validation du diagnostic de fuseau horaire et de la correction de l'ingestion (D16)~~ : validée et appliquée.
+- Heure d'émission de la prévision du lendemain (D15) — en pause (D18).
 - Seuils provisoires à évaluer : reconstruction 24 h (D12), couverture 0,80 (D13), profondeur 4 (D14).
-- Inclusion de 2020-2021 dans l'entraînement (D17).
+- Inclusion de 2020-2021 dans l'entraînement (D17) et dans l'historique hebdomadaire (D21).
+- Calendrier d'émission et délai de publication réel des données (hypothèse J-1, D19).
+- Horizon des révisions : toute l'année restante ou horizon plus court (D19).
+- Approche spatiale `ring` ou `segment` ; ordre et seuils des niveaux de repli (D20).
+- Choix des méthodes A, des corrections B (méthode, fenêtre, pondération, atténuation) et de la fréquence de
+  réentraînement de C (D21), après évaluation sur 2024-2025 uniquement.
 - ~~Fuseau horaire de `t_1h`~~ : diagnostiqué (D16). ~~Horizon de prévision~~ : D15.
   ~~Taux de complétude par tronçon~~ : publié par les étapes `panel` et `selection` (D13).

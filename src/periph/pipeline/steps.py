@@ -17,8 +17,10 @@ import pyarrow.parquet as pq
 
 from periph.analysis.spatial_correlation import (lagged_pair_correlations, suggest_neighbour_depth,
                                                  summarize_by_distance)
+from periph.artifacts import combine
 from periph.config import Settings
 from periph.evaluation.backtesting import evaluate_predictions, mark_common_set, run_folds
+from periph.evaluation.weekly import cell_tables, matched_frame, revision_tables, weekly_tables
 from periph.features.catalog import catalog_frame
 from periph.features.calendar import (build_daily_calendar, compare_with_reference, french_public_holidays,
                                       hourly_calendar_features, load_vacation_periods)
@@ -38,6 +40,11 @@ from periph.reconstruction.methods import (ReconstructionModel, fit_reconstructi
 from periph.reporting import write_run_report
 from periph.run_context import RunContext
 from periph.topology import build_topology, check_against_observations, neighbour_columns, read_arcs
+from periph.weekly.aggregation import (CellData, TimeIndex, build_time_index, daily_unit_table,
+                                       weekly_unit_table)
+from periph.weekly.calendar_weeks import day_attributes, week_table
+from periph.weekly.simulation import WeeklyInputs, simulate_year
+from periph.weekly.versioning import ForecastStore
 
 log = logging.getLogger(__name__)
 
@@ -347,6 +354,95 @@ def step_report(ctx: RunContext) -> dict:
     return {"report": str(path)}
 
 
+# =========================================================================== prévision hebdomadaire
+WEEKLY_SECTIONS = ("weekly_forecast", "time", "periods", "calendar", "quality")
+WEEKLY_TABLES = {"weekly": "weekly/units_weekly.parquet", "daily": "weekly/units_daily.parquet"}
+
+
+def weekly_cells(ctx: RunContext) -> tuple[CellData, TimeIndex, pd.DataFrame]:
+    """Cellules des tronçons sélectionnés (observé, observé + reconstruit), index temporel, semaines ISO."""
+    s = ctx.settings
+    panel = load_panel(ctx)
+    series = ctx.processed.read_npz("reconstruction/series.npz")
+    sel = ctx.processed.read_parquet("segments_selection.parquet")
+    sel = sel[sel["selected"]].sort_values(["direction", "iu_ac"])
+    cols = panel.columns(sel["iu_ac"].to_numpy())
+    k_obs = panel.k[:, cols].astype("float64")
+    k_off = series["k_offline"][:, cols].astype("float64")
+    cells = CellData(panel.grid, sel["iu_ac"].to_numpy(np.int64), sel["direction"].astype(str).to_numpy(),
+                     k_obs, np.where(np.isfinite(k_obs), k_obs, k_off))
+    days = day_attributes(ctx.processed.read_parquet("calendar/daily.parquet"), s.time.source_timezone)
+    weeks = week_table(days)
+    return cells, build_time_index(panel.grid, days, weeks), weeks
+
+
+def step_weekly_aggregation(ctx: RunContext) -> dict:
+    s = ctx.settings
+    w = s.weekly_forecast
+    if not w.enabled:
+        return {"enabled": False}
+    cells, tindex, weeks = weekly_cells(ctx)
+    c = w.coverage
+    approaches = sorted(set(w.spatial_approaches) | ({"segment"} if "ring" in w.spatial_approaches else set()))
+    weekly = pd.concat([weekly_unit_table(cells, tindex, a, c.min_spatial_coverage, c.min_week_coverage)
+                        for a in approaches], ignore_index=True)
+    daily = pd.concat([daily_unit_table(cells, tindex, a, c.min_spatial_coverage, c.min_day_coverage)
+                       for a in approaches], ignore_index=True)
+    assert_development_only(pd.DatetimeIndex(weekly["week_start"]).tz_localize(s.time.source_timezone),
+                            s, "agrégation hebdomadaire")
+    ctx.processed.write_parquet("weekly/calendar_weeks.parquet", weeks)
+    ctx.processed.write_parquet(WEEKLY_TABLES["weekly"], weekly)
+    ctx.processed.write_parquet(WEEKLY_TABLES["daily"], daily)
+    usable = weekly.groupby(["approach", weekly["week_start"].dt.year])["is_usable"].mean().unstack()
+    ctx.processed.write_csv("weekly/usable_week_share_by_year.csv", usable.reset_index())
+    return {"segments": len(cells.segments), "weeks": int(weekly["week_start"].nunique()),
+            **{f"usable_weeks_share_{a}": float(g["is_usable"].mean()) for a, g in weekly.groupby("approach")}}
+
+
+def step_weekly_simulation(ctx: RunContext) -> dict:
+    """Simulation des émissions (A, B, C) sur les années de validation, versions et évaluation."""
+    s = ctx.settings
+    w = s.weekly_forecast
+    if not w.enabled:
+        return {"enabled": False}
+    cells, tindex, weeks = weekly_cells(ctx)
+    weekly = ctx.processed.read_parquet(WEEKLY_TABLES["weekly"])
+    daily = ctx.processed.read_parquet(WEEKLY_TABLES["daily"])
+    inputs = WeeklyInputs(cells, tindex, {a: g for a, g in weekly.groupby("approach")},
+                          {a: g for a, g in daily.groupby("approach")}, weeks, s.time.source_timezone,
+                          s.periods.development_start)
+    bounds = k_bounds(s) if w.disaggregation.clip_to_bounds else None
+    store = ForecastStore(ctx.outputs.path("forecasts"))
+    config_version = s.section_fingerprint(*WEEKLY_SECTIONS, "selection", "reconstruction")[:12]
+    matched, cell_frames, coherence = [], [], []
+    for year in w.validation_years:
+        results = []
+        for approach in w.spatial_approaches:
+            res = simulate_year(inputs, year, approach, w, bounds)
+            profile_version = combine(config_version, str(res.annual_issue.cutoff_date))[:12]
+            store.write(res.forecasts.assign(config_version=config_version, profile_version=profile_version,
+                                             run_id=ctx.run_id))
+            for name, table in res.diagnostics.items():
+                ctx.outputs.write_csv(f"weekly/{year}/{approach}/{name}.csv", table)
+            coherence.append(res.diagnostics["coherence_reference"].assign(year=year, approach=approach))
+            matched.append(matched_frame(res.forecasts, res.actuals, w.annual.reference_method, s.evaluation))
+            results.append(res)
+        k_year = cells.k_obs[results[0].shape.rows]
+        cell_frames.append(cell_tables(results, k_year, w.evaluation.cell_horizons_weeks, s.evaluation, bounds,
+                                       w.coverage.min_day_coverage))
+        del results
+    m = pd.concat(matched, ignore_index=True)
+    for name, table in {**weekly_tables(m, w.evaluation.cell_horizons_weeks), **revision_tables(m)}.items():
+        ctx.outputs.write_csv(f"weekly/metrics/{name}.csv", table)
+    ctx.outputs.write_csv("weekly/metrics/cells.csv", pd.concat(cell_frames, ignore_index=True))
+    coh = pd.concat(coherence, ignore_index=True)
+    ctx.outputs.write_csv("weekly/coherence_checks.csv", coh)
+    versions = store.read()
+    return {"forecast_rows": len(versions), "issues": int(versions["issue_id"].nunique()),
+            "max_coherence_deviation": float(coh.loc[coh["check"].isin(
+                ["hourly_to_daily", "daily_to_weekly", "segments_to_ring"]), "max_abs_deviation_or_count"].max())}
+
+
 # =========================================================================== backtest final
 def step_final_backtest(ctx: RunContext) -> dict:
     """Backtest sur la période réservée, avec les paramètres de préparation figés en développement.
@@ -430,14 +526,24 @@ STEPS: dict[str, Step] = {st.name: st for st in [
                   "periph.quality.states")),
     Step("train_evaluate", step_train_evaluate, "Validation chronologique des modèles", ("datasets",),
          cacheable=False),
+    Step("weekly_aggregation", step_weekly_aggregation, "Agrégations journalières et hebdomadaires (cercles, tronçons)",
+         ("panel", "selection", "reconstruction", "calendar"), sections=WEEKLY_SECTIONS,
+         modules=("periph.weekly.aggregation", "periph.weekly.calendar_weeks", "periph.grid")),
+    Step("weekly_simulation", step_weekly_simulation,
+         "Prévision annuelle A, révisions B et C, désagrégation, versions et évaluation (années de validation)",
+         ("weekly_aggregation",), cacheable=False),
     Step("report", step_report, "Rapport de synthèse de l'exécution", cacheable=False),
     Step("final_backtest", step_final_backtest, "Backtest final (période réservée, sur autorisation)",
          PREPARATION + ("datasets",), cacheable=False),
 ]}
 
+WEEKLY = ("weekly_aggregation", "weekly_simulation")
+
 GROUPS: dict[str, tuple[str, ...]] = {
-    "all": PREPARATION + ("datasets", "train_evaluate", "report"),
+    "all": PREPARATION + WEEKLY + ("report",),           # D18 : la prévision hebdomadaire est prioritaire
     "prepare": PREPARATION,
+    "weekly": WEEKLY + ("report",),
+    "hourly": ("datasets", "train_evaluate", "report"),   # scénarios H+1, H+3, H+24, day_ahead (en pause, D18)
     "features": ("calendar", "datasets"),
     "train": ("train_evaluate",),
     "evaluate": ("train_evaluate", "report"),

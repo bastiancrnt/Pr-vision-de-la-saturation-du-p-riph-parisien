@@ -6,9 +6,21 @@ Toutes les valeurs modifiables sont dans [`configs/default.yaml`](../configs/def
 
 ## 1. Objectif scientifique
 
-Prévoir le taux d'occupation horaire `k` (D4) de chaque tronçon du périphérique (anneaux `PI_` et `PE_`, D3),
-pour plusieurs horizons : court terme (h+1, h+3…) et lendemain. Aucun horizon n'est figé : chaque
-« scénario » de la configuration produit son propre dataset et ses propres résultats.
+**Objectif principal (D18)** : une prévision annuelle du taux d'occupation `k` (D4), à maille
+**hebdomadaire**, actualisée chaque semaine, puis désagrégée en jours, en heures et en tronçons (anneaux `PI_`
+et `PE_`, D3). Trois stratégies sont comparées sur les mêmes observations :
+
+- **A** — prévision annuelle initiale, émise avant l'année cible, figée toute l'année (référence) ;
+- **B** — A corrigée chaque semaine par les écarts récents entre A et le réel (additif, multiplicatif,
+  pondération de récence, atténuation avec l'horizon) ;
+- **C** — nouvelle prévision indépendante chaque semaine (modèle réajusté selon sa propre fréquence,
+  anomalie récente actualisée à chaque émission).
+
+Deux approches spatiales sont comparées (D20) : `ring` (prévision par cercle PI/PE puis répartition entre
+tronçons) et `segment` (prévision directe par tronçon).
+
+Les scénarios horaires H+1, H+3, H+24 et `day_ahead` (D15) restent implémentés et testés mais sont en pause :
+groupe d'étapes `hourly`, hors du groupe `all`.
 
 ## 2. Arborescence
 
@@ -49,9 +61,26 @@ src/periph/
     base.py                 interface ForecastModel, registre, modèles par groupe
     baselines.py            persistance, naïf saisonnier, profil historique
     linear.py               ridge (numpy)
+  weekly/                   prévision annuelle à maille hebdomadaire (D18-D22)
+    calendar_weeks.py       semaines ISO (52/53), heures attendues, types de jour, variables calendaires hebdomadaires
+    aggregation.py          cellules -> moyennes journalières / hebdomadaires par cercle ou tronçon, couvertures
+    issuance.py             calendrier d'émission, date limite des données (latence), cibles, horizons
+    models.py               modèles de niveau hebdomadaire : moyenne historique, même semaine, régression calendaire
+    revision.py             stratégie B : corrections de A (additive, multiplicative, récence, atténuation)
+    rolling.py              stratégie C : réentraînement périodique + actualisation hebdomadaire de l'anomalie
+    versioning.py           stockage Parquet en ajout seul des versions de prévision, requêtes
+    simulation.py           simulation chronologique d'une année cible (A, B, C) sans lecture de fichier
+  disaggregation/
+    hierarchy.py            coefficients conditionnels avec repli hiérarchique (effectifs, dispersion, stabilité)
+    daily.py                coefficients journaliers (semaine -> jour), normalisés par les heures du jour
+    hourly.py               profils horaires (jour -> heure, par tronçon), changements d'heure
+    spatial.py              parts des tronçons dans leur cercle (approche ring)
+    chain.py                facteurs de forme d'une année : niveau hebdomadaire -> cellules (heure, tronçon)
+    reconciliation.py       bornage conservant la moyenne journalière, contrôles de cohérence entre niveaux
   evaluation/
     metrics.py              MAE, RMSE, biais, R², classes de congestion, gain vs référence
     backtesting.py          validation chronologique, prévisions individuelles, tables de métriques
+    weekly.py               évaluation A/B/C : semaine appariée, jour, heure, oracles, révisions successives
   pipeline/
     steps.py                étapes (coordination uniquement) et groupes
     runner.py               exécution ordonnée, cache par empreinte, journal
@@ -83,9 +112,17 @@ config ─┬─> grid ─> profiles
         ├─> features.catalog <─ features.temporal, features.spatial ; features.calendar
         ├─> modeling.targets, modeling.splits ─> modeling.dataset (assemble features)
         ├─> models.base ─> models.baselines, models.linear
-        └─> evaluation.metrics ─> evaluation.backtesting (utilise models, splits)
+        ├─> evaluation.metrics ─> evaluation.backtesting (utilise models, splits)
+        ├─> weekly.calendar_weeks (features.calendar), weekly.aggregation (grid), weekly.issuance
+        ├─> disaggregation.hierarchy ─> daily, hourly, spatial ─> chain (+ reconciliation)
+        ├─> weekly.models ─> weekly.revision, weekly.rolling ─> weekly.simulation (disaggregation, splits)
+        └─> weekly.versioning ; evaluation.weekly (weekly.simulation, evaluation.metrics)
 pipeline.steps (appelle tout ce qui précède) ─> pipeline.runner ─> cli
 ```
+
+Indépendance des méthodes : la prévision hebdomadaire ne produit qu'un niveau par (unité, semaine) ; les
+désagrégations ne produisent que des facteurs de forme. Modifier l'une ne demande aucune modification de
+l'autre (`ShapeModel.cells(levels)` est linéaire en niveau, avant bornage).
 
 Les modules métier n'importent jamais `pipeline`. Les étapes ne contiennent que de la coordination
 (lire un artefact, appeler une fonction métier, écrire le résultat).
@@ -102,8 +139,10 @@ Les modules métier n'importent jamais `pipeline`. Les étapes ne contiennent qu
 | `reconstruction` | panel, interruptions | modèle ajusté, séries `k_offline` et `k_causal` avec l'origine de chaque valeur, heures reconstruites par tronçon (`by_segment_preparation.csv`) |
 | `reconstruction_evaluation` | panel | erreurs par méthode et durée masquée |
 | `calendar` | vacances, fériés calculés | calendrier journalier, conflits d'attribution D8, écarts au fichier de fériés |
-| `datasets` | tout ce qui précède | `datasets/<scénario>.parquet` + catalogue des variables |
-| `train_evaluate` | datasets | `artifacts/runs/<id>/cv/` : prévisions individuelles, métriques |
+| `weekly_aggregation` | panel, sélection, reconstruction, calendrier | `weekly/calendar_weeks.parquet`, `weekly/units_weekly.parquet`, `weekly/units_daily.parquet` (moyennes observées et avec reconstructions, heures attendues / observées / reconstruites, couvertures temporelle, spatiale, par cellule), part de semaines utilisables par année |
+| `weekly_simulation` | agrégations, panel | `artifacts/runs/<id>/forecasts/` (versions, ajout seul), `weekly/<année>/<approche>/` (coefficients, effectifs, dispersion, stabilité, niveaux de repli, cohérence), `weekly/metrics/` |
+| `datasets` (groupe `hourly`) | tout ce qui précède | `datasets/<scénario>.parquet` + catalogue des variables |
+| `train_evaluate` (groupe `hourly`) | datasets | `artifacts/runs/<id>/cv/` : prévisions individuelles, métriques |
 | `report` | artefacts | `artifacts/runs/<id>/report.md` |
 | `final_backtest` | données 2026 (sur autorisation) | `artifacts/runs/<id>/final_backtest/` |
 
@@ -125,10 +164,12 @@ soit préfixer par `$env:PYTHONPATH = "src"` dans PowerShell.
 ```powershell
 python -m periph steps                                   # étapes et groupes
 python -m periph check-config                            # valider la configuration
-python -m periph run                                     # pipeline complet (hors backtest final)
+python -m periph run                                     # préparation + prévision hebdomadaire + rapport
 python -m periph run --steps prepare                     # préparation des données
-python -m periph run --steps datasets --with-deps        # variables (et dépendances si besoin)
-python -m periph run --steps train_evaluate report       # entraînement + évaluation + rapport
+python -m periph run --steps weekly_aggregation --with-deps   # agrégations hebdomadaires seules
+python -m periph run --steps weekly                      # simulation A/B/C 2024-2025 + rapport
+python -m periph run --steps weekly --set weekly_forecast.spatial_approaches=[ring]   # une approche
+python -m periph run --steps hourly                      # scénarios horaires (en pause, D18)
 python -m periph run --set selection.min_valid_coverage=0.7   # surcharge ponctuelle
 python -m periph run --force                             # tout rejouer
 python -m periph run --config configs/sample_2024.yaml   # échantillon 2024 (~1 min)
@@ -186,14 +227,28 @@ différences (exemple : `configs/sample_2024.yaml`).
    (`dataset.train_on_reconstructed_targets: false`).
 8. **Comparaison des modèles** : métriques sur l'ensemble commun de lignes (prévu par tous les modèles),
    taux de couverture de chaque modèle publié à part.
+9. **Prévision hebdomadaire (D19, D22)** :
+   - date limite des données d'une émission = minuit local `issue_date − data_latency_days + 1` (un jour de
+     moins si l'émission précède `publication_hour_local`) ; seules les semaines entièrement antérieures
+     servent à l'ajustement et aux corrections (`completed_weeks_mask`, garde-fou `assert_before`) ;
+   - prévision initiale émise avant le lundi de la semaine ISO 1 (refus si une semaine cible est déjà
+     observée) ; coefficients journaliers, parts spatiales et profils horaires ajustés sur les seules données
+     antérieures, figés pour l'année et partagés par A, B et C ;
+   - B et C ne lisent le réel que des semaines complètes avant l'émission (tranche `[:n_completed]`) ; les
+     prévisions à plusieurs semaines n'utilisent aucune valeur réelle intermédiaire ;
+   - test de perturbation : multiplier les observations postérieures à une date ne change ni A, ni les
+     profils, ni aucune version B/C émise avant cette date ;
+   - vérité terrain : `k_mean_observed` (observations réelles), comparée à la prévision restreinte aux mêmes
+     cellules valides ; 2026 refusé dans `validation_years` à la validation de la configuration.
 
 ## 8. Hypothèses méthodologiques (provisoires, configurables)
 
-- `t_1h` est en heure légale Europe/Paris, fin d'intervalle : confirmé par le diagnostic D16 (profils non
-  décalés aux changements d'heure ; 24 créneaux par jour, créneaux impossibles présents mais vides). Les
-  heures inexistantes et ambiguës sont aujourd'hui testées sur la FIN d'intervalle, ce qui exclut à tort
-  839 valeurs valides (t_1h 02:00 en automne) : correction proposée (localiser le début), en attente de
-  validation.
+- `t_1h` est en heure légale Europe/Paris, fin d'intervalle (D16, validé). L'ingestion localise le DÉBUT
+  d'intervalle (t_1h − 1 h) : l'heure répétée d'automne n'exclut plus que le créneau t_1h 03:00 (vide) et
+  conserve les 839 valeurs de t_1h 02:00 ; au printemps, les deux créneaux impossibles (t_1h 02:00 et 03:00,
+  vides) restent exclus.
+- Prévision hebdomadaire : voir D18-D22 (`weekly_forecast` dans la configuration). Seuils de couverture,
+  calendrier d'émission, niveaux de repli, fenêtres et méthodes de correction sont provisoires.
 - Doublon identique : mêmes `k`, `q`, `etat_barre` ; sinon contradictoire et retiré entièrement (D10).
 - Sélection : couverture valide ≥ 80 % sur la période de préparation, sauf liste explicite (D9).
 - Reconstruction (D12) : interruptions ≤ 24 h (`reconstruction.max_gap_hours`) ; les classes courte /
@@ -222,6 +277,12 @@ est révisé par D12. `reconstruction.enabled: false` rétablit un pipeline sans
 Aucun module de préparation n'est à modifier. Un modèle GPU lit ses options dans `params` ; le pipeline
 lui-même n'en dépend pas.
 
+**Méthode hebdomadaire (A ou base de C)** : classe héritant de `WeeklyModel` (`src/periph/weekly/models.py`)
+avec `fit(history)` (une ligne par unité et semaine utilisable, colonne `y`, variables calendaires) et
+`predict(targets)` ; l'ajouter à `MODEL_KINDS` et à `WEEKLY_METHOD_KINDS` (`config.py`), puis la déclarer
+dans `weekly_forecast.annual.methods`. Les désagrégations, versions et évaluations s'appliquent sans
+modification. Une correction B se déclare dans `weekly_forecast.correction.variants`.
+
 ## 10. Limites actuelles
 
 - Mémoire : un dataset complet (6 ans, ~6,5 M lignes, ~90 colonnes avec 4 voisins) occupe environ 2,5 Go
@@ -234,3 +295,9 @@ lui-même n'en dépend pas.
 - Le backtest suppose un Parquet 2026 au même schéma que l'extraction (script d'extraction à adapter).
 - Les variables météo, travaux, événements ne sont pas intégrées.
 - Seuls des modèles de référence et une ridge sont implémentés ; pas encore de recherche d'hyperparamètres.
+- Prévision hebdomadaire : seules les versions hebdomadaires sont stockées ; les mailles journalière et
+  horaire sont recalculées exactement à partir des facteurs de forme (non persistés) lors de l'évaluation.
+  Les modèles hebdomadaires sont entraînés sur les moyennes observées des semaines suffisamment couvertes,
+  sans correction de la composition des cellules manquantes. La correction B et l'anomalie C ne s'appuient
+  que sur les semaines de l'année cible (aucune correction possible à la première émission).
+  Simulation non encore exécutée sur les données réelles.

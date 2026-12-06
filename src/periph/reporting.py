@@ -64,5 +64,23 @@ def write_run_report(ctx: RunContext) -> Path:
         m = o.read_csv("cv/metrics_overall.csv")
         cols = [c for c in ["scenario", "fold", "model", "n", "mae", "rmse", "bias", "r2", "skill_mae"] if c in m]
         section("Validation chronologique (ensemble commun de lignes)", markdown_table(m[cols]))
+    if p.exists("weekly/usable_week_share_by_year.csv"):
+        section("Prévision hebdomadaire : part de semaines utilisables", markdown_table(
+            p.read_csv("weekly/usable_week_share_by_year.csv")))
+    if o.exists("weekly/metrics/weekly_overall.csv"):
+        m = o.read_csv("weekly/metrics/weekly_overall.csv")
+        m = m[m["target_iso_year"].astype(str) == "all"]
+        cols = ["approach", "strategy", "method", "n", "mae", "rmse", "bias", "mae_reference", "skill_mae"]
+        section("Prévision hebdomadaire : erreurs appariées (toutes années de validation)",
+                markdown_table(m[cols].sort_values(["approach", "strategy", "mae"]), max_rows=80))
+    if o.exists("weekly/metrics/cells.csv"):
+        c = o.read_csv("weekly/metrics/cells.csv")
+        c = c[(c["breakdown"] == "overall") & (c["granularity"] == "hour")]
+        piv = c.pivot_table(index=["approach", "strategy", "method"], columns="horizon_group", values="mae")
+        section("Maille horaire par tronçon : MAE par groupe d'horizon (cellules communes ; oracle = "
+                "erreur de désagrégation seule)", markdown_table(piv.reset_index(), max_rows=80))
+    if o.exists("weekly/coherence_checks.csv"):
+        section("Cohérence des niveaux (prévision de référence)",
+                markdown_table(o.read_csv("weekly/coherence_checks.csv"), floatfmt="{:.2e}"))
     parts.append("Les cibles reconstruites sont exclues de toutes les métriques.")
     return o.write_text("report.md", "\n".join(parts))

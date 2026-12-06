@@ -11,7 +11,7 @@ from periph.run_context import start_run
 def test_full_pipeline_on_synthetic_data(project):
     settings, path = project
     ctx = start_run(settings, path, [])
-    journal = run_pipeline(ctx, ["all"])
+    journal = run_pipeline(ctx, ["all", "hourly"])   # scénarios horaires isolés dans le groupe `hourly` (D18)
     assert [e["status"] for e in journal] == ["ran"] * len(journal)
 
     counts = ctx.processed.read_json("quality/ingest_counts.json")

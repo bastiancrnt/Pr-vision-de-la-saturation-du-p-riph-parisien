@@ -210,6 +210,96 @@ class EvaluationConfig:
     save_models: bool = False
 
 
+# --------------------------------------------------------------------------- prévision hebdomadaire (D18-D21)
+@dataclass(frozen=True)
+class WeeklyCoverageConfig:
+    min_spatial_coverage: float = 0.80      # heure « réseau valide » d'un cercle : part de tronçons observés
+    min_week_coverage: float = 0.90         # semaine utilisable (entraînement, comparaisons)
+    min_day_coverage: float = 0.90          # journée utilisable (coefficients journaliers, parts spatiales)
+    min_profile_day_coverage: float = 0.95  # journée utilisable pour les profils horaires
+    min_pair_coverage: float = 0.90         # semaine utilisable pour comparer réel et prévision (B, C, évaluation)
+
+
+@dataclass(frozen=True)
+class IssuanceConfig:
+    weekday: int = 0                        # jour d'émission hebdomadaire (0 = lundi)
+    hour_local: int = 6                     # heure locale d'émission
+    data_latency_days: int = 1              # 1 : données disponibles jusqu'à la veille incluse (J-1, à vérifier)
+    publication_hour_local: int = 0         # heure de publication du lot ; émission plus tôt -> un jour de moins
+    annual_issue_offset_days: int = -1      # prévision initiale : jours relatifs au lundi de la semaine ISO 1
+    revision_horizon_weeks: int | None = None   # None : toute la partie restante de l'année
+
+
+@dataclass(frozen=True)
+class WeeklyMethodSpec:
+    name: str
+    kind: str                               # historical_mean | same_week | weekly_regression
+    params: dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class AnnualConfig:
+    methods: list[WeeklyMethodSpec] = field(default_factory=list)
+    reference_method: str = ""              # référence annuelle (gains relatifs, base de la stratégie B)
+
+
+@dataclass(frozen=True)
+class CorrectionConfig:
+    base_method: str = ""                   # méthode A corrigée
+    variants: list[dict[str, Any]] = field(default_factory=list)   # listes développées en produit cartésien
+
+
+@dataclass(frozen=True)
+class RollingMethodSpec:
+    name: str
+    base_method: str                        # méthode A (weekly_regression) dont la spécification est réutilisée
+    anomaly_window_weeks: int = 0           # 0 : pas de persistance de l'anomalie récente
+    anomaly_half_life_weeks: float | None = None   # décroissance de l'anomalie avec l'horizon (None : constante)
+
+
+@dataclass(frozen=True)
+class RollingConfig:
+    retrain_every_weeks: int = 4            # fréquence de réentraînement (les variables sont actualisées chaque semaine)
+    methods: list[RollingMethodSpec] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class HierarchyConfig:
+    levels: list[list[str]] = field(default_factory=list)   # du plus spécifique au plus général
+    min_count: int = 4
+    aggregate: str = "mean"                 # mean | median
+
+
+@dataclass(frozen=True)
+class DisaggregationConfig:
+    daily: HierarchyConfig = field(default_factory=HierarchyConfig)
+    hourly: HierarchyConfig = field(default_factory=HierarchyConfig)
+    spatial: HierarchyConfig = field(default_factory=HierarchyConfig)
+    clip_to_bounds: bool = True
+
+
+@dataclass(frozen=True)
+class WeeklyEvaluationConfig:
+    cell_horizons_weeks: list[int] = field(default_factory=lambda: [1, 4, 13])
+
+
+@dataclass(frozen=True)
+class WeeklyForecastConfig:
+    enabled: bool = False
+    validation_years: list[int] = field(default_factory=list)   # années ISO simulées (développement uniquement)
+    history_start: dt.date | None = None    # début de l'historique utilisé (None : début du développement)
+    spatial_approaches: list[str] = field(default_factory=lambda: ["ring", "segment"])
+    target_series: str = "observed"         # cible d'entraînement : observed | with_reconstructed
+    min_history_weeks: int = 26             # semaines utilisables minimales pour ajuster une unité
+    coverage: WeeklyCoverageConfig = field(default_factory=WeeklyCoverageConfig)
+    issuance: IssuanceConfig = field(default_factory=IssuanceConfig)
+    annual: AnnualConfig = field(default_factory=AnnualConfig)
+    correction: CorrectionConfig = field(default_factory=CorrectionConfig)
+    rolling: RollingConfig = field(default_factory=RollingConfig)
+    disaggregation: DisaggregationConfig = field(default_factory=DisaggregationConfig)
+    evaluation: WeeklyEvaluationConfig = field(default_factory=WeeklyEvaluationConfig)
+
+
 @dataclass(frozen=True)
 class Settings:
     project: ProjectConfig
@@ -231,6 +321,7 @@ class Settings:
     models: list[ModelSpec]
     evaluation: EvaluationConfig
     training: TrainingConfig = field(default_factory=TrainingConfig)
+    weekly_forecast: WeeklyForecastConfig = field(default_factory=WeeklyForecastConfig)
 
     def scenario(self, name: str) -> ScenarioConfig:
         """Scénario de prévision par nom."""
@@ -417,6 +508,66 @@ def validate_settings(s: Settings) -> None:
     model_names = [m.name for m in s.models]
     if len(set(model_names)) != len(model_names):
         raise ConfigError("models : noms dupliqués")
+    validate_weekly(s)
+
+
+WEEKLY_METHOD_KINDS = {"historical_mean", "same_week", "weekly_regression"}
+CORRECTION_KEYS = {"method", "window_weeks", "weighting", "recency_half_life_weeks", "horizon_decay",
+                   "decay_half_life_weeks"}
+
+
+def validate_weekly(s: Settings) -> None:
+    """Contrôles de la prévision hebdomadaire (années simulées dans le développement, méthodes cohérentes)."""
+    w = s.weekly_forecast
+    if not w.enabled:
+        return
+    p = s.periods
+    start = w.history_start or p.development_start
+    if start < p.development_start:
+        raise ConfigError("weekly_forecast.history_start antérieure au début du développement")
+    for y in w.validation_years:
+        first_monday = dt.date.fromisocalendar(y, 1, 1)
+        last_sunday = dt.date.fromisocalendar(y, dt.date(y, 12, 28).isocalendar().week, 7)
+        if last_sunday >= p.development_end:
+            raise ConfigError(f"weekly_forecast.validation_years : l'année ISO {y} déborde de la période de "
+                              f"développement (l'année de backtest ne sert jamais à la validation)")
+        if first_monday + dt.timedelta(days=w.issuance.annual_issue_offset_days) <= start + dt.timedelta(days=7 * w.min_history_weeks):
+            raise ConfigError(f"weekly_forecast : historique insuffisant avant l'année {y}")
+    bad = set(w.spatial_approaches) - {"ring", "segment"}
+    if bad or not w.spatial_approaches:
+        raise ConfigError(f"weekly_forecast.spatial_approaches : valeurs ring | segment attendues ({sorted(bad)})")
+    if w.target_series not in {"observed", "with_reconstructed"}:
+        raise ConfigError("weekly_forecast.target_series doit valoir observed ou with_reconstructed")
+    i = w.issuance
+    if not (0 <= i.weekday <= 6 and 0 <= i.hour_local <= 23 and 0 <= i.publication_hour_local <= 23):
+        raise ConfigError("weekly_forecast.issuance : weekday dans [0, 6] et heures dans [0, 23] attendus")
+    if i.data_latency_days < 0 or i.annual_issue_offset_days > 0:
+        raise ConfigError("weekly_forecast.issuance : data_latency_days >= 0 et annual_issue_offset_days <= 0 "
+                          "(la prévision initiale précède l'année cible)")
+    names = [m.name for m in w.annual.methods]
+    if not names or len(set(names)) != len(names):
+        raise ConfigError("weekly_forecast.annual.methods : au moins une méthode, noms uniques")
+    for m in w.annual.methods:
+        if m.kind not in WEEKLY_METHOD_KINDS:
+            raise ConfigError(f"weekly_forecast : type de méthode inconnu {m.kind!r}")
+    for ref in (w.annual.reference_method, w.correction.base_method):
+        if ref not in names:
+            raise ConfigError(f"weekly_forecast : méthode A inconnue {ref!r}")
+    for v in w.correction.variants:
+        unknown = set(v) - CORRECTION_KEYS
+        if unknown or "method" not in v or "window_weeks" not in v:
+            raise ConfigError(f"weekly_forecast.correction.variants : clés inconnues {sorted(unknown)} "
+                              f"ou method / window_weeks absents")
+    regression = {m.name for m in w.annual.methods if m.kind == "weekly_regression"}
+    for m in w.rolling.methods:
+        if m.base_method not in regression:
+            raise ConfigError(f"weekly_forecast.rolling : {m.name} doit reposer sur une méthode weekly_regression")
+    if w.rolling.retrain_every_weeks < 1:
+        raise ConfigError("weekly_forecast.rolling.retrain_every_weeks >= 1 attendu")
+    for name in ("daily", "hourly", "spatial"):
+        h = getattr(w.disaggregation, name)
+        if not h.levels or h.min_count < 1 or h.aggregate not in {"mean", "median"}:
+            raise ConfigError(f"weekly_forecast.disaggregation.{name} : niveaux, min_count >= 1, mean | median")
 
 
 def _to_plain(obj: Any) -> Any:

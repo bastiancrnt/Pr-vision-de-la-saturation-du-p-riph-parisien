@@ -146,6 +146,96 @@ models:
     grouping: global                 # global | direction | segment
     params: {alpha: 1.0, max_train_rows: 500000}   # sous-échantillon d'entraînement (mémoire)
 
+# =====================================================================================
+# Prévision annuelle à maille hebdomadaire, révisée chaque semaine (D18-D21)
+# Stratégies : A = prévision annuelle initiale figée ; B = A corrigée chaque semaine ;
+# C = nouvelle prévision indépendante chaque semaine. Désagrégation semaine -> jour -> heure -> tronçon.
+# =====================================================================================
+weekly_forecast:
+  enabled: true
+  validation_years: [2024, 2025]     # années ISO simulées (D11 : jamais 2026)
+  history_start: null                # [À ÉVALUER, D17] null = 2020 ; comparer avec 2022-01-03
+  spatial_approaches: [ring, segment]   # [À COMPARER, D20] ring : PI/PE puis répartition ; segment : par tronçon
+  target_series: observed            # cible d'entraînement : observed | with_reconstructed (D12)
+  min_history_weeks: 26              # semaines utilisables minimales pour ajuster une unité
+  coverage:                          # [PROVISOIRE] seuils de qualité (D9 : couverture calculée à chaque maille)
+    min_spatial_coverage: 0.80       # heure réseau valide d'un cercle
+    min_week_coverage: 0.90          # semaine utilisable pour l'entraînement
+    min_day_coverage: 0.90           # journée utilisable (coefficients journaliers, parts spatiales)
+    min_profile_day_coverage: 0.95   # journée utilisable pour les profils horaires
+    min_pair_coverage: 0.90          # semaine utilisable pour comparer réel et prévision (B, C, évaluation)
+  issuance:                          # [À VALIDER, D19] calendrier d'émission et disponibilité des données
+    weekday: 0                       # lundi
+    hour_local: 6
+    data_latency_days: 1             # J-1 : données disponibles jusqu'à la veille incluse (hypothèse à vérifier)
+    publication_hour_local: 0
+    annual_issue_offset_days: -1     # prévision initiale émise le dimanche précédant la semaine ISO 1
+    revision_horizon_weeks: null     # null = toute l'année restante (hypothèse de travail)
+  annual:                            # stratégie A (D21 : références simples)
+    reference_method: seasonal_calendar
+    methods:
+      - name: historical_mean
+        kind: historical_mean
+        params: {lookback_weeks: 52}
+      - name: same_week_last_years
+        kind: same_week
+        params: {n_years: 2}
+      - name: seasonal_profile       # niveau annuel + saisonnalité (Fourier)
+        kind: weekly_regression
+        params: {level: year_steps, fourier_harmonics: 4, calendar_features: [], log_target: true,
+                 ridge_alpha: 1.0, level_alpha: 5.0}
+      - name: seasonal_calendar      # + effets calendaires connus à l'avance
+        kind: weekly_regression
+        params: {level: year_steps, fourier_harmonics: 4, log_target: true, ridge_alpha: 1.0, level_alpha: 5.0,
+                 calendar_features: [vacation_week_category, n_vacation_days, n_holidays_weekday, n_bridge_days]}
+      - name: seasonal_calendar_trend   # + tendance linéaire extrapolée
+        kind: weekly_regression
+        params: {level: trend, fourier_harmonics: 4, log_target: true, ridge_alpha: 1.0, level_alpha: 5.0,
+                 calendar_features: [vacation_week_category, n_vacation_days, n_holidays_weekday, n_bridge_days]}
+  correction:                        # stratégie B : corrections de la prévision A (listes -> produit cartésien)
+    base_method: seasonal_calendar
+    variants:
+      - {method: [additive, multiplicative], window_weeks: [1, 2, 4, 8, 12], weighting: uniform, horizon_decay: none}
+      - {method: [additive, multiplicative], window_weeks: 8, weighting: exponential, recency_half_life_weeks: 2,
+         horizon_decay: none}
+      - {method: [additive, multiplicative], window_weeks: 4, weighting: uniform, horizon_decay: exponential,
+         decay_half_life_weeks: 8}
+  rolling:                           # stratégie C : nouvelle prévision indépendante
+    retrain_every_weeks: 4           # réentraînement ; l'anomalie récente est actualisée à chaque émission
+    methods:
+      - {name: refit_seasonal_calendar, base_method: seasonal_calendar, anomaly_window_weeks: 0}
+      - {name: refit_seasonal_calendar_anomaly, base_method: seasonal_calendar, anomaly_window_weeks: 4,
+         anomaly_half_life_weeks: 4}
+  disaggregation:                    # [À ÉVALUER, D20] niveaux de repli, du plus spécifique au plus général
+    daily:                           # coefficient = moyenne du jour / moyenne de la semaine (même unité)
+      min_count: 6
+      aggregate: mean
+      levels:
+        - [iu_ac, day_type, vacation_week_category]   # ignoré pour les cercles (pas de colonne iu_ac)
+        - [direction, day_type, vacation_week_category]
+        - [direction, day_type, is_vacation_day]
+        - [direction, day_type]
+        - [day_type]
+    hourly:                          # coefficient = k horaire / moyenne du jour (par tronçon)
+      min_count: 8
+      aggregate: mean
+      levels:
+        - [iu_ac, day_type, is_vacation_day]
+        - [iu_ac, day_type]
+        - [direction, day_type, is_vacation_day]
+        - [direction, day_type]
+        - []
+    spatial:                         # part = moyenne du tronçon / moyenne du cercle (approche ring)
+      min_count: 8
+      aggregate: mean
+      levels:
+        - [iu_ac, day_type, is_vacation_day]
+        - [iu_ac, day_type]
+        - [iu_ac]
+    clip_to_bounds: true             # k horaire ramené dans [k_min, k_max] en conservant la moyenne du jour
+  evaluation:
+    cell_horizons_weeks: [1, 4, 13]  # horizons évalués aux mailles journalière et horaire (B et C)
+
 evaluation:
   metrics: [mae, rmse, bias, r2]
   breakdowns: [direction, horizon_h, hour_local, dow_local, iu_ac, congestion_class]

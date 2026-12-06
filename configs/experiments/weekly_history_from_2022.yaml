@@ -1,0 +1,9 @@
+# Expérience D17 / D21 : prévision hebdomadaire avec un historique débutant le lundi 2022-01-03 (sans 2020-2021).
+# Agrégations (data/processed/weekly) réutilisées depuis le cache si weekly_forecast ne change que history_start
+# (la section entière entre dans l'empreinte : l'agrégation sera rejouée, sans effet sur ses résultats).
+# Comparer artifacts/runs/<id>/weekly/metrics/weekly_overall.csv avec l'exécution de référence : mêmes années
+# cibles, mêmes semaines et cellules évaluées.
+extends: ../default.yaml
+
+weekly_forecast:
+  history_start: 2022-01-03

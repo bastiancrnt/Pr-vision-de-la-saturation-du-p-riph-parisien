@@ -5,10 +5,10 @@ convertir identifiants, mesures et horodatages, et appliquer les bornes de péri
 sont tracées avec leur motif. Aucune règle de qualité (doublons, états) n'est appliquée ici : voir
 `periph.quality.cleaning`.
 
-Horodatage : `t_1h` est la fin de l'heure mesurée. Une valeur naïve est interprétée dans
-`time.source_timezone` ; une valeur avec décalage horaire est convertie directement. Les heures locales
-inexistantes (passage à l'heure d'été) et ambiguës (passage à l'heure d'hiver) sont signalées et
-traitées selon `time.dst_ambiguous_policy`.
+Horodatage (D16, validé) : `t_1h` est la fin de l'heure mesurée, en heure légale de Paris. Une valeur
+naïve est interprétée dans `time.source_timezone` en localisant le début d'intervalle (t_1h − 1 h) ; une
+valeur avec décalage horaire est convertie directement. Les heures locales inexistantes (passage à l'heure
+d'été) et ambiguës (passage à l'heure d'hiver) sont signalées et traitées selon `time.dst_ambiguous_policy`.
 """
 from __future__ import annotations
 
@@ -104,9 +104,28 @@ def directions_from_labels(libelle: pd.Series, prefixes: dict[str, str]) -> np.n
 
 
 # --------------------------------------------------------------------------- horodatage
+def _localize_flags(idx: pd.DatetimeIndex, timezone: str) -> tuple[pd.DatetimeIndex, pd.DatetimeIndex,
+                                                                    pd.DatetimeIndex, np.ndarray, np.ndarray]:
+    """Localisations (NaT si ambigu, été, hiver) et masques inexistant / ambigu d'heures locales naïves."""
+    as_nat = idx.tz_localize(timezone, ambiguous="NaT", nonexistent="NaT")
+    as_dst = idx.tz_localize(timezone, ambiguous=np.ones(len(idx), bool), nonexistent="NaT")
+    as_std = idx.tz_localize(timezone, ambiguous=np.zeros(len(idx), bool), nonexistent="NaT")
+    nonexist = np.asarray(as_dst.isna() & ~idx.isna())
+    ambig = np.asarray(as_nat.isna() & ~as_dst.isna())
+    return as_nat, as_dst, as_std, nonexist, ambig
+
+
 def parse_interval_start(t_raw: pd.Series, timezone: str, convention: str,
                          dst_policy: str) -> tuple[pd.Series, dict[ExclusionReason, np.ndarray]]:
-    """Début d'intervalle en UTC (tz-aware) et masques des horodates rejetées par motif."""
+    """Début d'intervalle en UTC (tz-aware) et masques des horodates rejetées par motif.
+
+    D16 : avec `interval_end`, c'est le DÉBUT de l'intervalle (t_1h − 1 h, en heure locale naïve) qui est
+    localisé : il désigne l'heure réellement mesurée. L'ambiguïté (heure répétée d'automne) est testée sur ce
+    début ; la fin t_1h = 02:00 d'automne n'est donc plus rejetée (heure réelle [01:00, 02:00) non ambiguë).
+    Un créneau impossible n'est jamais converti en observation : la ligne est rejetée comme inexistante si
+    son début OU sa fin tombe dans l'heure sautée du printemps (t_1h = 02:00 et 03:00, toujours vides).
+    """
+    shift = HOUR if convention == "interval_end" else pd.Timedelta(0)
 
     def parse(values: pd.Series) -> pd.DataFrame:
         txt = values.astype("string").str.strip()
@@ -115,21 +134,21 @@ def parse_interval_start(t_raw: pd.Series, timezone: str, convention: str,
                             "unparseable": False, "nonexistent": False, "ambiguous": False})
         if has_offset.any():
             aware = pd.to_datetime(txt[has_offset], utc=True, format="ISO8601", errors="coerce")
-            out.loc[has_offset, "ts"] = aware
+            out.loc[has_offset, "ts"] = aware - shift
         naive_mask = ~has_offset
         if naive_mask.any():
-            naive = pd.to_datetime(txt[naive_mask], format="ISO8601", errors="coerce")
-            idx = pd.DatetimeIndex(naive)
-            as_nat = idx.tz_localize(timezone, ambiguous="NaT", nonexistent="NaT")
-            as_dst = idx.tz_localize(timezone, ambiguous=np.ones(len(idx), bool), nonexistent="NaT")
-            as_std = idx.tz_localize(timezone, ambiguous=np.zeros(len(idx), bool), nonexistent="NaT")
-            unparse = idx.isna()
-            nonexist = as_dst.isna() & ~unparse
-            ambig = as_nat.isna() & ~as_dst.isna()
+            naive = pd.DatetimeIndex(pd.to_datetime(txt[naive_mask], format="ISO8601", errors="coerce"))
+            start = naive - shift
+            as_nat, as_dst, as_std, nonexist, ambig = _localize_flags(start, timezone)
+            if convention == "interval_end":   # fin d'intervalle inexistante : créneau impossible
+                nonexist = nonexist | _localize_flags(naive, timezone)[3]
+            unparse = np.asarray(naive.isna())
             chosen = {"drop": as_nat, "assume_dst": as_dst, "assume_standard": as_std}[dst_policy]
-            out.loc[naive_mask, "ts"] = chosen.tz_convert("UTC")
+            ts = pd.Series(chosen.tz_convert("UTC"), index=txt.index[naive_mask])
+            ts[nonexist] = pd.NaT
+            out.loc[naive_mask, "ts"] = ts
             out.loc[naive_mask, "nonexistent"] = nonexist
-            out.loc[naive_mask, "ambiguous"] = ambig if dst_policy == "drop" else False
+            out.loc[naive_mask, "ambiguous"] = (ambig & ~nonexist) if dst_policy == "drop" else False
             out.loc[naive_mask, "unparseable"] = unparse
         out.loc[has_offset, "unparseable"] = out.loc[has_offset, "ts"].isna()
         return out
@@ -155,8 +174,6 @@ def parse_interval_start(t_raw: pd.Series, timezone: str, convention: str,
         masks = {ExclusionReason.UNPARSEABLE_TIMESTAMP: parsed["unparseable"].to_numpy(bool),
                  ExclusionReason.DST_NONEXISTENT: parsed["nonexistent"].to_numpy(bool),
                  ExclusionReason.DST_AMBIGUOUS: parsed["ambiguous"].to_numpy(bool)}
-    if convention == "interval_end":
-        ts = ts - HOUR
     return ts, masks
 
 

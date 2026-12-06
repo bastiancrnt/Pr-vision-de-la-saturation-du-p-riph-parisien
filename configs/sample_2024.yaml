@@ -23,3 +23,6 @@ reconstruction:
 
 dataset:
   scenarios: [h1, day_ahead]
+
+weekly_forecast:
+  enabled: false    # une seule année : aucun historique pour simuler une année ISO (étapes weekly sans effet)
