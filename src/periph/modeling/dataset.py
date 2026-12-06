@@ -10,11 +10,16 @@ Colonnes, par groupe (voir `COLUMN_GROUPS`) :
 Disponibilité : les variables observées sont calculées à l'ancre a = t - h ; les retards saisonniers
 utilisent t - P * ceil(h / P) <= a ; le calendrier et le profil (ajusté sur la période de préparation)
 sont connus à l'avance. `validate_dataset` vérifie ces propriétés ligne par ligne.
+
+Coût : les matrices de variables ancrées ne sont calculées que sur les lignes [min(a) - profondeur, max(a)]
+du lot en cours (profondeur = max des `lookback_h` du catalogue), pas sur toute la grille à chaque lot.
+Le résultat est identique (testé) ; seule la variable `hours_since_obs`, d'historique non borné, est
+calculée une fois sur toute la grille et partagée entre lots et scénarios.
 """
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 import pandas as pd
@@ -25,7 +30,7 @@ from periph.features.spatial import spatial_feature_specs
 from periph.features.temporal import anchor_feature_specs, hours_since_valid, seasonal_offset
 from periph.grid import HourlyGrid
 from periph.modeling.targets import anchor_indices
-from periph.profiles import profile_matrix, weekly_slots
+from periph.profiles import weekly_slots
 from periph.quality.states import ValueSource
 from periph.validation import (DataValidationError, require_columns, require_finite, require_no_missing,
                                require_unique)
@@ -57,6 +62,14 @@ class DatasetInputs:
     target_source: np.ndarray       # (T, S) ValueSource de k_target
     profile: np.ndarray             # (S, 168) ajusté sur la période de préparation
     calendar: pd.DataFrame          # variables calendaires par ligne de la grille (T lignes)
+    _hours_since_obs: np.ndarray | None = field(default=None, repr=False)
+
+    @property
+    def hours_since_obs(self) -> np.ndarray:
+        """(T, S) heures depuis la dernière observation réelle valide ; calculé une fois."""
+        if self._hours_since_obs is None:
+            self._hours_since_obs = hours_since_valid(np.isfinite(self.k_observed))
+        return self._hours_since_obs
 
 
 @dataclass
@@ -108,7 +121,7 @@ def build_dataset(inputs: DatasetInputs, scenario: ScenarioConfig, temporal: Tem
         TARGET_COLUMN: inputs.k_target[t_idx, s_idx].astype(np.float32),
         "target_source": inputs.target_source[t_idx, s_idx],
         "anchor_input_source": inputs.input_source[a_idx, s_idx],
-        "hours_since_obs": hours_since_valid(np.isfinite(inputs.k_observed))[a_idx, s_idx],
+        "hours_since_obs": inputs.hours_since_obs[a_idx, s_idx],
     }
     cols["target_is_observed"] = cols["target_source"] == ValueSource.OBSERVED
 
@@ -120,8 +133,13 @@ def build_dataset(inputs: DatasetInputs, scenario: ScenarioConfig, temporal: Tem
     generators += spatial_feature_specs(inputs.segments, inputs.neighbours, ring_of_col,
                                         spatial.max_neighbour_distance, spatial.neighbour_lags_hours,
                                         spatial.ring_aggregates, spatial.congestion_threshold)
+    # Fenêtre de calcul : lignes nécessaires aux ancres du lot (résultat identique au calcul complet).
+    lookback = max((spec.lookback_h for spec, _ in generators), default=0)
+    lo = max(0, int(a_idx.min()) - lookback) if len(a_idx) else 0
+    hi = int(a_idx.max()) + 1 if len(a_idx) else 0
+    xw, aw = x[lo:hi], a_idx - lo
     for spec, fn in generators:
-        cols[spec.name] = fn(x)[a_idx, s_idx].astype(np.float32)
+        cols[spec.name] = fn(xw)[aw, s_idx].astype(np.float32)
         specs.append(spec)
 
     for period in temporal.seasonal_periods_hours:
@@ -138,9 +156,8 @@ def build_dataset(inputs: DatasetInputs, scenario: ScenarioConfig, temporal: Tem
 
     slots = weekly_slots(grid)
     if temporal.include_profile:
-        prof = profile_matrix(inputs.profile, slots)
-        cols["k_profile"] = prof[t_idx, s_idx]
-        cols["k_anchor_anomaly"] = (x[a_idx, s_idx] - prof[a_idx, s_idx]).astype(np.float32)
+        cols["k_profile"] = inputs.profile[s_idx, slots[t_idx]].astype(np.float32)
+        cols["k_anchor_anomaly"] = (x[a_idx, s_idx] - inputs.profile[s_idx, slots[a_idx]]).astype(np.float32)
         specs += [FeatureSpec("k_profile", "profile", Availability.FITTED_ON_PREPARATION,
                               "k moyen du tronçon pour le créneau (jour, heure) de la cible"),
                   FeatureSpec("k_anchor_anomaly", "profile", Availability.OBSERVED_AT_ANCHOR,

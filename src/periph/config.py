@@ -109,7 +109,7 @@ class ReconstructionEvaluationConfig:
 @dataclass(frozen=True)
 class ReconstructionConfig:
     enabled: bool = True
-    categories: list[str] = field(default_factory=lambda: ["short"])
+    max_gap_hours: int = 24          # durée maximale reconstruite (hors ligne : durée totale ; causal : ancienneté)
     offline_methods: list[str] = field(default_factory=list)
     causal_methods: list[str] = field(default_factory=list)
     neighbour_max_distance: int = 2
@@ -177,6 +177,13 @@ class SplitsConfig:
 
 
 @dataclass(frozen=True)
+class TrainingConfig:
+    """Restrictions de l'entraînement des modèles, sans effet sur la préparation (sélection, profils,
+    reconstruction) ni sur les datasets : sert à comparer des historiques d'entraînement à jeu d'évaluation égal."""
+    start_date: dt.date | None = None   # plancher des cibles d'entraînement de chaque pli (date locale incluse)
+
+
+@dataclass(frozen=True)
 class DatasetConfig:
     input_series: str = "causal"
     train_on_reconstructed_targets: bool = False
@@ -223,6 +230,7 @@ class Settings:
     dataset: DatasetConfig
     models: list[ModelSpec]
     evaluation: EvaluationConfig
+    training: TrainingConfig = field(default_factory=TrainingConfig)
 
     def scenario(self, name: str) -> ScenarioConfig:
         """Scénario de prévision par nom."""
@@ -380,8 +388,15 @@ def validate_settings(s: Settings) -> None:
                               f"(l'année de backtest ne peut pas servir à la validation)")
     if not 0 < s.gaps.short_max_hours <= s.gaps.medium_max_hours:
         raise ConfigError("gaps : 0 < short_max_hours <= medium_max_hours attendu")
-    if set(s.reconstruction.categories) - {"short", "medium"}:
-        raise ConfigError("reconstruction.categories : seules 'short' et 'medium' sont reconstructibles")
+    if s.reconstruction.max_gap_hours < 1:
+        raise ConfigError("reconstruction.max_gap_hours >= 1 attendu")
+    t0 = s.training.start_date
+    if t0 is not None:
+        if t0 < p.development_start:
+            raise ConfigError("training.start_date antérieure au début de la période de développement")
+        for f in s.splits.folds:
+            if t0 >= f.train_end:
+                raise ConfigError(f"training.start_date >= fin d'entraînement du pli {f.name} : entraînement vide")
     names = [sc.name for sc in s.scenarios]
     if len(set(names)) != len(names):
         raise ConfigError("scenarios : noms dupliqués")

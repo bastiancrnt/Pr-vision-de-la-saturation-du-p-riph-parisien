@@ -16,6 +16,7 @@ pour plusieurs horizons : court terme (h+1, h+3…) et lendemain. Aucun horizon 
 configs/
   default.yaml              configuration complète (seule source des paramètres métier)
   sample_2024.yaml          échantillon 2024 pour vérification rapide (hérite de default.yaml)
+  experiments/              variantes d'expérience (ex. train_from_2022.yaml : entraînement sans 2020-2021)
 src/periph/
   config.py                 chargement / validation de la config ; constantes des scripts d'analyse (D7, D9, D10)
   grid.py                   grille horaire UTC, attributs locaux, matrices temps x tronçon (PanelMatrices)
@@ -33,6 +34,8 @@ src/periph/
     evaluation.py           évaluation par masquage d'observations réelles
   analysis/
     spatial_correlation.py  corrélations brutes / résiduelles / décalées par distance (un anneau à la fois)
+    timezone_diagnostic.py  diagnostic de la convention horaire de t_1h (structure des jours de changement,
+                            décalage des profils, dates placebo) ; utilisé par diagnostic_fuseau_horaire.py
   features/
     catalog.py              description et disponibilité temporelle de chaque variable
     calendar.py             fériés calculés, ponts, vacances (D8), rentrée, variables horaires
@@ -63,7 +66,7 @@ data/                       données brutes (lecture seule) et artefacts (ignor�
 artifacts/runs/<id>/        sorties d'une exécution (config, journal, prévisions, métriques, rapport)
 ```
 
-Les scripts à la racine (`extract_periph.py`, `analyse_*.py`, `eda_dashboard.py`, `create_calendrier.py`…)
+Les scripts à la racine (`extract_periph.py`, `analyse_*.py`, `diagnostic_fuseau_horaire.py`, `eda_dashboard.py`, `create_calendrier.py`…)
 restent des outils d'exploration. `create_calendrier.py` et `analyse_correlations_spatiales.py` réutilisent
 désormais la logique du package (calendrier D8, chaînage topologique, corrélation colonne à colonne).
 
@@ -94,9 +97,9 @@ Les modules métier n'importent jamais `pipeline`. Les étapes ne contiennent qu
 | `ingest` | Parquet source | `observations.parquet`, `quality/exclusions.parquet`, effectifs par motif et par état |
 | `topology` | `arcs.csv`, observations | `topology/segments.parquet`, `neighbours.parquet`, anomalies, contrôle vs observations |
 | `panel` | observations, topologie | `panel.npz` (k, état, q), `quality/gaps.parquet`, couverture par tronçon et année |
-| `selection` | panel | `segments_selection.parquet/.csv` (couverture sur la période de préparation, décision, motif) |
+| `selection` | panel | `segments_selection.parquet/.csv` (heures attendues, présentes, valides, fermées ; couverture sur la période de préparation, décision, motif) |
 | `spatial_analysis` | panel, voisins | corrélations par paire, par distance et décalage, profondeur de voisinage suggérée |
-| `reconstruction` | panel, interruptions | modèle ajusté, séries `k_offline` et `k_causal` avec l'origine de chaque valeur |
+| `reconstruction` | panel, interruptions | modèle ajusté, séries `k_offline` et `k_causal` avec l'origine de chaque valeur, heures reconstruites par tronçon (`by_segment_preparation.csv`) |
 | `reconstruction_evaluation` | panel | erreurs par méthode et durée masquée |
 | `calendar` | vacances, fériés calculés | calendrier journalier, conflits d'attribution D8, écarts au fichier de fériés |
 | `datasets` | tout ce qui précède | `datasets/<scénario>.parquet` + catalogue des variables |
@@ -106,7 +109,9 @@ Les modules métier n'importent jamais `pipeline`. Les étapes ne contiennent qu
 
 **Cache** : chaque étape a une empreinte (sections de configuration utilisées, fichiers d'entrée, code des
 modules concernés, empreintes des étapes amont). Si elle n'a pas changé, l'étape est sautée. Modifier
-`selection.min_valid_coverage` rejoue la sélection et l'aval, pas l'ingestion.
+`selection.min_valid_coverage` rejoue la sélection et l'aval, pas l'ingestion. Le contenu du fichier
+`selection.segments_file` entre dans l'empreinte (modifier la liste rejoue la sélection). Modifier
+`training.start_date` ne rejoue aucune étape de préparation ni les datasets (testé).
 
 **Traçabilité** : chaque exécution fige dans son dossier `config.yaml` (résolue), `run_metadata.json`
 (commit git, modifications non commitées, versions), `steps.json` (empreinte de chaque étape utilisée) et
@@ -127,6 +132,8 @@ python -m periph run --steps train_evaluate report       # entraînement + éval
 python -m periph run --set selection.min_valid_coverage=0.7   # surcharge ponctuelle
 python -m periph run --force                             # tout rejouer
 python -m periph run --config configs/sample_2024.yaml   # échantillon 2024 (~1 min)
+python -m periph run --config configs/experiments/train_from_2022.yaml --steps train_evaluate report  # D17
+python diagnostic_fuseau_horaire.py                       # diagnostic du fuseau horaire (~1 min)
 python -m pytest                                         # tests (données synthétiques)
 ```
 
@@ -152,6 +159,8 @@ différences (exemple : `configs/sample_2024.yaml`).
    configuration s'ils débordent sur cette période. `assert_development_only` est vérifié sur les
    observations et sur chaque dataset. Le backtest exige deux autorisations (configuration + option CLI).
 2. **Découpage chronologique uniquement** : plis à fenêtre croissante, déterminés par l'horodate de la cible.
+   `training.start_date` peut relever le début d'entraînement (comparaison 2020-2021, D17) sans toucher la
+   période de préparation ni les validations.
 3. **Période de préparation** = du début du premier entraînement au début de la première validation.
    Sélection des tronçons, coefficients de reconstruction, profils et corrélations y sont ajustés : aucun
    pli de validation ne les influence. Les transformations des modèles (imputation, normalisation,
@@ -168,10 +177,11 @@ différences (exemple : `configs/sample_2024.yaml`).
    par ligne des retards saisonniers, cohérence ancre / cible / horizon, test de perturbation (modifier
    toutes les mesures après une date ne change aucune variable des lignes ancrées avant cette date),
    contrôle d'absence de cible d'entraînement postérieure au début de validation.
-6. **Reconstruction et disponibilité** : seules les méthodes causales alimentent les variables
-   (`dataset.input_series: causal`). Leur éligibilité dépend de l'ancienneté de la dernière observation,
-   seule information connue en temps réel. L'interpolation, qui utilise l'après-interruption, ne sert
-   qu'à la série historique `k_offline`.
+6. **Reconstruction et disponibilité** (D12) : seules les méthodes causales alimentent les variables
+   (`dataset.input_series: causal`). Leur éligibilité dépend de l'ancienneté de la dernière observation
+   (≤ `reconstruction.max_gap_hours`), seule information connue en temps réel. La reconstruction historique
+   `k_offline` exige une durée totale d'interruption ≤ seuil (connue a posteriori) et peut interpoler avec
+   l'après-interruption ; elle ne sert jamais aux variables.
 7. **Cibles reconstruites** : exclues de toute évaluation ; exclues de l'entraînement par défaut
    (`dataset.train_on_reconstructed_targets: false`).
 8. **Comparaison des modèles** : métriques sur l'ensemble commun de lignes (prévu par tous les modèles),
@@ -179,26 +189,25 @@ différences (exemple : `configs/sample_2024.yaml`).
 
 ## 8. Hypothèses méthodologiques (provisoires, configurables)
 
-- `t_1h` est en heure locale Europe/Paris, fin d'intervalle (comme dans les analyses existantes). Les
-  heures locales inexistantes (printemps) et ambiguës (automne) sont exclues (≈ 1 ligne par tronçon et
-  par changement d'heure, 569 observations valides sur 2022-2025). La question « UTC ou local » reste
-  ouverte (DECISIONS.md, questions ouvertes) ; changer `time.source_timezone` suffit si elle est tranchée.
+- `t_1h` est en heure légale Europe/Paris, fin d'intervalle : confirmé par le diagnostic D16 (profils non
+  décalés aux changements d'heure ; 24 créneaux par jour, créneaux impossibles présents mais vides). Les
+  heures inexistantes et ambiguës sont aujourd'hui testées sur la FIN d'intervalle, ce qui exclut à tort
+  839 valeurs valides (t_1h 02:00 en automne) : correction proposée (localiser le début), en attente de
+  validation.
 - Doublon identique : mêmes `k`, `q`, `etat_barre` ; sinon contradictoire et retiré entièrement (D10).
 - Sélection : couverture valide ≥ 80 % sur la période de préparation, sauf liste explicite (D9).
-- Interruptions : courte ≤ 3 h (reconstruite), moyenne ≤ 72 h (non reconstruite par défaut), longue
-  au-delà ; une interruption contenant une fermeture n'est jamais reconstruite.
-- Voisinage spatial des variables : 3 tronçons de part et d'autre (corrélation résiduelle moyenne
-  ≈ 0,6 à cette distance) ; l'étape `spatial_analysis` publie une profondeur suggérée sans l'imposer.
+- Reconstruction (D12) : interruptions ≤ 24 h (`reconstruction.max_gap_hours`) ; les classes courte /
+  moyenne / longue de `gaps` ne servent plus qu'aux rapports ; une interruption contenant une fermeture ou
+  tronquée par le bord de la grille n'est jamais reconstruite hors ligne.
+- Voisinage spatial des variables (D14) : 4 tronçons de part et d'autre ; l'étape `spatial_analysis`
+  suggère 4 pour PI et PE. À comparer en performance prédictive.
 - Les années 2020-2021 sont incluses dans l'entraînement par défaut (aucune exclusion silencieuse) :
-  leur intérêt est à mesurer en comparant des configurations.
+  `configs/experiments/train_from_2022.yaml` permet la comparaison sur les mêmes observations (D17).
 - Rentrée : semaine ISO `rentree` (D8) + indicateur journalier couvrant le jour de reprise et le jour
   ouvré précédent de la même semaine.
 
-**Point à valider** : D9 fixe « aucune imputation » (`ENABLE_IMPUTATION = False`, utilisé par
-`analyse_statistique.py`, inchangé). Le pipeline de prévision reconstruit par défaut les interruptions
-courtes (`reconstruction.enabled: true`), conformément à la préférence exprimée pour la modélisation :
-valeurs marquées, jamais évaluées comme vérité terrain. `reconstruction.enabled: false` rétablit un
-pipeline sans reconstruction. Une décision explicite est à consigner dans DECISIONS.md.
+D9 (« aucune imputation ») reste valable pour `analyse_statistique.py` ; pour le pipeline de prévision il
+est révisé par D12. `reconstruction.enabled: false` rétablit un pipeline sans reconstruction.
 
 ## 9. Ajouter un modèle
 
@@ -215,8 +224,11 @@ lui-même n'en dépend pas.
 
 ## 10. Limites actuelles
 
-- Mémoire : un dataset complet (6 ans, ~6,5 M lignes, ~70 colonnes) occupe environ 2 Go en mémoire
-  à l'entraînement ; la construction se fait année par année.
+- Mémoire : un dataset complet (6 ans, ~6,5 M lignes, ~90 colonnes avec 4 voisins) occupe environ 2,5 Go
+  en mémoire à l'entraînement ; la construction se fait année par année, et chaque lot ne calcule les
+  variables ancrées que sur sa fenêtre utile (profondeur `lookback_h` du catalogue).
+- Les quatre datasets stockent chacun les colonnes calendaires et le profil de la cible (identiques entre
+  scénarios) : mutualisation possible mais non réalisée (voir compte rendu du 2026-12-06).
 - La règle D5 « `t_1h` entre `date_debut` et `date_fin` » n'est pas appliquée : ces colonnes ne figurent
   pas dans l'extraction 2020-2025.
 - Le backtest suppose un Parquet 2026 au même schéma que l'extraction (script d'extraction à adapter).

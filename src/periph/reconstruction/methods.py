@@ -13,11 +13,15 @@ journalière et hebdomadaire, la méthode n'estime que la déviation du moment.
 alimentent les variables explicatives (série `k_causal`). La série `k_offline` (reconstruction historique)
 peut utiliser l'interpolation. Les cibles reconstruites ne servent jamais à l'évaluation.
 
-Éligibilité :
-- hors ligne : cellule non valide appartenant à une interruption de catégorie autorisée (durée totale
-  connue a posteriori ; une fermeture n'est jamais reconstruite) ;
-- causale : cellule non valide, non barrée, dont l'ancienneté depuis la dernière observation valide ne
-  dépasse pas la durée maximale autorisée (seule information disponible en temps réel).
+Éligibilité (seuil unique `reconstruction.max_gap_hours`, provisoire : 24 h) :
+- hors ligne (reconstruction historique, `k_offline`) : cellule non valide d'une interruption dont la durée
+  TOTALE, connue a posteriori, ne dépasse pas le seuil ; une interruption contenant une fermeture, ou
+  tronquée par le bord de la grille (durée réelle inconnue), n'est jamais reconstruite ;
+- causale (conditions réelles de prévision, `k_causal`) : cellule non valide, non barrée, dont l'ancienneté
+  depuis la dernière observation valide ne dépasse pas le seuil. En temps réel la durée totale d'une
+  interruption est inconnue : les premières heures d'une longue panne sont donc reconstruites, les suivantes
+  non. C'est voulu : seule l'information disponible à l'heure reconstruite est utilisée.
+Les paramètres (profil, coefficients de voisinage) sont ajustés sur la seule période de préparation.
 """
 from __future__ import annotations
 
@@ -26,9 +30,11 @@ from pathlib import Path
 
 import numpy as np
 
-from periph.config import GapsConfig, ReconstructionConfig
+import pandas as pd
+
+from periph.config import ReconstructionConfig
+from periph.grid import PanelMatrices
 from periph.profiles import fit_profile, profile_matrix
-from periph.quality.panel import GAP_CATEGORIES
 from periph.quality.states import CAUSAL_METHODS, METHOD_SOURCES, ObsState, ValueSource
 from periph.topology import neighbour_mean
 
@@ -156,8 +162,33 @@ def fill(k: np.ndarray, eligible: np.ndarray, methods: list[str], estimates: dic
     return out, src
 
 
-def reconstruct(k: np.ndarray, state: np.ndarray, gap_codes: np.ndarray, slots: np.ndarray,
-                model: ReconstructionModel, cfg: ReconstructionConfig, gaps_cfg: GapsConfig,
+def reconstructable_gaps(gaps: pd.DataFrame, max_gap_hours: int) -> pd.DataFrame:
+    """Interruptions reconstructibles hors ligne : durée <= seuil, sans fermeture, entièrement dans la grille."""
+    if gaps.empty:
+        return gaps
+    ok = ((gaps["length_h"] <= max_gap_hours) & (gaps["category"] != "closure")
+          & ~gaps["touches_start"].astype(bool) & ~gaps["touches_end"].astype(bool))
+    return gaps[ok]
+
+
+def offline_eligibility(panel: PanelMatrices, gaps: pd.DataFrame, max_gap_hours: int) -> np.ndarray:
+    """Matrice (T, S) : cellules appartenant à une interruption reconstructible hors ligne."""
+    out = np.zeros(panel.k.shape, dtype=bool)
+    col_of = panel.column_of
+    for g in reconstructable_gaps(gaps, max_gap_hours).itertuples(index=False):
+        out[g.start_index:g.end_index, col_of[int(g.iu_ac)]] = True
+    return out
+
+
+def causal_eligibility(k: np.ndarray, state: np.ndarray, max_gap_hours: int) -> np.ndarray:
+    """Matrice (T, S) : cellules reconstructibles en temps réel (ancienneté <= seuil, non barrées)."""
+    prev = last_valid_index(np.isfinite(k), strict=True)
+    age = np.arange(k.shape[0])[:, None] - prev
+    return (state != ObsState.CLOSED) & (prev >= 0) & (age <= max_gap_hours)
+
+
+def reconstruct(k: np.ndarray, state: np.ndarray, offline_eligible: np.ndarray, slots: np.ndarray,
+                model: ReconstructionModel, cfg: ReconstructionConfig,
                 k_bounds: tuple[float, float]) -> ReconstructionResult:
     """Produit les séries hors ligne et causale avec l'origine de chaque valeur."""
     for m in cfg.causal_methods:
@@ -169,14 +200,7 @@ def reconstruct(k: np.ndarray, state: np.ndarray, gap_codes: np.ndarray, slots: 
     methods = list(dict.fromkeys(cfg.offline_methods + cfg.causal_methods))
     estimates = {m: estimate(m, k, slots, model, cfg) for m in methods}
 
-    allowed = [GAP_CATEGORIES.index(c) for c in cfg.categories]
-    offline_ok = np.isin(gap_codes, allowed)
-    k_off, src_off = fill(k, offline_ok, cfg.offline_methods, estimates, k_bounds)
-
-    max_age = gaps_cfg.medium_max_hours if "medium" in cfg.categories else gaps_cfg.short_max_hours
-    valid = np.isfinite(k)
-    age = np.arange(k.shape[0])[:, None] - last_valid_index(valid, strict=True)
-    prev_exists = last_valid_index(valid, strict=True) >= 0
-    causal_ok = (state != ObsState.CLOSED) & prev_exists & (age <= max_age)
+    k_off, src_off = fill(k, offline_eligible, cfg.offline_methods, estimates, k_bounds)
+    causal_ok = causal_eligibility(k, state, cfg.max_gap_hours)
     k_cau, src_cau = fill(k, causal_ok, cfg.causal_methods, estimates, k_bounds)
     return ReconstructionResult(k_off, src_off, k_cau, src_cau)

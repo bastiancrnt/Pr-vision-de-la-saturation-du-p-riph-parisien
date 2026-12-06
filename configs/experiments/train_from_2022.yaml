@@ -1,0 +1,8 @@
+# Expérience D17 : entraînement des modèles à partir de 2022 (2020-2021 exclus de l'entraînement seulement).
+# Préparation (sélection, profils, reconstruction) et datasets identiques à default.yaml : les artefacts de
+# data/processed sont réutilisés depuis le cache et les deux exécutions sont évaluées sur les mêmes plis et
+# les mêmes observations. Comparer artifacts/runs/<id>/cv/metrics_overall.csv des deux exécutions.
+extends: ../default.yaml
+
+training:
+  start_date: 2022-01-01

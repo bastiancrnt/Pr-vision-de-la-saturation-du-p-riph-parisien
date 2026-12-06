@@ -42,6 +42,17 @@ def resolve(requested: list[str], with_dependencies: bool) -> list[str]:
     return [n for n in STEPS if n in names]
 
 
+def setting_path(settings, name: str):
+    """Chemin désigné par `name` : attribut de `settings.paths`, ou « section.cle » de la configuration."""
+    obj = settings.paths
+    if "." in name:
+        obj = settings
+        *parents, name = name.split(".")
+        for p in parents:
+            obj = getattr(obj, p)
+    return getattr(obj, name)
+
+
 def manifest_name(step: str) -> str:
     return f"manifests/{step}.json"
 
@@ -50,7 +61,7 @@ def fingerprint(ctx: RunContext, step: Step) -> str:
     s = ctx.settings
     parts = [step.name, s.section_fingerprint(*step.sections) if step.sections else "",
              code_fingerprint(("periph.pipeline.steps",) + step.modules)]
-    parts += [file_fingerprint(getattr(s.paths, i)) for i in step.inputs]
+    parts += [file_fingerprint(setting_path(s, i)) for i in step.inputs]
     for d in step.depends_on:
         if not ctx.processed.exists(manifest_name(d)):
             raise PipelineError(f"Étape {step.name} : l'étape amont {d!r} n'a jamais été exécutée "

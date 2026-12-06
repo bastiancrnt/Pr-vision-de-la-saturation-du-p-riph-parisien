@@ -44,6 +44,46 @@ def test_full_pipeline_on_synthetic_data(project):
     journal3 = {e["step"]: e["status"] for e in run_pipeline(start_run(s3, path, []), ["prepare", "datasets"])}
     assert journal3["ingest"] == "cached" and journal3["selection"] == "ran" and journal3["datasets"] == "ran"
 
+    # Seuil de reconstruction : rejoue la reconstruction et les datasets, pas la sélection ni le panel.
+    run_pipeline(start_run(settings, path, []), ["prepare", "datasets"])       # retour à l'état de référence
+    s4 = load_settings(path, ["reconstruction.max_gap_hours=6"])
+    j4 = {e["step"]: e["status"] for e in run_pipeline(start_run(s4, path, []), ["prepare", "datasets"])}
+    assert j4["panel"] == "cached" and j4["selection"] == "cached" and j4["spatial_analysis"] == "cached"
+    assert j4["reconstruction"] == "ran" and j4["datasets"] == "ran"
+
+    # Plancher d'entraînement (comparaison 2020-2021) : aucune étape de préparation ni dataset rejoué.
+    run_pipeline(start_run(settings, path, []), ["prepare", "datasets"])
+    s5 = load_settings(path, ["training.start_date=2023-02-01"])
+    j5 = run_pipeline(start_run(s5, path, []), ["prepare", "datasets"])
+    assert {e["status"] for e in j5} == {"cached"}
+
+    # Liste explicite de tronçons : modifier le CONTENU du fichier invalide la sélection.
+    seg_file = path.parent / "segments.csv"
+    ids = ctx.processed.read_parquet("segments_selection.parquet")["iu_ac"].tolist()
+    pd.DataFrame({"iu_ac": ids[:6]}).to_csv(seg_file, index=False)
+    s6 = load_settings(path, [f"selection.segments_file={seg_file.as_posix()}"])
+    assert {e["step"]: e["status"] for e in run_pipeline(start_run(s6, path, []), ["selection"])}["selection"] == "ran"
+    assert run_pipeline(start_run(s6, path, []), ["selection"])[0]["status"] == "cached"
+    pd.DataFrame({"iu_ac": ids[:4]}).to_csv(seg_file, index=False)
+    assert run_pipeline(start_run(s6, path, []), ["selection"])[0]["status"] == "ran"
+    assert ctx.processed.read_parquet("segments_selection.parquet")["selected"].sum() == 4
+
+
+def test_training_start_floor_keeps_evaluation_rows(project):
+    """Entraînement sans le début d'historique : mêmes lignes évaluées, entraînement plus court."""
+    settings, path = project
+    ctx = start_run(settings, path, [])
+    run_pipeline(ctx, ["prepare", "datasets", "train_evaluate"])
+    s2 = load_settings(path, ["training.start_date=2023-02-01"])
+    ctx2 = start_run(s2, path, [])
+    run_pipeline(ctx2, ["prepare", "datasets", "train_evaluate"])
+    for scenario in settings.dataset.scenarios:
+        a = ctx.outputs.read_parquet(f"cv/predictions/{scenario}.parquet")
+        b = ctx2.outputs.read_parquet(f"cv/predictions/{scenario}.parquet")
+        key = ["fold", "model", "iu_ac", "target_ts_utc"]
+        pd.testing.assert_frame_equal(a[key + ["y_true"]].reset_index(drop=True),
+                                      b[key + ["y_true"]].reset_index(drop=True), check_categorical=False)
+
 
 def test_single_step_without_dependencies_fails_explicitly(project):
     settings, path = project

@@ -6,9 +6,13 @@
   hors modèles (sélection des tronçons, coefficients de reconstruction, profils, corrélations) y sont
   ajustés. Elle précède toutes les périodes de validation : aucun pli n'est contaminé.
 - Les cibles de la période de backtest ne peuvent apparaître dans aucun jeu de développement.
+- `training.start_date` (facultatif) relève le début d'entraînement des plis et du backtest SANS modifier la
+  période de préparation : sélection, profils, reconstruction et datasets restent identiques, donc les jeux
+  d'évaluation aussi. Sert à comparer un entraînement incluant 2020-2021 et un entraînement débutant en 2022.
 """
 from __future__ import annotations
 
+import datetime as dt
 from dataclasses import dataclass
 
 import numpy as np
@@ -31,15 +35,21 @@ class TimeFold:
     valid_end: pd.Timestamp       # UTC, exclu
 
 
+def training_start(fold_train_start: dt.date, settings: Settings) -> dt.date:
+    """Début d'entraînement effectif : début du pli, relevé par `training.start_date` le cas échéant."""
+    floor = settings.training.start_date
+    return fold_train_start if floor is None else max(fold_train_start, floor)
+
+
 def build_folds(settings: Settings) -> list[TimeFold]:
-    """Plis de développement définis dans `splits.folds`."""
+    """Plis de développement définis dans `splits.folds` (plancher `training.start_date` appliqué)."""
     tz = settings.time.source_timezone
     gap = settings.splits.gap_hours * HOUR
     folds = []
     for f in settings.splits.folds:
         train_end = local_date_to_utc(f.train_end, tz)
-        folds.append(TimeFold(f.name, local_date_to_utc(f.train_start, tz), train_end - gap, train_end,
-                              local_date_to_utc(f.valid_end, tz)))
+        folds.append(TimeFold(f.name, local_date_to_utc(training_start(f.train_start, settings), tz),
+                              train_end - gap, train_end, local_date_to_utc(f.valid_end, tz)))
     return folds
 
 
@@ -49,7 +59,7 @@ def backtest_fold(settings: Settings) -> TimeFold:
         raise LeakageError("Backtest final non autorisé (periods.backtest_enabled = false)")
     tz = settings.time.source_timezone
     p = settings.periods
-    start = min(f.train_start for f in settings.splits.folds)
+    start = training_start(min(f.train_start for f in settings.splits.folds), settings)
     return TimeFold("final_backtest", local_date_to_utc(start, tz), local_date_to_utc(p.development_end, tz),
                     local_date_to_utc(p.backtest_start, tz), local_date_to_utc(p.backtest_end, tz))
 

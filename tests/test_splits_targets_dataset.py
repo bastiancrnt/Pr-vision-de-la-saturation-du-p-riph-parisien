@@ -131,3 +131,64 @@ def test_reconstructed_targets_are_excluded_by_default(small_grid):
     ds = build(dataclasses.replace(inputs, target_source=src), ScenarioConfig("h1", "rolling", horizon_hours=1))
     times = small_grid.times_utc[500:510]
     assert not ((ds.frame["iu_ac"] == PI_IDS[0]) & ds.frame["target_ts_utc"].isin(times)).any()
+
+
+# --------------------------------------------------------------------------- horizons (D15)
+def test_day_ahead_differs_from_h24_and_issue_time_is_configurable():
+    grid = HourlyGrid.from_local_dates(pd.Timestamp("2024-03-01").date(), pd.Timestamp("2024-03-10").date(),
+                                       "Europe/Paris")
+    t = np.arange(len(grid))
+    h24 = t - anchor_indices(ScenarioConfig("h24", "rolling", horizon_hours=24), grid)
+    assert (h24 == 24).all()                                       # H+24 : horizon fixe, ancre glissante
+    eve = ScenarioConfig("da", "daily", issue_hour_local=18, issue_day_offset=-1)
+    a = anchor_indices(eve, grid)
+    day = grid.times_local.normalize()
+    d = pd.Timestamp("2024-03-05")
+    sel = day == d
+    assert len(np.unique(a[sel])) == 1                             # une seule émission pour toutes les heures de J
+    issue_local = grid.times_local[a[sel][0] + 1]                  # ancre = dernière heure close avant l'émission
+    assert issue_local == pd.Timestamp("2024-03-04 18:00")
+    assert (t - a)[sel].min() == 7 and (t - a)[sel].max() == 30    # J 00 h -> h = 7 ; J 23 h -> h = 30
+
+
+def test_day_ahead_features_are_built_at_issue_time(small_grid):
+    """Toutes les heures cibles d'un même jour partagent les variables observées (même instant d'émission)."""
+    k = synthetic_k(small_grid.times_utc, 12).astype(np.float32)
+    ds = build(make_inputs(k, small_grid), ScenarioConfig("da", "daily", issue_hour_local=18, issue_day_offset=-1))
+    f = ds.frame[ds.frame["iu_ac"] == PI_IDS[0]]
+    observed = [x.name for x in ds.features if x.availability == "observed_at_anchor"
+                and not x.name.startswith("k_seasonal") and x.name != "k_anchor_anomaly"]
+    one_day = f[f["target_ts_local"].dt.normalize() == pd.Timestamp("2023-02-01")]
+    assert len(one_day) == 24 and one_day["anchor_ts_utc"].nunique() == 1
+    assert (one_day[observed].nunique(dropna=False) == 1).all()
+    assert (one_day["anchor_ts_utc"] < one_day["target_ts_utc"].min()).all()
+
+
+# --------------------------------------------------------------------------- optimisation (calcul par lots)
+@pytest.mark.parametrize("scenario", [ScenarioConfig("h24", "rolling", horizon_hours=24),
+                                      ScenarioConfig("da", "daily", issue_hour_local=18, issue_day_offset=-1)])
+def test_batched_build_equals_full_build(small_grid, scenario):
+    """Construire par lots (fenêtre de calcul restreinte) donne exactement le dataset complet."""
+    k = synthetic_k(small_grid.times_utc, 12).astype(np.float32)
+    k[300:340, 2] = np.nan
+    inputs = make_inputs(k, small_grid)
+    full = build(inputs, scenario).frame
+    week = small_grid.times_local.isocalendar().week.to_numpy()
+    temporal = TemporalConfig(anchor_lags_hours=[0, 1], seasonal_periods_hours=[24, 168],
+                              rolling_windows_hours=[3, 24], rolling_statistics=["mean", "std"], change_lags_hours=[1])
+    spatial = SpatialConfig(max_neighbour_distance=2, neighbour_lags_hours=[0, 1])
+    parts = [build_dataset(inputs, scenario, temporal, spatial, DatasetConfig(), row_filter=week == w).frame
+             for w in np.unique(week)]
+    batched = pd.concat([p for p in parts if len(p)], ignore_index=True)
+    pd.testing.assert_frame_equal(full, batched, check_categorical=False)
+
+
+# --------------------------------------------------------------------------- entraînement 2020-2021 (D17)
+def test_training_start_floor_changes_training_only(settings):
+    later = dataclasses.replace(settings, training=dataclasses.replace(settings.training,
+                                                                       start_date=pd.Timestamp("2023-02-01").date()))
+    base, cut = build_folds(settings), build_folds(later)
+    assert preparation_window(settings) == preparation_window(later)          # préparation inchangée
+    for b, c in zip(base, cut):
+        assert c.train_start == pd.Timestamp("2023-02-01", tz="Europe/Paris").tz_convert("UTC")
+        assert (b.valid_start, b.valid_end, b.train_end) == (c.valid_start, c.valid_end, c.train_end)

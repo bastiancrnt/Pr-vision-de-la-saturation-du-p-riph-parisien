@@ -78,15 +78,15 @@ def anchor_feature_specs(lags: list[int], windows: list[int], stats: list[str],
     out = []
     for j in lags:
         out.append((FeatureSpec(f"k_lag_a{j}", "temporal", Availability.OBSERVED_AT_ANCHOR,
-                                f"k observé {j} h avant l'ancre", -j),
+                                f"k observé {j} h avant l'ancre", -j, j),
                     lambda x, j=j: lag_rows(x, j)))
     for w in windows:
         for st in stats:
             out.append((FeatureSpec(f"k_roll_{st}_{w}h", "temporal", Availability.OBSERVED_AT_ANCHOR,
-                                    f"{st} de k sur les {w} h se terminant à l'ancre", 0),
+                                    f"{st} de k sur les {w} h se terminant à l'ancre", 0, w - 1),
                         lambda x, w=w, st=st: rolling_stat(x, w, st)))
     for j in changes:
         out.append((FeatureSpec(f"k_change_{j}h", "temporal", Availability.OBSERVED_AT_ANCHOR,
-                                f"k(ancre) - k(ancre - {j} h)", 0),
+                                f"k(ancre) - k(ancre - {j} h)", 0, j),
                     lambda x, j=j: change(x, j)))
     return out

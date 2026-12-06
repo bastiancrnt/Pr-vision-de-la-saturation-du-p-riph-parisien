@@ -127,13 +127,24 @@ def gap_category_matrix(panel: PanelMatrices, gaps: pd.DataFrame) -> np.ndarray:
 
 
 def coverage_by_segment(panel: PanelMatrices, row_mask: np.ndarray) -> pd.DataFrame:
-    """Couverture de chaque tronçon sur les lignes sélectionnées, avec répartition des états."""
+    """Couverture de chaque tronçon sur les lignes sélectionnées, avec répartition des états.
+
+    - `n_hours` : heures théoriquement attendues (toutes les heures de la grille sur la période) ;
+    - `n_present` : heures avec une ligne source (`n_hours - n_absent`) ;
+    - `n_<état>` : répartition par état (valide, k manquant, barré, invalide, hors bornes, absent) ;
+    - `valid_coverage = n_valid / n_hours` : dénominateur = heures attendues, fermetures comprises ;
+    - `valid_coverage_open = n_valid / (n_hours - n_closed)` : informatif, fermetures exclues.
+    Calculé sur le panel brut : les valeurs reconstruites ne sont jamais comptées comme valides.
+    """
     st = panel.state[row_mask]
     n = st.shape[0]
     out = pd.DataFrame({"iu_ac": panel.segments, "n_hours": n})
     for s in ObsState:
         out[f"n_{s.name.lower()}"] = (st == s).sum(axis=0)
+    out["n_present"] = n - out["n_absent"]
     out["valid_coverage"] = out["n_valid"] / max(n, 1)
+    open_hours = (n - out["n_closed"]).clip(lower=1)
+    out["valid_coverage_open"] = out["n_valid"] / open_hours
     return out
 
 

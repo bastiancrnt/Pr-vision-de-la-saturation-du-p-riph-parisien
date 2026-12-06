@@ -49,13 +49,13 @@ def spatial_feature_specs(segments: np.ndarray, neighbours_table: pd.DataFrame, 
             cols = neighbour_column_at(segments, neighbours_table, d)
             side = "aval" if d > 0 else "amont"
             out.append((FeatureSpec(f"nb_d{d:+d}_lag{lag}", "spatial", Availability.OBSERVED_AT_ANCHOR,
-                                    f"k du voisin à {abs(d)} tronçon(s) en {side}, {lag} h avant l'ancre", -lag),
+                                    f"k du voisin à {abs(d)} tronçon(s) en {side}, {lag} h avant l'ancre", -lag, lag),
                         lambda x, cols=cols, lag=lag: neighbour_values(lag_rows(x, lag), cols)))
         out.append((FeatureSpec(f"nb_upstream_mean_lag{lag}", "spatial", Availability.OBSERVED_AT_ANCHOR,
-                                f"moyenne de k des {max_distance} voisins amont, {lag} h avant l'ancre", -lag),
+                                f"moyenne de k des {max_distance} voisins amont, {lag} h avant l'ancre", -lag, lag),
                     lambda x, lag=lag: neighbour_mean(lag_rows(x, lag), upstream)))
         out.append((FeatureSpec(f"nb_downstream_mean_lag{lag}", "spatial", Availability.OBSERVED_AT_ANCHOR,
-                                f"moyenne de k des {max_distance} voisins aval, {lag} h avant l'ancre", -lag),
+                                f"moyenne de k des {max_distance} voisins aval, {lag} h avant l'ancre", -lag, lag),
                     lambda x, lag=lag: neighbour_mean(lag_rows(x, lag), downstream)))
     out.append((FeatureSpec("nb_downstream_minus_upstream", "spatial", Availability.OBSERVED_AT_ANCHOR,
                             "écart de congestion aval - amont à l'ancre", 0),

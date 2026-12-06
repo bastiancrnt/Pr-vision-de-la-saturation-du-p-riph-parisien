@@ -20,14 +20,14 @@ paths:
   runs_dir: artifacts/runs                           # un dossier par exécution (config, logs, prévisions, métriques)
 
 time:
-  source_timezone: Europe/Paris      # t_1h est naïf : interprété en heure locale (DECISIONS.md D9 : conventions inchangées)
+  source_timezone: Europe/Paris      # t_1h naïf en heure légale de Paris (diagnostic D16, à valider ; règle DST inchangée)
   timestamp_convention: interval_end # t_1h = fin de l'heure mesurée ; début d'intervalle = t_1h - 1 h
   dst_ambiguous_policy: drop         # heure répétée du passage à l'heure d'hiver : drop | assume_dst | assume_standard
 
 periods:
-  development_start: 2020-01-01      # bornes en dates locales ; fin exclusive
+  development_start: 2020-01-01      # bornes en dates locales ; fin exclusive (D11 : 2020-2025 = développement)
   development_end: 2026-01-01
-  backtest_start: 2026-01-01         # 2026 : réservé au backtest final (D7)
+  backtest_start: 2026-01-01         # 2026 : réservé au backtest final (D7, D11), exclu dès la lecture
   backtest_end: 2027-01-01
   backtest_enabled: false            # ne passer à true qu'après décision explicite
 
@@ -49,16 +49,16 @@ topology:
   require_closed_rings: true         # échec explicite si un anneau n'est pas fermé ou présente une ambiguïté
 
 selection:
-  min_valid_coverage: 0.80           # [PROVISOIRE] part d'heures à k valide sur la période d'ajustement
+  min_valid_coverage: 0.80           # [PROVISOIRE, D13] observations valides / heures attendues de la période de préparation
   segments_file: null                # liste explicite d'iu_ac (D9 : panel fixe fourni explicitement) ; prioritaire
 
-gaps:
-  short_max_hours: 3                 # [PROVISOIRE] interruption courte : <= 3 h
-  medium_max_hours: 72               # [PROVISOIRE] interruption moyenne : <= 3 jours ; au-delà : longue
+gaps:                                # classes descriptives des interruptions (rapports qualité uniquement)
+  short_max_hours: 3                 # interruption courte : <= 3 h
+  medium_max_hours: 72               # interruption moyenne : <= 3 jours ; au-delà : longue
 
 reconstruction:
-  enabled: true                      # [À VALIDER] contredit D9 « aucune imputation » : voir docs/pipeline.md
-  categories: [short]                # catégories d'interruptions reconstruites (short | medium)
+  enabled: true                      # D12 : reconstruction des interruptions courtes conservée (provisoire)
+  max_gap_hours: 24                  # [PROVISOIRE, D12] hors ligne : durée totale <= seuil ; causal : ancienneté <= seuil
   offline_methods: [neighbour_residual, residual_interpolation, profile_context]  # ordre de priorité
   causal_methods: [neighbour_residual, profile_context]                           # utilisables en temps réel
   neighbour_max_distance: 2          # voisins utilisés (même anneau, distance topologique)
@@ -71,7 +71,7 @@ reconstruction:
     max_masked_fraction: 0.02        # part maximale de cellules masquées simultanément
 
 spatial:
-  max_neighbour_distance: 3          # [PROVISOIRE] corrélation résiduelle moyenne ~0,60 à d=3 (rapport D10)
+  max_neighbour_distance: 4          # [PROVISOIRE, D14] 4 amont + 4 aval ; profondeur suggérée 4 (PI et PE) par spatial_analysis
   neighbour_lags_hours: [0, 1]       # retards des voisins relatifs à l'instant d'ancrage
   ring_aggregates: true              # moyenne et part de tronçons congestionnés à l'échelle de l'anneau
   congestion_threshold: 30.0         # seuil « saturé » (D4)
@@ -93,7 +93,7 @@ calendar:
   back_to_school_days_before: 1      # rentrée : jour de reprise + N jours ouvrés précédents de la même semaine ISO
   holiday_source: computed           # fériés calculés (calendrier civil) ; le fichier de référence sert de contrôle
 
-scenarios:                           # horizons évalués : aucun n'est figé
+scenarios:                           # D15 : H+1, H+3, H+24 (glissants) et journée du lendemain (daily)
   - name: h1
     kind: rolling
     horizon_hours: 1
@@ -103,10 +103,10 @@ scenarios:                           # horizons évalués : aucun n'est figé
   - name: h24
     kind: rolling
     horizon_hours: 24
-  - name: day_ahead
-    kind: daily
-    issue_hour_local: 0              # prévision émise à minuit (début de J) pour toutes les heures de J
-    issue_day_offset: 0
+  - name: day_ahead                  # toutes les heures calendaires de J, une seule émission : horizon variable
+    kind: daily                      # (h24 : chaque heure prévue 24 h avant, émission glissante)
+    issue_hour_local: 0              # [À DÉCIDER] heure locale d'émission ; 0 + offset 0 = minuit entre J-1 et J
+    issue_day_offset: 0              # jour d'émission relatif à J (ex. -1 et 18 : la veille à 18 h, h = 7..30)
     latency_hours: 0                 # délai de mise à disposition des mesures
 
 splits:                              # validation chronologique à fenêtre croissante (dates locales, fin exclusive)
@@ -120,6 +120,9 @@ splits:                              # validation chronologique à fenêtre croi
       train_start: 2020-01-01
       train_end: 2025-01-01
       valid_end: 2026-01-01
+
+training:                            # D17 : restrictions de l'entraînement seul (préparation et datasets inchangés)
+  start_date: null                   # ex. 2022-01-01 : entraînement sans 2020-2021 (configs/experiments/)
 
 dataset:
   input_series: causal               # entrées : observed | causal (observé + reconstruction temps réel)

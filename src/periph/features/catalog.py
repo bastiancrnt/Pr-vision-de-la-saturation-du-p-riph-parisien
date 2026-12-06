@@ -26,6 +26,7 @@ class FeatureSpec:
     availability: Availability
     description: str
     max_offset_from_anchor_h: int | None = None  # décalage de la donnée la plus récente utilisée (<= 0)
+    lookback_h: int = 0          # profondeur d'historique : lignes a - lookback_h .. a suffisent au calcul
 
 
 def catalog_frame(specs: list[FeatureSpec]) -> pd.DataFrame:
@@ -37,6 +38,8 @@ def check_catalog(specs: list[FeatureSpec]) -> None:
     names = [s.name for s in specs]
     if len(set(names)) != len(names):
         raise ValueError("Catalogue : noms de variables dupliqués")
+    if any(s.lookback_h < 0 for s in specs):
+        raise ValueError("Catalogue : profondeur d'historique négative")
     for s in specs:
         if s.availability == Availability.OBSERVED_AT_ANCHOR and (
                 s.max_offset_from_anchor_h is None or s.max_offset_from_anchor_h > 0):

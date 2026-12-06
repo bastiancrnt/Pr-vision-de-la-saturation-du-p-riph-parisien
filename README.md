@@ -17,6 +17,7 @@ python -m pytest                       # tests sur données synthétiques
 python -m periph steps                 # étapes disponibles
 python -m periph run --config configs/sample_2024.yaml   # vérification rapide sur 2024
 python -m periph run                   # pipeline complet 2020-2025 (2026 exclu)
+python diagnostic_fuseau_horaire.py    # diagnostic de la convention horaire de t_1h
 ```
 
 Prérequis de données (non versionnées) : `data/periph_2020_2025.parquet` (produit par `extract_periph.py`),

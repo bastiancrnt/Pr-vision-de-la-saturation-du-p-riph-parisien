@@ -28,12 +28,13 @@ from periph.modeling.dataset import DatasetInputs, build_dataset
 from periph.modeling.splits import (assert_development_only, backtest_fold, build_folds, preparation_window)
 from periph.profiles import fit_profile, profile_matrix, weekly_slots
 from periph.quality.cleaning import classify_observations, deduplicate, quality_summary
-from periph.quality.panel import (build_panel, coverage_by_segment, detect_gaps, gap_category_matrix, gap_summary,
-                                  panel_from_arrays, panel_to_arrays)
+from periph.quality.panel import (build_panel, coverage_by_segment, detect_gaps, gap_summary, panel_from_arrays,
+                                  panel_to_arrays)
 from periph.quality.selection import select_segments
 from periph.quality.states import ValueSource
 from periph.reconstruction.evaluation import evaluate_reconstruction
-from periph.reconstruction.methods import ReconstructionModel, fit_reconstruction, reconstruct
+from periph.reconstruction.methods import (ReconstructionModel, fit_reconstruction, offline_eligibility,
+                                           reconstruct)
 from periph.reporting import write_run_report
 from periph.run_context import RunContext
 from periph.topology import build_topology, check_against_observations, neighbour_columns, read_arcs
@@ -51,7 +52,8 @@ class Step:
     description: str
     depends_on: tuple[str, ...] = ()
     sections: tuple[str, ...] = ()        # sections de configuration dont dépend le résultat
-    inputs: tuple[str, ...] = ()          # attributs de settings.paths lus directement
+    inputs: tuple[str, ...] = ()          # fichiers lus directement : attribut de settings.paths, ou
+                                          # chemin pointé « section.cle » (ex. selection.segments_file)
     modules: tuple[str, ...] = ()         # modules métier dont le code entre dans l'empreinte
     cacheable: bool = True                # False : sorties propres à l'exécution, toujours rejouée
 
@@ -180,7 +182,8 @@ def step_reconstruction(ctx: RunContext) -> dict:
     slots = weekly_slots(panel.grid)
     model = fit_reconstruction(panel.k, slots, rows, neighbour_columns(panel.segments, nb, dist), r)
     gaps = ctx.processed.read_parquet("quality/gaps.parquet")
-    result = reconstruct(panel.k, panel.state, gap_category_matrix(panel, gaps), slots, model, r, s.gaps, k_bounds(s))
+    eligible = offline_eligibility(panel, gaps, r.max_gap_hours)
+    result = reconstruct(panel.k, panel.state, eligible, slots, model, r, k_bounds(s))
     model.save(ctx.processed.path("reconstruction/model.npz"))
     ctx.processed.write_npz("reconstruction/series.npz", k_offline=result.k_offline,
                             source_offline=result.source_offline, k_causal=result.k_causal,
@@ -190,8 +193,17 @@ def step_reconstruction(ctx: RunContext) -> dict:
     for series, src in (("offline", result.source_offline), ("causal", result.source_causal)):
         vals, n = np.unique(src, return_counts=True)
         counts.update({f"{series}_{names[int(v)]}": int(c) for v, c in zip(vals, n)})
+    # Par tronçon et sur la période de préparation : observé / reconstruit (hors ligne, causal) / manquant.
+    by_seg = pd.DataFrame({"iu_ac": panel.segments, "n_hours": int(rows.sum()),
+                           "n_observed_valid": np.isfinite(panel.k[rows]).sum(axis=0)})
+    for series, src in (("offline", result.source_offline), ("causal", result.source_causal)):
+        sub = src[rows]
+        by_seg[f"n_reconstructed_{series}"] = (sub > ValueSource.OBSERVED).sum(axis=0)
+        by_seg[f"n_missing_{series}"] = (sub == ValueSource.MISSING).sum(axis=0)
+    ctx.processed.write_csv("reconstruction/by_segment_preparation.csv", by_seg)
     ctx.processed.write_json("reconstruction/summary.json", {
-        "enabled": r.enabled, **counts, "segments_without_neighbour_coefficient": int(np.isnan(model.beta).sum())})
+        "enabled": r.enabled, "max_gap_hours": r.max_gap_hours, **counts,
+        "segments_without_neighbour_coefficient": int(np.isnan(model.beta).sum())})
     return counts
 
 
@@ -359,8 +371,8 @@ def step_final_backtest(ctx: RunContext) -> dict:
     panel = build_panel(obs, seg["iu_ac"].to_numpy(), grid)
     gaps = detect_gaps(panel, s.gaps)
     model = ReconstructionModel.load(ctx.processed.path("reconstruction/model.npz"))
-    rec = reconstruct(panel.k, panel.state, gap_category_matrix(panel, gaps), weekly_slots(grid), model,
-                      s.reconstruction, s.gaps, k_bounds(s))
+    rec = reconstruct(panel.k, panel.state, offline_eligibility(panel, gaps, s.reconstruction.max_gap_hours),
+                      weekly_slots(grid), model, s.reconstruction, k_bounds(s))
     series = {"k_offline": rec.k_offline, "source_offline": rec.source_offline,
               "k_causal": rec.k_causal, "source_causal": rec.source_causal}
     selection = ctx.processed.read_parquet("segments_selection.parquet")
@@ -394,24 +406,28 @@ STEPS: dict[str, Step] = {st.name: st for st in [
     Step("panel", step_panel, "Panel tronçon x heure, interruptions, couverture", ("ingest", "topology"),
          sections=("time", "periods", "gaps"), modules=("periph.quality.panel", "periph.grid")),
     Step("selection", step_selection, "Sélection des tronçons cibles (période de préparation)", ("panel",),
-         sections=("selection", "splits"), modules=("periph.quality.selection",)),
+         sections=("selection", "splits"), inputs=("selection.segments_file",),
+         modules=("periph.quality.selection", "periph.quality.panel")),
     Step("spatial_analysis", step_spatial_analysis, "Corrélations spatiales (période de préparation)",
          ("panel", "topology"), sections=("spatial", "splits"),
          modules=("periph.analysis.spatial_correlation", "periph.profiles")),
     Step("reconstruction", step_reconstruction, "Ajustement et application de la reconstruction",
-         ("panel", "topology"), sections=("reconstruction", "gaps", "splits", "quality"),
-         modules=("periph.reconstruction.methods", "periph.profiles")),
+         ("panel", "topology"), sections=("reconstruction", "splits", "quality"),
+         modules=("periph.reconstruction.methods", "periph.profiles", "periph.topology", "periph.quality.states")),
     Step("reconstruction_evaluation", step_reconstruction_evaluation, "Évaluation par masquage",
          ("panel", "topology"), sections=("reconstruction", "splits", "project", "quality"),
-         modules=("periph.reconstruction.evaluation", "periph.reconstruction.methods")),
+         modules=("periph.reconstruction.evaluation", "periph.reconstruction.methods", "periph.profiles",
+                  "periph.topology")),
     Step("calendar", step_calendar, "Calendrier : fériés, ponts, vacances, rentrée",
          sections=("periods", "calendar"), inputs=("vacations", "holidays_reference"),
          modules=("periph.features.calendar",)),
     Step("datasets", step_datasets, "Variables et datasets par scénario",
          ("panel", "selection", "reconstruction", "calendar", "topology"),
          sections=("temporal", "spatial", "dataset", "scenarios", "splits"),
-         modules=("periph.modeling.dataset", "periph.modeling.targets", "periph.features.temporal",
-                  "periph.features.spatial", "periph.features.calendar", "periph.features.catalog")),
+         modules=("periph.modeling.dataset", "periph.modeling.targets", "periph.modeling.splits",
+                  "periph.features.temporal", "periph.features.spatial", "periph.features.calendar",
+                  "periph.features.catalog", "periph.profiles", "periph.topology", "periph.grid",
+                  "periph.quality.states")),
     Step("train_evaluate", step_train_evaluate, "Validation chronologique des modèles", ("datasets",),
          cacheable=False),
     Step("report", step_report, "Rapport de synthèse de l'exécution", cacheable=False),
