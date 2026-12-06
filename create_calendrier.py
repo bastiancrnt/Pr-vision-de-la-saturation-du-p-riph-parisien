@@ -3,9 +3,19 @@
 Entrée : data/vacances.csv (séparateur virgule). Sortie : data/calendrier_jour.csv
 (UTF-8 avec BOM, séparateur point-virgule), une ligne par date.
 
-Conventions : date de début incluse, date de fin exclue ; date civile locale conservée
-(10 premiers caractères de la date ISO, sans conversion UTC). Priorité en cas de
-chevauchement : vacances > rentree > pre_vacances > normale. Ponts de l'Ascension exclus.
+Conventions : date de début incluse, date de fin (reprise) exclue ; date civile locale conservée
+(10 premiers caractères de la date ISO, sans conversion UTC). Ponts de l'Ascension exclus.
+
+Catégorie `type_sem_vacances` attribuée par semaine ISO entière (lundi -> dimanche, clé année ISO +
+n° de semaine ISO), voir DECISIONS.md D8 :
+  pre_vacances   = semaine ISO précédant le premier lundi >= date de début ;
+  vacances_debut = première semaine ISO de vacances ;
+  vacances       = semaines intermédiaires ;
+  vacances_fin   = dernière semaine avant la semaine de rentrée (prioritaire si aussi la première) ;
+  rentree        = semaine ISO contenant la date de reprise, quel que soit le jour de reprise.
+Conflits entre périodes : vacances_fin > vacances_debut > vacances > rentree > pre_vacances > normale.
+`est_vacances_effectives` : indicateur journalier, début inclus, reprise exclue, indépendant de la catégorie.
+La colonne `ferie` est laissée vide : la renseigner ensuite avec add_feries.py.
 
 Usage : python create_calendrier.py [--start 2020-01-01] [--end 2027-12-31]
                                     [--input data/vacances.csv] [--output data/calendrier_jour.csv]
@@ -17,87 +27,31 @@ import argparse
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
-WINDOW = 7
-PRIORITY = {"normale": 0, "pre_vacances": 1, "rentree": 2,
-            "vacances_1": 3, "vacances": 3, "vacances_fin": 3}
-COLUMNS = ["date", "id_semaine", "mois", "joursemaine", "annee", "ferie", "type_sem_vacances"]
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+from periph.features.calendar import (  # noqa: E402  — logique D8 unique, partagée avec le pipeline
+    VACATION_CATEGORIES as CATEGORIES,
+    load_vacation_periods,
+    vacation_week_categories,
+)
 
-
-def civil_date(s: pd.Series) -> pd.Series:
-    """Date civile locale : partie AAAA-MM-JJ de la chaîne ISO, offset ignoré (pas de conversion)."""
-    return pd.to_datetime(s.astype("string").str.strip().str[:10], format="%Y-%m-%d", errors="coerce")
+COLUMNS = ["date", "id_semaine", "mois", "joursemaine", "annee", "ferie", "type_sem_vacances",
+           "est_vacances_effectives"]
 
 
 def load_periods(path: Path) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """Périodes retenues, ponts de l'Ascension exclus, périodes sans date de fin."""
-    raw = pd.read_csv(path, sep=",", dtype=str, encoding="utf-8-sig")
-    raw["debut"] = civil_date(raw["Date de début"])
-    raw["fin"] = civil_date(raw["Date de fin"])
-    asc = raw["Description"].str.contains("ascension", case=False, na=False)
-    incomplete = raw[~asc & (raw["debut"].isna() | raw["fin"].isna())]
-    periods = raw[~asc & raw["debut"].notna() & raw["fin"].notna()].reset_index(drop=True)
-    return periods, raw[asc], incomplete
+    return load_vacation_periods(path)
 
 
 def build(start: pd.Timestamp, end: pd.Timestamp, periods: pd.DataFrame,
-          incomplete: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series, list[str]]:
-    """Calendrier journalier, nombre de catégories candidates par date, chevauchements entre vacances."""
+          incomplete: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
+    """Calendrier journalier, conflits d'attribution par semaine ISO, chevauchements entre vacances."""
     dates = pd.date_range(start, end, freq="D")
-    cat = pd.Series("normale", index=dates)
-    n_candidates = pd.Series(0, index=dates)
-    one_day = pd.Timedelta(days=1)
-
-    def assign(d0: pd.Timestamp, d1: pd.Timestamp, label_of) -> None:
-        """Applique une catégorie sur [d0, d1) en respectant la priorité."""
-        for d in pd.date_range(d0, d1 - one_day, freq="D"):
-            if d not in cat.index:
-                continue
-            lab = label_of(d)
-            n_candidates[d] += 1
-            if PRIORITY[lab] > PRIORITY[cat[d]]:
-                cat[d] = lab
-
-    week = pd.Timedelta(days=WINDOW)
-
-    def first_monday(d: pd.Timestamp) -> pd.Timestamp:
-        """Premier lundi >= d (d lui-même si c'est un lundi)."""
-        return d + pd.Timedelta(days=(7 - d.weekday()) % 7)
-
-    # Découpage en semaines ISO lundi -> dimanche :
-    #   pre_vacances = semaine ISO précédant le premier lundi de vacances (inclut le week-end de départ),
-    #   vacances_1 = première semaine ISO, vacances_fin = dernière, vacances = semaines intermédiaires,
-    #   rentree = semaine ISO contenant la date de fin (exclue, donc premier jour de reprise).
-    for _, p in periods.iterrows():
-        deb, fin = p["debut"], p["fin"]
-        m1 = first_monday(deb)
-        assign(m1 - week, m1, lambda d: "pre_vacances")
-        r = fin - pd.Timedelta(days=fin.weekday())
-        assign(r, r + week, lambda d: "rentree")
-
-        n_weeks = -(-(fin - m1).days // WINDOW)  # nombre de semaines ISO de vacances (arrondi supérieur)
-
-        def vac(d: pd.Timestamp, m1: pd.Timestamp = m1, n_weeks: int = n_weeks) -> str:
-            k = (d - m1).days // WINDOW
-            if k == 0:
-                return "vacances_1"
-            return "vacances_fin" if k == n_weeks - 1 else "vacances"
-        if m1 < fin:
-            assign(m1, fin, vac)
-    for _, p in incomplete.iterrows():  # pas de fin inventée : seule la pré-période est datable
-        if pd.notna(p["debut"]):
-            m1 = first_monday(p["debut"])
-            assign(m1 - week, m1, lambda d: "pre_vacances")
-
-    overlaps = []
-    v = periods.sort_values("debut").reset_index(drop=True)
-    for i in range(len(v)):
-        for j in range(i + 1, len(v)):
-            if v.loc[j, "debut"] < v.loc[i, "fin"] and v.loc[i, "debut"] < v.loc[j, "fin"]:
-                overlaps.append(f"{v.loc[i, 'Description']} ({v.loc[i, 'debut'].date()} -> {v.loc[i, 'fin'].date()}) "
-                                f"/ {v.loc[j, 'Description']} ({v.loc[j, 'debut'].date()} -> {v.loc[j, 'fin'].date()})")
-
+    cat, effective, conflicts, overlaps = vacation_week_categories(dates, periods, incomplete)
+    conflicts = conflicts.rename(columns={"iso_week": "semaine_iso", "candidates": "candidats", "kept": "retenu"})
     iso = dates.isocalendar()
     out = pd.DataFrame({
         "date": dates.strftime("%d/%m/%Y"),
@@ -106,9 +60,10 @@ def build(start: pd.Timestamp, end: pd.Timestamp, periods: pd.DataFrame,
         "joursemaine": dates.dayofweek + 1,
         "annee": dates.year,
         "ferie": "",
-        "type_sem_vacances": cat.to_numpy(),
+        "type_sem_vacances": cat,
+        "est_vacances_effectives": np.where(effective, "True", "False"),
     })[COLUMNS]
-    return out, n_candidates, overlaps
+    return out, conflicts, overlaps
 
 
 def main() -> int:
@@ -126,7 +81,7 @@ def main() -> int:
     start, end = pd.Timestamp(args.start), pd.Timestamp(args.end)
 
     periods, ascension, incomplete = load_periods(args.input)
-    out, n_candidates, overlaps = build(start, end, periods, incomplete)
+    out, conflicts, overlaps = build(start, end, periods, incomplete)
 
     teachers = periods[periods["Population"].str.contains("enseignant", case=False, na=False)]
     print("Particularité : bornes des périodes concernant les enseignants utilisées provisoirement "
@@ -142,14 +97,28 @@ def main() -> int:
     print(f"\nDates générées : {len(out):,}")
     print(f"Date minimale : {out['date'].iloc[0] if len(out) else '-'} | "
           f"date maximale : {out['date'].iloc[-1] if len(out) else '-'}")
-    print("\nEffectifs par catégorie et par année :")
-    order = ["normale", "pre_vacances", "vacances_1", "vacances", "vacances_fin", "rentree"]
-    tab = pd.crosstab(out["type_sem_vacances"], out["annee"], margins=True, margins_name="total")
-    print(tab.reindex([o for o in order if o in tab.index] + ["total"]).to_string())
+    iso_year = out["id_semaine"].str[:4].astype(int)
+    rows = [c for c in CATEGORIES if c in set(out["type_sem_vacances"])] + ["total"]
+    weeks = out.assign(annee_iso=iso_year).drop_duplicates("id_semaine")
+    print("\nEffectifs par catégorie et par année ISO (semaines ISO) :")
+    print(pd.crosstab(weeks["type_sem_vacances"], weeks["annee_iso"], margins=True, margins_name="total")
+          .reindex(rows).fillna(0).astype(int).to_string())
+    print("\nEffectifs par catégorie et par année ISO (jours) :")
+    print(pd.crosstab(out["type_sem_vacances"], iso_year, margins=True, margins_name="total")
+          .reindex(rows).fillna(0).astype(int).to_string())
+    unexpected = sorted(set(out["type_sem_vacances"]) - set(CATEGORIES))
+    print(f"\nCatégories non autorisées : {unexpected if unexpected else 'aucune'}")
+    hetero = out.groupby("id_semaine")["type_sem_vacances"].nunique()
+    print(f"Semaines ISO hétérogènes (plusieurs catégories) : {int((hetero > 1).sum())}")
+    print(f"Conflits d'attribution entre périodes (priorité appliquée) : {len(conflicts)}")
+    if len(conflicts):
+        print(conflicts.to_string(index=False))
+    eff = out["est_vacances_effectives"] == "True"
+    print(f"\nJours de vacances effectives : {int(eff.sum()):,}")
+    print(eff.groupby(out["annee"]).sum().rename("jours_vacances_effectives").to_string())
     print(f"\nDates dupliquées : {int(parsed.duplicated().sum())}")
     full = pd.date_range(parsed.min(), parsed.max(), freq="D") if len(parsed) else []
     print(f"Dates manquantes dans la continuité : {len(pd.DatetimeIndex(full).difference(parsed))}")
-    print(f"Dates couvertes par plusieurs périodes candidates (priorité appliquée) : {int((n_candidates > 1).sum())}")
     print(f"Chevauchements entre périodes de vacances : {len(overlaps)}")
     for o in overlaps:
         print(f"   {o}")
@@ -157,6 +126,7 @@ def main() -> int:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(args.output, sep=";", index=False, encoding="utf-8-sig")
     print(f"\nCSV généré : {args.output.resolve()}")
+    print("Colonne 'ferie' vide : exécuter ensuite add_feries.py.")
     return 0
 
 

@@ -1,0 +1,156 @@
+# =====================================================================================
+# Configuration du pipeline de prévision (périphérique parisien)
+# -------------------------------------------------------------------------------------
+# Toutes les valeurs métier modifiables sont ici. Les modules Python n'en contiennent pas.
+# Les chemins relatifs sont résolus depuis la racine du dépôt.
+# Surcharge ponctuelle en ligne de commande : --set section.cle=valeur
+# Valeurs marquées [PROVISOIRE] : hypothèses de travail, non validées dans DECISIONS.md.
+# =====================================================================================
+
+project:
+  random_seed: 42
+
+paths:
+  raw_observations: data/periph_2020_2025.parquet   # extraction PI_/PE_ (extract_periph.py), jamais modifiée
+  arcs: arcs.csv                                     # référentiel des tronçons (topologie)
+  vacations: data/vacances.csv                       # vacances scolaires Paris zone C (open data)
+  holidays_reference: data/jours_feries_france_2020_2028.csv  # contrôle croisé facultatif des fériés calculés
+  backtest_observations: null                        # Parquet 2026 (même schéma) : à fournir le moment venu
+  processed_dir: data/processed                      # artefacts intermédiaires (ignorés par git)
+  runs_dir: artifacts/runs                           # un dossier par exécution (config, logs, prévisions, métriques)
+
+time:
+  source_timezone: Europe/Paris      # t_1h naïf en heure légale de Paris (diagnostic D16, à valider ; règle DST inchangée)
+  timestamp_convention: interval_end # t_1h = fin de l'heure mesurée ; début d'intervalle = t_1h - 1 h
+  dst_ambiguous_policy: drop         # heure répétée du passage à l'heure d'hiver : drop | assume_dst | assume_standard
+
+periods:
+  development_start: 2020-01-01      # bornes en dates locales ; fin exclusive (D11 : 2020-2025 = développement)
+  development_end: 2026-01-01
+  backtest_start: 2026-01-01         # 2026 : réservé au backtest final (D7, D11), exclu dès la lecture
+  backtest_end: 2027-01-01
+  backtest_enabled: false            # ne passer à true qu'après décision explicite
+
+perimeter:
+  direction_prefixes:                # sens -> préfixe du libellé (D3)
+    PI: PI_
+    PE: PE_
+
+quality:
+  etat_barre_open: 1
+  etat_barre_closed: 2
+  etat_barre_invalid: 3
+  k_min: 0.0
+  k_max: 100.0
+  q_min: 0.0
+  dedup_value_columns: [k, q, etat_barre]   # colonnes comparées pour qualifier un doublon d'identique
+
+topology:
+  require_closed_rings: true         # échec explicite si un anneau n'est pas fermé ou présente une ambiguïté
+
+selection:
+  min_valid_coverage: 0.80           # [PROVISOIRE, D13] observations valides / heures attendues de la période de préparation
+  segments_file: null                # liste explicite d'iu_ac (D9 : panel fixe fourni explicitement) ; prioritaire
+
+gaps:                                # classes descriptives des interruptions (rapports qualité uniquement)
+  short_max_hours: 3                 # interruption courte : <= 3 h
+  medium_max_hours: 72               # interruption moyenne : <= 3 jours ; au-delà : longue
+
+reconstruction:
+  enabled: true                      # D12 : reconstruction des interruptions courtes conservée (provisoire)
+  max_gap_hours: 24                  # [PROVISOIRE, D12] hors ligne : durée totale <= seuil ; causal : ancienneté <= seuil
+  offline_methods: [neighbour_residual, residual_interpolation, profile_context]  # ordre de priorité
+  causal_methods: [neighbour_residual, profile_context]                           # utilisables en temps réel
+  neighbour_max_distance: 2          # voisins utilisés (même anneau, distance topologique)
+  min_fit_points: 500                # points communs minimaux pour estimer un coefficient de voisinage
+  context_hours: 3                   # fenêtre d'écart au profil observée avant l'interruption
+  context_decay_hours: 6.0           # décroissance de cet écart pendant l'interruption
+  evaluation:
+    mask_lengths_hours: [1, 2, 3, 6, 12, 24, 48]
+    masks_per_length: 2000
+    max_masked_fraction: 0.02        # part maximale de cellules masquées simultanément
+
+spatial:
+  max_neighbour_distance: 4          # [PROVISOIRE, D14] 4 amont + 4 aval ; profondeur suggérée 4 (PI et PE) par spatial_analysis
+  neighbour_lags_hours: [0, 1]       # retards des voisins relatifs à l'instant d'ancrage
+  ring_aggregates: true              # moyenne et part de tronçons congestionnés à l'échelle de l'anneau
+  congestion_threshold: 30.0         # seuil « saturé » (D4)
+  correlation:
+    min_common_hours: 500            # D10 (provisoire)
+    lags_hours: [-3, -2, -1, 0, 1, 2, 3]
+    max_distance: 10
+    suggestion_min_residual_corr: 0.5  # profondeur suggérée : dernière distance dont la corrélation résiduelle moyenne dépasse ce seuil
+
+temporal:
+  anchor_lags_hours: [0, 1, 2, 3, 23]   # k(ancre - j)
+  seasonal_periods_hours: [24, 168]     # k(cible - P * ceil(h / P)) : même heure veille / semaine précédente disponible
+  rolling_windows_hours: [3, 24, 168]
+  rolling_statistics: [mean, std]       # mean | std | min | max | median (median : plus coûteux)
+  change_lags_hours: [1, 3]             # k(ancre) - k(ancre - j)
+  include_profile: true                 # profil historique tronçon x jour x heure (ajusté sur la période de préparation)
+
+calendar:
+  back_to_school_days_before: 1      # rentrée : jour de reprise + N jours ouvrés précédents de la même semaine ISO
+  holiday_source: computed           # fériés calculés (calendrier civil) ; le fichier de référence sert de contrôle
+
+scenarios:                           # D15 : H+1, H+3, H+24 (glissants) et journée du lendemain (daily)
+  - name: h1
+    kind: rolling
+    horizon_hours: 1
+  - name: h3
+    kind: rolling
+    horizon_hours: 3
+  - name: h24
+    kind: rolling
+    horizon_hours: 24
+  - name: day_ahead                  # toutes les heures calendaires de J, une seule émission : horizon variable
+    kind: daily                      # (h24 : chaque heure prévue 24 h avant, émission glissante)
+    issue_hour_local: 0              # [À DÉCIDER] heure locale d'émission ; 0 + offset 0 = minuit entre J-1 et J
+    issue_day_offset: 0              # jour d'émission relatif à J (ex. -1 et 18 : la veille à 18 h, h = 7..30)
+    latency_hours: 0                 # délai de mise à disposition des mesures
+
+splits:                              # validation chronologique à fenêtre croissante (dates locales, fin exclusive)
+  gap_hours: 0
+  folds:
+    - name: valid_2024
+      train_start: 2020-01-01
+      train_end: 2024-01-01
+      valid_end: 2025-01-01
+    - name: valid_2025
+      train_start: 2020-01-01
+      train_end: 2025-01-01
+      valid_end: 2026-01-01
+
+training:                            # D17 : restrictions de l'entraînement seul (préparation et datasets inchangés)
+  start_date: null                   # ex. 2022-01-01 : entraînement sans 2020-2021 (configs/experiments/)
+
+dataset:
+  input_series: causal               # entrées : observed | causal (observé + reconstruction temps réel)
+  train_on_reconstructed_targets: false
+  scenarios: [h1, h3, h24, day_ahead]
+
+models:
+  - name: persistence
+    kind: persistence
+  - name: seasonal_daily
+    kind: seasonal_naive
+    params: {period_hours: 24}
+  - name: seasonal_weekly
+    kind: seasonal_naive
+    params: {period_hours: 168}
+  - name: historical_profile
+    kind: historical_profile
+  - name: ridge_global
+    kind: ridge
+    enabled: true
+    grouping: global                 # global | direction | segment
+    params: {alpha: 1.0, max_train_rows: 500000}   # sous-échantillon d'entraînement (mémoire)
+
+evaluation:
+  metrics: [mae, rmse, bias, r2]
+  breakdowns: [direction, horizon_h, hour_local, dow_local, iu_ac, congestion_class]
+  congestion_bins: [0.0, 15.0, 30.0, 50.0, 100.0]       # D4
+  congestion_labels: [fluide, pre_sature, sature, bloque]
+  reference_model: persistence
+  save_predictions: true
+  save_models: false

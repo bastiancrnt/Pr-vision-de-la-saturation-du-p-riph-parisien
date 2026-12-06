@@ -12,3 +12,11 @@ data/
 .ipynb_checkpoints/
 .vscode/
 .env
+# Sorties du pipeline (régénérables)
+artifacts/
+*.npz
+.pytest_cache/
+*.egg-info/
+
+# Figures générées par les scripts d analyse (régénérables)
+reports/**/*.png
