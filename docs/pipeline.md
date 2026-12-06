@@ -1,0 +1,224 @@
+# Pipeline de prévision — documentation technique
+
+Ce document décrit l'architecture du package `periph`, le flux des données, les règles de validation temporelle
+et la manière de faire évoluer le projet. Les décisions de projet sont dans [`DECISIONS.md`](../DECISIONS.md).
+Toutes les valeurs modifiables sont dans [`configs/default.yaml`](../configs/default.yaml).
+
+## 1. Objectif scientifique
+
+Prévoir le taux d'occupation horaire `k` (D4) de chaque tronçon du périphérique (anneaux `PI_` et `PE_`, D3),
+pour plusieurs horizons : court terme (h+1, h+3…) et lendemain. Aucun horizon n'est figé : chaque
+« scénario » de la configuration produit son propre dataset et ses propres résultats.
+
+## 2. Arborescence
+
+```
+configs/
+  default.yaml              configuration complète (seule source des paramètres métier)
+  sample_2024.yaml          échantillon 2024 pour vérification rapide (hérite de default.yaml)
+src/periph/
+  config.py                 chargement / validation de la config ; constantes des scripts d'analyse (D7, D9, D10)
+  grid.py                   grille horaire UTC, attributs locaux, matrices temps x tronçon (PanelMatrices)
+  ingestion.py              lecture du Parquet source, horodatage et heure d'été, périodes, exclusion de 2026
+  validation.py             contrôles de schéma et d'intégrité (clés, types, infinis, bornes)
+  topology.py               chaînage des anneaux, voisins amont/aval, distances, opérateurs de voisinage
+  profiles.py               profils historiques tronçon x (jour, heure) ajustés sur un masque explicite
+  quality/
+    states.py               états d'une cellule (valide, k manquant, barré, invalide, absent…) et motifs d'exclusion
+    cleaning.py             déduplication (identiques / contradictoires), qualification des observations
+    panel.py                panel complet, interruptions et leur catégorie, couverture
+    selection.py            sélection des tronçons cibles (table, rien n'est supprimé)
+  reconstruction/
+    methods.py              méthodes de reconstruction, séries hors ligne et causale, origine de chaque valeur
+    evaluation.py           évaluation par masquage d'observations réelles
+  analysis/
+    spatial_correlation.py  corrélations brutes / résiduelles / décalées par distance (un anneau à la fois)
+  features/
+    catalog.py              description et disponibilité temporelle de chaque variable
+    calendar.py             fériés calculés, ponts, vacances (D8), rentrée, variables horaires
+    temporal.py             retards, fenêtres glissantes, variations, retards saisonniers
+    spatial.py              voisins amont/aval, agrégats locaux, indicateurs d'anneau
+  modeling/
+    targets.py              instant d'ancrage et horizon selon le scénario
+    dataset.py              assemblage du dataset d'un scénario et contrôles
+    splits.py               plis chronologiques, période de préparation, garde-fous backtest
+  models/
+    base.py                 interface ForecastModel, registre, modèles par groupe
+    baselines.py            persistance, naïf saisonnier, profil historique
+    linear.py               ridge (numpy)
+  evaluation/
+    metrics.py              MAE, RMSE, biais, R², classes de congestion, gain vs référence
+    backtesting.py          validation chronologique, prévisions individuelles, tables de métriques
+  pipeline/
+    steps.py                étapes (coordination uniquement) et groupes
+    runner.py               exécution ordonnée, cache par empreinte, journal
+  artifacts.py              écriture atomique des artefacts, empreintes
+  run_context.py            dossier d'exécution, config figée, commit git, journalisation
+  reporting.py              rapport Markdown de synthèse d'une exécution
+  cli.py, __main__.py       point d'entrée `python -m periph`
+tests/                      tests unitaires et de bout en bout sur données synthétiques
+docs/pipeline.md            ce document
+data/                       données brutes (lecture seule) et artefacts (ignorés par git)
+  processed/                artefacts intermédiaires partagés entre exécutions
+artifacts/runs/<id>/        sorties d'une exécution (config, journal, prévisions, métriques, rapport)
+```
+
+Les scripts à la racine (`extract_periph.py`, `analyse_*.py`, `eda_dashboard.py`, `create_calendrier.py`…)
+restent des outils d'exploration. `create_calendrier.py` et `analyse_correlations_spatiales.py` réutilisent
+désormais la logique du package (calendrier D8, chaînage topologique, corrélation colonne à colonne).
+
+## 3. Dépendances entre modules
+
+Sens unique, sans cycle :
+
+```
+config ─┬─> grid ─> profiles
+        ├─> ingestion ─> quality.states
+        ├─> quality.cleaning / panel / selection
+        ├─> topology ─> (features.spatial, reconstruction, analysis)
+        ├─> reconstruction.methods ─> reconstruction.evaluation
+        ├─> features.catalog <─ features.temporal, features.spatial ; features.calendar
+        ├─> modeling.targets, modeling.splits ─> modeling.dataset (assemble features)
+        ├─> models.base ─> models.baselines, models.linear
+        └─> evaluation.metrics ─> evaluation.backtesting (utilise models, splits)
+pipeline.steps (appelle tout ce qui précède) ─> pipeline.runner ─> cli
+```
+
+Les modules métier n'importent jamais `pipeline`. Les étapes ne contiennent que de la coordination
+(lire un artefact, appeler une fonction métier, écrire le résultat).
+
+## 4. Flux des données et étapes
+
+| étape | entrée | sortie (`data/processed/`) |
+|---|---|---|
+| `ingest` | Parquet source | `observations.parquet`, `quality/exclusions.parquet`, effectifs par motif et par état |
+| `topology` | `arcs.csv`, observations | `topology/segments.parquet`, `neighbours.parquet`, anomalies, contrôle vs observations |
+| `panel` | observations, topologie | `panel.npz` (k, état, q), `quality/gaps.parquet`, couverture par tronçon et année |
+| `selection` | panel | `segments_selection.parquet/.csv` (couverture sur la période de préparation, décision, motif) |
+| `spatial_analysis` | panel, voisins | corrélations par paire, par distance et décalage, profondeur de voisinage suggérée |
+| `reconstruction` | panel, interruptions | modèle ajusté, séries `k_offline` et `k_causal` avec l'origine de chaque valeur |
+| `reconstruction_evaluation` | panel | erreurs par méthode et durée masquée |
+| `calendar` | vacances, fériés calculés | calendrier journalier, conflits d'attribution D8, écarts au fichier de fériés |
+| `datasets` | tout ce qui précède | `datasets/<scénario>.parquet` + catalogue des variables |
+| `train_evaluate` | datasets | `artifacts/runs/<id>/cv/` : prévisions individuelles, métriques |
+| `report` | artefacts | `artifacts/runs/<id>/report.md` |
+| `final_backtest` | données 2026 (sur autorisation) | `artifacts/runs/<id>/final_backtest/` |
+
+**Cache** : chaque étape a une empreinte (sections de configuration utilisées, fichiers d'entrée, code des
+modules concernés, empreintes des étapes amont). Si elle n'a pas changé, l'étape est sautée. Modifier
+`selection.min_valid_coverage` rejoue la sélection et l'aval, pas l'ingestion.
+
+**Traçabilité** : chaque exécution fige dans son dossier `config.yaml` (résolue), `run_metadata.json`
+(commit git, modifications non commitées, versions), `steps.json` (empreinte de chaque étape utilisée) et
+`pipeline.log`.
+
+## 5. Commandes
+
+Depuis la racine du dépôt, venv activé. Soit installer le package une fois (`python -m pip install -e .`),
+soit préfixer par `$env:PYTHONPATH = "src"` dans PowerShell.
+
+```powershell
+python -m periph steps                                   # étapes et groupes
+python -m periph check-config                            # valider la configuration
+python -m periph run                                     # pipeline complet (hors backtest final)
+python -m periph run --steps prepare                     # préparation des données
+python -m periph run --steps datasets --with-deps        # variables (et dépendances si besoin)
+python -m periph run --steps train_evaluate report       # entraînement + évaluation + rapport
+python -m periph run --set selection.min_valid_coverage=0.7   # surcharge ponctuelle
+python -m periph run --force                             # tout rejouer
+python -m periph run --config configs/sample_2024.yaml   # échantillon 2024 (~1 min)
+python -m pytest                                         # tests (données synthétiques)
+```
+
+Backtest final (2026), uniquement sur décision explicite : renseigner `paths.backtest_observations`
+(Parquet au même schéma que l'extraction), passer `periods.backtest_enabled: true`, puis
+`python -m periph run --steps final_backtest --with-deps --confirm-final-backtest`.
+
+## 6. Paramètres
+
+Tous dans `configs/default.yaml`, commentés. Principaux groupes : chemins ; fuseau et convention
+d'horodatage ; périodes (développement, backtest réservé) ; règles de qualité ; seuil de sélection ; durées
+des interruptions (courte / moyenne / longue) ; méthodes et ordre de priorité de reconstruction ; voisinage
+spatial ; retards et fenêtres temporelles ; calendrier ; scénarios de prévision ; plis ; modèles ;
+métriques. Les valeurs marquées `[PROVISOIRE]` sont des hypothèses de travail.
+
+Une configuration d'expérience peut hériter d'une autre (`extends: default.yaml`) et n'écrire que ses
+différences (exemple : `configs/sample_2024.yaml`).
+
+## 7. Validation temporelle et prévention des fuites
+
+1. **2026 n'entre jamais dans le développement.** L'ingestion retire les lignes de la période de
+   backtest dès la lecture (seul leur nombre est conservé). Les plis sont refusés à la validation de la
+   configuration s'ils débordent sur cette période. `assert_development_only` est vérifié sur les
+   observations et sur chaque dataset. Le backtest exige deux autorisations (configuration + option CLI).
+2. **Découpage chronologique uniquement** : plis à fenêtre croissante, déterminés par l'horodate de la cible.
+3. **Période de préparation** = du début du premier entraînement au début de la première validation.
+   Sélection des tronçons, coefficients de reconstruction, profils et corrélations y sont ajustés : aucun
+   pli de validation ne les influence. Les transformations des modèles (imputation, normalisation,
+   encodage) sont ajustées dans `fit`, sur l'entraînement du pli.
+4. **Disponibilité de chaque variable** (catalogue exporté avec chaque dataset) :
+   - `observed_at_anchor` : calculée à l'ancre a = t − h (dernière heure disponible à l'émission) ;
+     les fenêtres glissantes se terminent à l'ancre ; les retards saisonniers utilisent
+     t − P·⌈h/P⌉ ≤ a ;
+   - `known_in_advance` : calendrier de l'heure cible ;
+   - `fitted_on_preparation` : profil historique ;
+   - `static` : position sur l'anneau.
+   La même construction sert à l'entraînement, à la validation, au backtest et servira en production.
+5. **Contrôles automatisés** : vérification du catalogue (aucun décalage positif), vérification ligne
+   par ligne des retards saisonniers, cohérence ancre / cible / horizon, test de perturbation (modifier
+   toutes les mesures après une date ne change aucune variable des lignes ancrées avant cette date),
+   contrôle d'absence de cible d'entraînement postérieure au début de validation.
+6. **Reconstruction et disponibilité** : seules les méthodes causales alimentent les variables
+   (`dataset.input_series: causal`). Leur éligibilité dépend de l'ancienneté de la dernière observation,
+   seule information connue en temps réel. L'interpolation, qui utilise l'après-interruption, ne sert
+   qu'à la série historique `k_offline`.
+7. **Cibles reconstruites** : exclues de toute évaluation ; exclues de l'entraînement par défaut
+   (`dataset.train_on_reconstructed_targets: false`).
+8. **Comparaison des modèles** : métriques sur l'ensemble commun de lignes (prévu par tous les modèles),
+   taux de couverture de chaque modèle publié à part.
+
+## 8. Hypothèses méthodologiques (provisoires, configurables)
+
+- `t_1h` est en heure locale Europe/Paris, fin d'intervalle (comme dans les analyses existantes). Les
+  heures locales inexistantes (printemps) et ambiguës (automne) sont exclues (≈ 1 ligne par tronçon et
+  par changement d'heure, 569 observations valides sur 2022-2025). La question « UTC ou local » reste
+  ouverte (DECISIONS.md, questions ouvertes) ; changer `time.source_timezone` suffit si elle est tranchée.
+- Doublon identique : mêmes `k`, `q`, `etat_barre` ; sinon contradictoire et retiré entièrement (D10).
+- Sélection : couverture valide ≥ 80 % sur la période de préparation, sauf liste explicite (D9).
+- Interruptions : courte ≤ 3 h (reconstruite), moyenne ≤ 72 h (non reconstruite par défaut), longue
+  au-delà ; une interruption contenant une fermeture n'est jamais reconstruite.
+- Voisinage spatial des variables : 3 tronçons de part et d'autre (corrélation résiduelle moyenne
+  ≈ 0,6 à cette distance) ; l'étape `spatial_analysis` publie une profondeur suggérée sans l'imposer.
+- Les années 2020-2021 sont incluses dans l'entraînement par défaut (aucune exclusion silencieuse) :
+  leur intérêt est à mesurer en comparant des configurations.
+- Rentrée : semaine ISO `rentree` (D8) + indicateur journalier couvrant le jour de reprise et le jour
+  ouvré précédent de la même semaine.
+
+**Point à valider** : D9 fixe « aucune imputation » (`ENABLE_IMPUTATION = False`, utilisé par
+`analyse_statistique.py`, inchangé). Le pipeline de prévision reconstruit par défaut les interruptions
+courtes (`reconstruction.enabled: true`), conformément à la préférence exprimée pour la modélisation :
+valeurs marquées, jamais évaluées comme vérité terrain. `reconstruction.enabled: false` rétablit un
+pipeline sans reconstruction. Une décision explicite est à consigner dans DECISIONS.md.
+
+## 9. Ajouter un modèle
+
+1. Créer une classe dans `src/periph/models/` héritant de `ForecastModel`, décorée par
+   `@register("ma_famille")`, avec `fit(train, features, target)` et `predict(frame)`.
+2. L'importer dans `src/periph/models/__init__.py`.
+3. La déclarer dans `models:` de la configuration (`kind: ma_famille`, `params`, `grouping` :
+   `global`, `direction` ou `segment`).
+4. `python -m periph run --steps train_evaluate report` : elle est évaluée sur les mêmes plis et les
+   mêmes lignes que les baselines.
+
+Aucun module de préparation n'est à modifier. Un modèle GPU lit ses options dans `params` ; le pipeline
+lui-même n'en dépend pas.
+
+## 10. Limites actuelles
+
+- Mémoire : un dataset complet (6 ans, ~6,5 M lignes, ~70 colonnes) occupe environ 2 Go en mémoire
+  à l'entraînement ; la construction se fait année par année.
+- La règle D5 « `t_1h` entre `date_debut` et `date_fin` » n'est pas appliquée : ces colonnes ne figurent
+  pas dans l'extraction 2020-2025.
+- Le backtest suppose un Parquet 2026 au même schéma que l'extraction (script d'extraction à adapter).
+- Les variables météo, travaux, événements ne sont pas intégrées.
+- Seuls des modèles de référence et une ridge sont implémentés ; pas encore de recherche d'hyperparamètres.
