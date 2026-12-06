@@ -11,6 +11,7 @@ Poids de récence : uniformes, ou exponentiels w = 0,5^(âge / demi-vie) (âge 0
 - multiplicative : c = sum w a / sum w f ;      L_B = L_A x (1 + (c - 1) x d(h))
 Atténuation avec l'horizon : d(h) = 1 (`none`) ou 0,5^((h - 1) / demi-vie) (`exponential`).
 Sans semaine comparable, L_B = L_A. La stratégie B dépend explicitement de A (`base_method`).
+Poids facultatifs par semaine (`pair_weight`, D25 : semaines reconstruites pondérées) multipliés aux poids de récence.
 """
 from __future__ import annotations
 
@@ -77,7 +78,7 @@ def horizon_decay(horizon: np.ndarray, spec: CorrectionSpec) -> np.ndarray:
 
 def correct(base: np.ndarray, actual: np.ndarray, base_matched: np.ndarray, factor: np.ndarray,
             pair_ok: np.ndarray, n_completed: int, target_cols: np.ndarray, horizon: np.ndarray,
-            spec: CorrectionSpec) -> tuple[np.ndarray, np.ndarray]:
+            spec: CorrectionSpec, pair_weight: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
     """Prévisions corrigées (U, n_cibles) et nombre de semaines comparées par unité.
 
     `base`, `actual`, `base_matched`, `factor`, `pair_ok` : matrices (U, W) de l'année cible ;
@@ -86,6 +87,8 @@ def correct(base: np.ndarray, actual: np.ndarray, base_matched: np.ndarray, fact
     lo = max(0, n_completed - spec.window_weeks)
     sl = slice(lo, n_completed)
     w = recency_weights(n_completed - lo, spec)[None, :] * pair_ok[:, sl]
+    if pair_weight is not None:
+        w = w * np.where(pair_ok[:, sl], pair_weight[:, sl], 0.0)
     a = np.where(pair_ok[:, sl], actual[:, sl], 0.0)
     f = np.where(pair_ok[:, sl], base_matched[:, sl], 0.0)
     m = np.where(pair_ok[:, sl], factor[:, sl], 0.0)

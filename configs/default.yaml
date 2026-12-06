@@ -156,14 +156,79 @@ weekly_forecast:
   validation_years: [2024, 2025]     # années ISO simulées (D11 : jamais 2026)
   history_start: null                # [À ÉVALUER, D17] null = 2020 ; comparer avec 2022-01-03
   spatial_approaches: [ring, segment]   # [À COMPARER, D20] ring : PI/PE puis répartition ; segment : par tronçon
-  target_series: observed            # cible d'entraînement : observed | with_reconstructed (D12)
+  coverage_policy: adaptive          # [D23] adaptive (19 h / 4 jours + reconstruction) | legacy (D19, référence)
+  target_series: adaptive            # niveau hebdomadaire appris (A, C) :
+                                     #   legacy   : observed (moyenne observée) | with_reconstructed (k_offline D12)
+                                     #   adaptive : adaptive (observé + reconstruit) | adaptive_weekly_direct
   min_history_weeks: 26              # semaines utilisables minimales pour ajuster une unité
-  coverage:                          # [PROVISOIRE] seuils de qualité (D9 : couverture calculée à chaque maille)
-    min_spatial_coverage: 0.80       # heure réseau valide d'un cercle
-    min_week_coverage: 0.90          # semaine utilisable pour l'entraînement
-    min_day_coverage: 0.90           # journée utilisable (coefficients journaliers, parts spatiales)
-    min_profile_day_coverage: 0.95   # journée utilisable pour les profils horaires
-    min_pair_coverage: 0.90          # semaine utilisable pour comparer réel et prévision (B, C, évaluation)
+  coverage:                          # [PROVISOIRE] seuils D19 (unités : part dans [0, 1])
+    min_spatial_coverage: 0.80       # legacy : heure réseau valide d'un cercle (filtre spatial horaire)
+    min_week_coverage: 0.90          # legacy : semaine utilisable pour l'entraînement
+    min_day_coverage: 0.90           # journée utilisable (coefficients journaliers, parts spatiales) — les 2 politiques
+    min_profile_day_coverage: 0.95   # journée utilisable pour les profils horaires — les 2 politiques
+    min_pair_coverage: 0.90          # évaluation (les 2 politiques : mêmes semaines évaluées) ; corrections B/C en legacy
+  adaptive_coverage:                 # [D23] admissibilité (observations réelles uniquement ; heures reconstruites exclues)
+    min_observed_hours_per_day: 19   # [VALIDÉ, configurable] heures observées pour une journée suffisamment renseignée
+    dst_day_threshold: proportional  # [PROVISOIRE] proportional : 19 x heures du jour / 24 (23 h -> 18,2 ; 25 h -> 19,8) | absolute
+    min_sufficient_days_per_week: 4  # [VALIDÉ, configurable] journées suffisamment renseignées pour une semaine admissible
+    ring_hours: equivalent           # [PROVISOIRE] cercle : equivalent = somme des parts de tronçons observés | binary
+    spatial_filter_min_share: null   # [VALIDÉ] null = aucun filtre spatial horaire ; ex. 0.8 pour le réactiver
+  adaptive_reconstruction:           # [D24, PROVISOIRE] méthodes de src/periph/recovery ; aucune n'est un optimum
+    enabled: true
+    fit_end: null                    # fin (exclue) de l'ajustement ; null = date limite de la 1re prévision initiale
+    hourly_methods: [interpolation, spatial, calendar_profile]   # ordre de priorité des heures manquantes
+    max_gap_hours:                   # durée maximale de l'interruption (h) par méthode ; absente ou null : sans limite
+      interpolation: 6
+    spatial:
+      depth: 5                       # voisins amont et aval (même anneau)
+      weighting: invdist             # uniform | invdist | rawcorr | residcorr
+      min_available_neighbours: 1    # voisins observés à la même heure
+      min_fit_points: 500            # heures communes minimales pour estimer un coefficient
+    calendar_profile:
+      features: [day_type, vacation, season]   # profil tronçon x variables x heure ; repli en retirant la dernière
+      level_adjustment: week         # week | day | none : niveau ajusté sur les heures observées
+      min_count: 8
+      shrink_day_hours: 6.0
+      shrink_week_hours: 24.0
+      ratio_bounds: [0.3, 3.0]
+    daily_direct:                    # moyenne journalière reconstruite directement (jamais 24 observations)
+      enabled: true
+      max_observed_share: 0.5        # journée traitée à la maille journalière si part observée < 0,5
+      methods: [knn, calendar_coefficient]   # ordre de priorité ; repli final : reconstruction horaire
+      day_available_min_coverage: 0.9   # jour « disponible » pour les distances KNN et niveaux (valeur de l'étude)
+    knn:
+      k: 5                           # semaines voisines
+      window_weeks: 12               # fenêtre de recherche (semaines passées uniquement) ; null : tout le passé
+      distance: mae                  # euclid | mae | norm | combo
+      weighting: weighted            # simple | weighted (inverse de la distance)
+      min_common_days: 4
+      calendar_filter: true
+      adjust_level: true
+      spatial_blend_weight: 0.5      # combinaison avec l'estimation spatiale journalière (0 : désactivée)
+    weekly_direct: true              # niveau hebdomadaire direct calculé (estimateur alternatif publié)
+    allow_full_day_reconstruction: true
+    allow_full_week_reconstruction: false   # interdit
+  reliability:                       # [D25, PROVISOIRE] erreur hebdomadaire estimée (points de k)
+    quantile: 0.9                    # quantile de l'erreur absolue estimée
+    cell_rmse: {interpolation: 5.2, spatial: 3.2, calendar_profile: 5.1}   # erreur horaire par méthode (étude)
+    day_rmse: {knn: 1.94, calendar_coefficient: 2.49}                      # erreur journalière par méthode (étude)
+    error_filter:
+      enabled: true
+      tolerance: 0.5                 # semaines dont l'erreur estimée dépasse la tolérance exclues
+    weighting:
+      enabled: false                 # pondération des semaines reconstruites (A, C ; corrections si usage adaptive)
+      function: inverse_ratio        # w = clip(reference_tolerance / erreur estimée, min_weight, 1)
+      reference_tolerance: 0.5
+      min_weight: 0.1
+    guards:
+      max_full_missing_days: 3
+      min_raw_coverage: 0.30         # cellules observées / attendues
+      min_residual_coverage: 0.0     # après reconstruction (0 : publiée, non bloquante)
+      exclude_weeks_with_closures: false
+  usage:                             # [D26] usage des valeurs reconstruites par composante
+    corrections: observed_matched    # B et C : observed_matched (cellules observées) | adaptive (niveau reconstruit)
+    disaggregation: observed         # coefficients journaliers, profils horaires, parts spatiales
+    evaluation: observed             # vérité terrain : toujours les observations réelles
   issuance:                          # [À VALIDER, D19] calendrier d'émission et disponibilité des données
     weekday: 0                       # lundi
     hour_local: 6

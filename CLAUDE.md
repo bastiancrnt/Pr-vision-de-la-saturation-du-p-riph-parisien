@@ -48,6 +48,18 @@ notebooks/       exploration uniquement, jamais importé par src
 - Écris des tests automatisés uniquement si la tâche le demande.
 - En fin de tâche, indique brièvement les fichiers modifiés et les changements apportés. Donne les commandes PowerShell exactes pour que je puisse vérifier moi-même, avec le résultat attendu pour chaque commande. Précise que les vérifications restent à faire.
 
+### Rapport PDF : document principal (règle permanente, D29)
+- Le PDF `rapport.pdf` à la racine du dossier de résultats est le document principal de chaque analyse,
+  simulation ou campagne : il centralise statistiques, graphiques, tableaux, paramètres, méthodes, explications,
+  comparaisons, diagnostics, contrôles, constats chiffrés, limites et conclusions, et doit être transmissible seul.
+- Toute nouvelle analyse s'ajoute au PDF (module de section dans `periph.run_analysis.sections` ou rapport générique
+  `periph.report`) : chaque PNG produit est intégré, chaque CSV est reproduit ou synthétisé, chaque analyse
+  impossible est signalée avec son motif ; le manifeste d'exhaustivité doit rester conforme (tests).
+- Rédaction en français, commentaires issus des résultats calculés, sans causalité inventée ; meilleures variantes
+  présentées comme désignées a posteriori ; comparaisons sur des populations identiques.
+- Régénération : `python -m periph analyse <dossier>` (analyse) ou `python -m periph rapport <dossier>` (PDF seul) ;
+  jamais de réentraînement ni de recalcul des prévisions pour produire un rapport.
+
 ### Exploration des données et économie de tokens
 
 Toute opération d'exploration, de diagnostic ou de calcul statistique réalisable par un programme Python doit être intégrée au programme plutôt qu'effectuée directement par l'agent.

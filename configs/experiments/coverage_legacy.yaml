@@ -1,0 +1,11 @@
+# Politique de couverture de référence (D19) : semaine utilisable si couverture temporelle >= 0,90, heure de cercle
+# valide si >= 80 % des tronçons observés, cible = moyenne observée, corrections B/C sur les semaines >= 0,90.
+# Comparer artifacts/runs/<id>/weekly/metrics/weekly_overall.csv avec l'exécution adaptative (mêmes semaines
+# évaluées : critère min_pair_coverage commun aux deux politiques, D26).
+extends: ../default.yaml
+
+weekly_forecast:
+  coverage_policy: legacy
+  target_series: observed
+  usage:
+    corrections: observed_matched

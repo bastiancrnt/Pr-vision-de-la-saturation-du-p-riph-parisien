@@ -1,0 +1,9 @@
+# Politique adaptative sans filtre d'erreur supplémentaire (D25) : toutes les semaines admissibles reconstruites
+# sont utilisées avec un poids 1. La reconstruction (data/processed/weekly_reconstruction) est réutilisée depuis
+# le cache : seule la simulation est rejouée.
+extends: ../default.yaml
+
+weekly_forecast:
+  reliability:
+    error_filter:
+      enabled: false

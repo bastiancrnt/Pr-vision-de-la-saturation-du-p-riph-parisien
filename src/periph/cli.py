@@ -8,6 +8,8 @@ Exemples :
     python -m periph run --steps train_evaluate report      # entraînement / évaluation
     python -m periph run --set selection.min_valid_coverage=0.7 --force
     python -m periph run --steps final_backtest --confirm-final-backtest   # sur décision explicite
+    python -m periph analyse artifacts/runs/<run_id>        # analyse complète d'une exécution + rapport.pdf (D29)
+    python -m periph rapport artifacts/runs/<run_id>        # régénère seulement le PDF (aucun calcul)
 """
 from __future__ import annotations
 
@@ -37,6 +39,12 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--force", action="store_true", help="Rejouer même les étapes à jour")
     run.add_argument("--confirm-final-backtest", action="store_true",
                      help="Autoriser le backtest final (exige aussi periods.backtest_enabled: true)")
+    ana = sub.add_parser("analyse", help="Analyser un dossier d'exécution et produire rapport.pdf (D29)")
+    ana.add_argument("run_dir", type=Path)
+    ana.add_argument("--no-shapes", action="store_true", help="Sans reconstruction des facteurs de forme")
+    ana.add_argument("--force", action="store_true", help="Ignorer le cache de l'analyse")
+    rap = sub.add_parser("rapport", help="Régénérer seulement le PDF d'une analyse existante (D29)")
+    rap.add_argument("run_dir", type=Path)
     return ap
 
 
@@ -55,6 +63,14 @@ def main(argv: list[str] | None = None) -> int:
         for g, names in GROUPS.items():
             print(f"  {g:<10} {' '.join(names)}")
         return 0
+    if args.command in ("analyse", "rapport"):
+        from periph.run_analysis.__main__ import main as analysis_main
+        argv2 = [str(args.run_dir)]
+        if args.command == "rapport":
+            argv2.append("--report-only")
+        else:
+            argv2 += (["--no-shapes"] if args.no_shapes else []) + (["--force"] if args.force else [])
+        return analysis_main(argv2)
     try:
         settings = load_settings(args.config, args.overrides)
     except ConfigError as e:

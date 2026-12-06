@@ -283,15 +283,127 @@ class WeeklyEvaluationConfig:
     cell_horizons_weeks: list[int] = field(default_factory=lambda: [1, 4, 13])
 
 
+# --------------------------------------------------------------------------- politique adaptative (D23-D26)
+@dataclass(frozen=True)
+class AdaptiveCoverageConfig:
+    """Admissibilité des journées et semaines (observations réelles uniquement, D23)."""
+    min_observed_hours_per_day: float = 19.0     # heures réellement observées (ou équivalentes pour un cercle)
+    dst_day_threshold: str = "proportional"      # proportional : seuil x heures du jour / 24 | absolute
+    min_sufficient_days_per_week: int = 4        # journées suffisamment renseignées pour une semaine admissible
+    ring_hours: str = "equivalent"               # equivalent : somme des parts de tronçons observés | binary
+    spatial_filter_min_share: float | None = None   # None : aucun filtre spatial horaire (réactivable)
+
+
+@dataclass(frozen=True)
+class SpatialRecoveryConfig:
+    depth: int = 5                               # voisins amont/aval de même anneau (distance topologique)
+    weighting: str = "invdist"                   # uniform | invdist | rawcorr | residcorr
+    min_available_neighbours: int = 1            # voisins observés à la même heure exigés
+    min_fit_points: int = 500                    # points communs minimaux pour un coefficient de voisinage
+
+
+@dataclass(frozen=True)
+class CalendarProfileConfig:
+    features: list[str] = field(default_factory=lambda: ["day_type", "vacation", "season"])  # repli : on retire la dernière
+    level_adjustment: str = "week"               # week | day | none : ajustement au niveau observé
+    min_count: int = 8                           # effectif minimal d'une case du profil
+    shrink_day_hours: float = 6.0                # rétrécissement du rapport de niveau (heures équivalentes)
+    shrink_week_hours: float = 24.0
+    ratio_bounds: list[float] = field(default_factory=lambda: [0.3, 3.0])
+
+
+@dataclass(frozen=True)
+class DailyDirectConfig:
+    enabled: bool = True                         # moyenne journalière reconstruite directement
+    max_observed_share: float = 0.5              # journée traitée à la maille journalière si part observée < seuil
+    methods: list[str] = field(default_factory=lambda: ["knn", "calendar_coefficient"])   # ordre de priorité
+    day_available_min_coverage: float = 0.9      # jour « disponible » pour distances KNN et niveaux (étude)
+
+
+@dataclass(frozen=True)
+class KnnConfig:
+    k: int = 5                                   # semaines voisines
+    window_weeks: int | None = 12                # fenêtre de recherche (semaines passées) ; None : tout le passé
+    distance: str = "mae"                        # euclid | mae | norm | combo
+    weighting: str = "weighted"                  # simple | weighted (inverse de la distance)
+    min_common_days: int = 4                     # journées communes disponibles minimales
+    calendar_filter: bool = True                 # même type de jour et même statut de vacances
+    adjust_level: bool = True                    # niveau corrigé par le rapport des jours communs
+    spatial_blend_weight: float = 0.5            # poids de l'estimation spatiale journalière (0 : aucun)
+
+
+@dataclass(frozen=True)
+class AdaptiveReconstructionConfig:
+    """Reconstruction des semaines admissibles (méthodes de `periph.recovery`, D24)."""
+    enabled: bool = True
+    fit_end: dt.date | None = None               # fin (exclue) de l'ajustement ; None : 1re prévision initiale
+    hourly_methods: list[str] = field(default_factory=lambda: ["interpolation", "spatial", "calendar_profile"])
+    max_gap_hours: dict[str, Any] = field(default_factory=lambda: {"interpolation": 6})   # null : sans limite
+    spatial: SpatialRecoveryConfig = field(default_factory=SpatialRecoveryConfig)
+    calendar_profile: CalendarProfileConfig = field(default_factory=CalendarProfileConfig)
+    daily_direct: DailyDirectConfig = field(default_factory=DailyDirectConfig)
+    knn: KnnConfig = field(default_factory=KnnConfig)
+    weekly_direct: bool = True                   # niveau hebdomadaire direct calculé (estimateur alternatif)
+    allow_full_day_reconstruction: bool = True
+    allow_full_week_reconstruction: bool = False  # interdit (refusé à la validation)
+
+
+@dataclass(frozen=True)
+class ErrorFilterConfig:
+    enabled: bool = True
+    tolerance: float = 0.5                       # points de k (erreur hebdomadaire estimée maximale)
+
+
+@dataclass(frozen=True)
+class WeightingConfig:
+    enabled: bool = False
+    function: str = "inverse_ratio"              # w = clip(reference_tolerance / erreur estimée, min_weight, 1)
+    reference_tolerance: float = 0.5
+    min_weight: float = 0.1
+
+
+@dataclass(frozen=True)
+class GuardsConfig:
+    max_full_missing_days: int | None = 3        # journées sans aucune observation
+    min_raw_coverage: float = 0.30               # cellules observées / attendues
+    min_residual_coverage: float = 0.0           # après reconstruction (0 : publiée, non bloquante)
+    exclude_weeks_with_closures: bool = False
+
+
+@dataclass(frozen=True)
+class ReliabilityConfig:
+    """Erreur hebdomadaire estimée, filtre, pondération et garde-fous (D25)."""
+    quantile: float = 0.9                        # quantile de l'erreur absolue estimée
+    cell_rmse: dict[str, Any] = field(default_factory=lambda: {"interpolation": 5.2, "spatial": 3.2,
+                                                               "calendar_profile": 5.1})
+    day_rmse: dict[str, Any] = field(default_factory=lambda: {"knn": 1.94, "calendar_coefficient": 2.49})
+    error_filter: ErrorFilterConfig = field(default_factory=ErrorFilterConfig)
+    weighting: WeightingConfig = field(default_factory=WeightingConfig)
+    guards: GuardsConfig = field(default_factory=GuardsConfig)
+
+
+@dataclass(frozen=True)
+class UsageConfig:
+    """Usage des valeurs reconstruites par composante (D26) ; le niveau hebdomadaire : `target_series`."""
+    corrections: str = "observed_matched"        # B et C : observed_matched | adaptive
+    disaggregation: str = "observed"             # coefficients journaliers, profils, parts : observed
+    evaluation: str = "observed"                 # vérité terrain : observed (seule valeur admise)
+
+
 @dataclass(frozen=True)
 class WeeklyForecastConfig:
     enabled: bool = False
     validation_years: list[int] = field(default_factory=list)   # années ISO simulées (développement uniquement)
     history_start: dt.date | None = None    # début de l'historique utilisé (None : début du développement)
     spatial_approaches: list[str] = field(default_factory=lambda: ["ring", "segment"])
-    target_series: str = "observed"         # cible d'entraînement : observed | with_reconstructed
+    coverage_policy: str = "adaptive"       # legacy (D19) | adaptive (D23)
+    target_series: str = "adaptive"         # observed | with_reconstructed | adaptive | adaptive_weekly_direct
     min_history_weeks: int = 26             # semaines utilisables minimales pour ajuster une unité
     coverage: WeeklyCoverageConfig = field(default_factory=WeeklyCoverageConfig)
+    adaptive_coverage: AdaptiveCoverageConfig = field(default_factory=AdaptiveCoverageConfig)
+    adaptive_reconstruction: AdaptiveReconstructionConfig = field(default_factory=AdaptiveReconstructionConfig)
+    reliability: ReliabilityConfig = field(default_factory=ReliabilityConfig)
+    usage: UsageConfig = field(default_factory=UsageConfig)
     issuance: IssuanceConfig = field(default_factory=IssuanceConfig)
     annual: AnnualConfig = field(default_factory=AnnualConfig)
     correction: CorrectionConfig = field(default_factory=CorrectionConfig)
@@ -335,9 +447,20 @@ class Settings:
         return _to_plain(self)
 
     def section_fingerprint(self, *sections: str) -> str:
-        """Empreinte stable d'un sous-ensemble de sections (sert au cache des étapes)."""
-        payload = {s: _to_plain(getattr(self, s)) for s in sections}
+        """Empreinte stable d'un sous-ensemble de sections (sert au cache des étapes).
+
+        Une section peut désigner une sous-section (« weekly_forecast.adaptive_coverage ») : une étape ne
+        dépend alors que des paramètres qu'elle utilise réellement.
+        """
+        payload = {s: _to_plain(self.section(s)) for s in sections}
         return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+
+    def section(self, dotted: str) -> Any:
+        """Valeur d'une section ou sous-section désignée par un chemin pointé."""
+        obj: Any = self
+        for part in dotted.split("."):
+            obj = getattr(obj, part)
+        return obj
 
 
 # --------------------------------------------------------------------------- chargement
@@ -536,8 +659,7 @@ def validate_weekly(s: Settings) -> None:
     bad = set(w.spatial_approaches) - {"ring", "segment"}
     if bad or not w.spatial_approaches:
         raise ConfigError(f"weekly_forecast.spatial_approaches : valeurs ring | segment attendues ({sorted(bad)})")
-    if w.target_series not in {"observed", "with_reconstructed"}:
-        raise ConfigError("weekly_forecast.target_series doit valoir observed ou with_reconstructed")
+    validate_adaptive(s)
     i = w.issuance
     if not (0 <= i.weekday <= 6 and 0 <= i.hour_local <= 23 and 0 <= i.publication_hour_local <= 23):
         raise ConfigError("weekly_forecast.issuance : weekday dans [0, 6] et heures dans [0, 23] attendus")
@@ -568,6 +690,123 @@ def validate_weekly(s: Settings) -> None:
         h = getattr(w.disaggregation, name)
         if not h.levels or h.min_count < 1 or h.aggregate not in {"mean", "median"}:
             raise ConfigError(f"weekly_forecast.disaggregation.{name} : niveaux, min_count >= 1, mean | median")
+
+
+TARGET_SERIES = {"observed", "with_reconstructed", "adaptive", "adaptive_weekly_direct"}
+ADAPTIVE_HOURLY_METHODS = ("interpolation", "spatial", "calendar_profile")
+ADAPTIVE_DAILY_METHODS = ("knn", "calendar_coefficient")
+SPATIAL_WEIGHTINGS = ("uniform", "invdist", "rawcorr", "residcorr")
+KNN_DISTANCES = ("euclid", "mae", "norm", "combo")
+CALENDAR_PROFILE_FEATURES = ("day_type", "vacation", "season")
+
+
+def first_annual_cutoff(s: Settings) -> dt.date:
+    """Date limite des données de la première prévision initiale simulée (fin d'ajustement par défaut)."""
+    w = s.weekly_forecast
+    if not w.validation_years:
+        return s.periods.development_end
+    i = w.issuance
+    cutoffs = []
+    for y in w.validation_years:
+        monday = dt.date.fromisocalendar(y, 1, 1)
+        day = monday + dt.timedelta(days=i.annual_issue_offset_days - (i.data_latency_days - 1))
+        if i.hour_local < i.publication_hour_local:
+            day -= dt.timedelta(days=1)
+        cutoffs.append(day)
+    return min(cutoffs)
+
+
+def adaptive_fit_end(s: Settings) -> dt.date:
+    """Fin (exclue) de la période d'ajustement de la reconstruction adaptative."""
+    return s.weekly_forecast.adaptive_reconstruction.fit_end or first_annual_cutoff(s)
+
+
+def validate_adaptive(s: Settings) -> None:
+    """Paramètres de couverture, reconstruction, fiabilité et usage (D23-D26) et leurs interactions."""
+    w = s.weekly_forecast
+    if w.coverage_policy not in {"legacy", "adaptive"}:
+        raise ConfigError("weekly_forecast.coverage_policy doit valoir legacy ou adaptive")
+    if w.target_series not in TARGET_SERIES:
+        raise ConfigError(f"weekly_forecast.target_series : valeurs admises {sorted(TARGET_SERIES)}")
+    adaptive_target = w.target_series.startswith("adaptive")
+    if adaptive_target != (w.coverage_policy == "adaptive"):
+        raise ConfigError("weekly_forecast : target_series adaptive* exige coverage_policy adaptive, et "
+                          "réciproquement (legacy : observed | with_reconstructed)")
+    c = w.adaptive_coverage
+    if not 0 < c.min_observed_hours_per_day <= 24:
+        raise ConfigError("adaptive_coverage.min_observed_hours_per_day dans ]0, 24] attendu")
+    if not 1 <= c.min_sufficient_days_per_week <= 7:
+        raise ConfigError("adaptive_coverage.min_sufficient_days_per_week dans [1, 7] attendu")
+    if c.dst_day_threshold not in {"proportional", "absolute"} or c.ring_hours not in {"equivalent", "binary"}:
+        raise ConfigError("adaptive_coverage : dst_day_threshold proportional | absolute, ring_hours equivalent | binary")
+    if c.spatial_filter_min_share is not None and not 0 < c.spatial_filter_min_share <= 1:
+        raise ConfigError("adaptive_coverage.spatial_filter_min_share : null ou dans ]0, 1]")
+    r = w.adaptive_reconstruction
+    if w.coverage_policy == "adaptive" and not r.enabled:
+        raise ConfigError("coverage_policy adaptive exige adaptive_reconstruction.enabled: true")
+    if r.allow_full_week_reconstruction:
+        raise ConfigError("adaptive_reconstruction.allow_full_week_reconstruction : la reconstruction de semaines "
+                          "entières est interdite (D24)")
+    if not r.hourly_methods or len(set(r.hourly_methods)) != len(r.hourly_methods) \
+            or set(r.hourly_methods) - set(ADAPTIVE_HOURLY_METHODS):
+        raise ConfigError(f"adaptive_reconstruction.hourly_methods : liste non vide, sans doublon, parmi "
+                          f"{ADAPTIVE_HOURLY_METHODS}")
+    for m, v in r.max_gap_hours.items():
+        if m not in ADAPTIVE_HOURLY_METHODS or (v is not None and (not isinstance(v, int) or v < 1)):
+            raise ConfigError(f"adaptive_reconstruction.max_gap_hours.{m} : méthode connue et entier >= 1 ou null")
+    sp = r.spatial
+    if sp.depth < 1 or sp.weighting not in SPATIAL_WEIGHTINGS or sp.min_available_neighbours < 1 \
+            or sp.min_available_neighbours > 2 * sp.depth or sp.min_fit_points < 1:
+        raise ConfigError("adaptive_reconstruction.spatial : depth >= 1, weighting connue, "
+                          "1 <= min_available_neighbours <= 2 x depth, min_fit_points >= 1")
+    cp = r.calendar_profile
+    if not cp.features or cp.features[0] != "day_type" or set(cp.features) - set(CALENDAR_PROFILE_FEATURES) \
+            or len(set(cp.features)) != len(cp.features):
+        raise ConfigError(f"adaptive_reconstruction.calendar_profile.features : commence par day_type, parmi "
+                          f"{CALENDAR_PROFILE_FEATURES}")
+    if cp.level_adjustment not in {"week", "day", "none"} or cp.min_count < 1 or len(cp.ratio_bounds) != 2 \
+            or not 0 < cp.ratio_bounds[0] < 1 < cp.ratio_bounds[1]:
+        raise ConfigError("adaptive_reconstruction.calendar_profile : level_adjustment week | day | none, "
+                          "min_count >= 1, ratio_bounds [a < 1 < b]")
+    dd = r.daily_direct
+    if not dd.methods or set(dd.methods) - set(ADAPTIVE_DAILY_METHODS) or not 0 < dd.max_observed_share <= 1 \
+            or not 0 < dd.day_available_min_coverage <= 1:
+        raise ConfigError(f"adaptive_reconstruction.daily_direct : méthodes parmi {ADAPTIVE_DAILY_METHODS}, "
+                          f"parts dans ]0, 1]")
+    k = r.knn
+    if k.k < 1 or (k.window_weeks is not None and k.window_weeks < 1) or k.distance not in KNN_DISTANCES \
+            or k.weighting not in {"simple", "weighted"} or not 1 <= k.min_common_days <= 6 \
+            or not 0 <= k.spatial_blend_weight <= 1:
+        raise ConfigError("adaptive_reconstruction.knn : k >= 1, window_weeks >= 1 ou null, distance connue, "
+                          "weighting simple | weighted, 1 <= min_common_days <= 6, spatial_blend_weight dans [0, 1]")
+    if r.fit_end is not None and r.fit_end > first_annual_cutoff(s):
+        raise ConfigError(f"adaptive_reconstruction.fit_end postérieure à la date limite de la première prévision "
+                          f"initiale ({first_annual_cutoff(s)}) : fuite d'information")
+    if w.target_series == "adaptive_weekly_direct" and not r.weekly_direct:
+        raise ConfigError("target_series adaptive_weekly_direct exige adaptive_reconstruction.weekly_direct: true")
+    rel = w.reliability
+    if not 0 < rel.quantile < 1:
+        raise ConfigError("reliability.quantile dans ]0, 1[ attendu")
+    for name, table, keys in (("cell_rmse", rel.cell_rmse, ADAPTIVE_HOURLY_METHODS),
+                              ("day_rmse", rel.day_rmse, ADAPTIVE_DAILY_METHODS)):
+        if set(keys) - set(table) or any(not isinstance(v, (int, float)) or v < 0 for v in table.values()):
+            raise ConfigError(f"reliability.{name} : une valeur >= 0 par méthode {keys}")
+    if rel.error_filter.tolerance <= 0:
+        raise ConfigError("reliability.error_filter.tolerance > 0 attendu")
+    wt = rel.weighting
+    if wt.function != "inverse_ratio" or wt.reference_tolerance <= 0 or not 0 < wt.min_weight <= 1:
+        raise ConfigError("reliability.weighting : function inverse_ratio, reference_tolerance > 0, min_weight dans ]0, 1]")
+    g = rel.guards
+    if (g.max_full_missing_days is not None and g.max_full_missing_days < 0) or not 0 <= g.min_raw_coverage <= 1 \
+            or not 0 <= g.min_residual_coverage <= 1:
+        raise ConfigError("reliability.guards : max_full_missing_days >= 0 ou null, couvertures dans [0, 1]")
+    u = w.usage
+    if u.corrections not in {"observed_matched", "adaptive"} or u.disaggregation != "observed" \
+            or u.evaluation != "observed":
+        raise ConfigError("usage : corrections observed_matched | adaptive ; disaggregation et evaluation : observed "
+                          "(seules valeurs implémentées ; la vérité terrain n'est jamais reconstruite)")
+    if u.corrections == "adaptive" and w.coverage_policy != "adaptive":
+        raise ConfigError("usage.corrections adaptive exige coverage_policy adaptive")
 
 
 def _to_plain(obj: Any) -> Any:

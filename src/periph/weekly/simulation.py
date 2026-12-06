@@ -7,6 +7,9 @@ Pour une année ISO cible et une approche spatiale :
    B corrige A, C produit une nouvelle prévision (réentraînement selon sa fréquence) ;
 3. toutes les versions sont renvoyées (aucune n'en remplace une autre).
 Les observations reconstruites ne servent jamais de vérité terrain (comparaisons sur `k_obs`).
+Semaines utilisées (D23-D26, `training_policy`) : politique `legacy` (D19) ou `adaptive` (semaines admissibles
+reconstruites ; la reconstruction d'une semaine n'utilise que des données antérieures à sa fin, elle est donc
+disponible à toute émission dont la date limite suit la semaine, comme les observations elles-mêmes).
 Module métier : aucune lecture ni écriture de fichier.
 """
 from __future__ import annotations
@@ -31,6 +34,7 @@ from periph.weekly.issuance import Issue, annual_issue, completed_weeks_mask, ta
 from periph.weekly.models import make_model
 from periph.weekly.revision import correct, expand_variants
 from periph.weekly.rolling import RollingForecaster
+from periph.weekly.training_policy import build_policy_tables
 
 log = logging.getLogger(__name__)
 
@@ -51,6 +55,8 @@ class WeeklyInputs:
     weeks: pd.DataFrame                   # table calendaire des semaines ISO
     timezone: str
     development_start: dt.date
+    reconstruction: dict[str, pd.DataFrame] | None = None   # tables de la reconstruction adaptative (D24)
+    policy: dict[str, pd.DataFrame] | None = None           # approche -> politique d'utilisation (calculée sinon)
 
 
 @dataclass
@@ -71,13 +77,27 @@ def assert_before(dates: pd.Series | pd.DatetimeIndex, cutoff: pd.Timestamp, wha
         raise LeakageError(f"{what} : données du {d.max().date()} postérieures à la date limite {cutoff.date()}")
 
 
-def history_frame(weekly: pd.DataFrame, weeks: pd.DataFrame, target_series: str, start: pd.Timestamp) -> pd.DataFrame:
-    """Semaines utilisables (unité, semaine, y) et variables calendaires."""
-    col = "k_mean_observed" if target_series == "observed" else "k_mean_with_reconstructed"
-    h = weekly.loc[weekly["is_usable"] & (weekly["week_start"] >= start),
-                   ["unit_id", "direction", "iso_year", "iso_week", "week_start", "week_end", col]]
-    h = h.rename(columns={col: "y"}).merge(weeks[["week_start"] + CALENDAR_COLUMNS], on="week_start", how="left")
-    return h[np.isfinite(h["y"])].reset_index(drop=True)
+def history_frame(policy: pd.DataFrame, weeks: pd.DataFrame, start: pd.Timestamp) -> pd.DataFrame:
+    """Semaines retenues pour l'apprentissage (unité, semaine, y, poids) et variables calendaires."""
+    h = policy.loc[policy["train_ok"] & (policy["week_start"] >= start),
+                   ["unit_id", "direction", "iso_year", "iso_week", "week_start", "week_end", "y", "weight",
+                    "reconstructed"]]
+    h = h.merge(weeks[["week_start"] + CALENDAR_COLUMNS], on="week_start", how="left")
+    return h[np.isfinite(h["y"]) & (h["weight"] > 0)].reset_index(drop=True)
+
+
+def policy_for(inputs: WeeklyInputs, approach: str, w: WeeklyForecastConfig) -> pd.DataFrame:
+    """Table de politique d'une approche (fournie par l'étape ou calculée à partir des agrégations)."""
+    if inputs.policy is not None and approach in inputs.policy:
+        return inputs.policy[approach]
+    return build_policy_tables(w, inputs.weekly, inputs.reconstruction)[approach]
+
+
+def training_summary(hist: pd.DataFrame, label: str) -> pd.DataFrame:
+    """Semaines d'apprentissage effectivement utilisées (effectifs, poids, part reconstruite)."""
+    return pd.DataFrame([{"fit": label, "n_units": hist["unit_id"].nunique(), "n_unit_weeks": len(hist),
+                          "n_reconstructed": int(hist["reconstructed"].sum()), "sum_weights": float(hist["weight"].sum()),
+                          "first_week": hist["week_start"].min(), "last_week": hist["week_start"].max()}])
 
 
 def year_targets(units: list[tuple[str, str]], yw: pd.DataFrame) -> pd.DataFrame:
@@ -177,21 +197,34 @@ def simulate_year(inputs: WeeklyInputs, year: int, approach: str, w: WeeklyForec
     coverage = unit_week_matrix(wy, "temporal_coverage", units, yw)
     factor = shape.matched_factor(np.isfinite(inputs.cells.k_obs[rows]))
     pair_ok = (coverage >= w.coverage.min_pair_coverage) & np.isfinite(actual) & np.isfinite(factor)
+    policy = policy_for(inputs, approach, w)
+    py = policy[policy["iso_year"] == year]
+    train_ok_m = unit_week_matrix(py.assign(v=py["train_ok"].astype(float)), "v", units, yw) == 1
+    corr_ok_m = unit_week_matrix(py.assign(v=py["corr_ok"].astype(float)), "v", units, yw) == 1
+    y_m = unit_week_matrix(py, "y", units, yw)
+    weight_m = unit_week_matrix(py, "weight", units, yw)
+    if w.usage.corrections == "observed_matched":       # cellules observées appariées (vérité réelle)
+        act_c, fac_c, pair_c, wt_c = actual, factor, corr_ok_m & np.isfinite(actual) & np.isfinite(factor), None
+    else:                                               # niveau reconstruit de la semaine, pondéré
+        act_c, fac_c = y_m, np.ones_like(factor)
+        pair_c, wt_c = corr_ok_m & np.isfinite(y_m), np.nan_to_num(weight_m)
     act = pd.DataFrame({"approach": approach, "unit_id": np.repeat([u for u, _ in units], n_w),
                         "direction": np.repeat([d for _, d in units], n_w),
                         "target_start": np.tile(yw["week_start"].to_numpy(), n_u),
                         "target_iso_year": year, "target_iso_week": np.tile(yw["iso_week"].to_numpy(), n_u),
                         "vacation_week_category": np.tile(yw["vacation_week_category"].astype(str).to_numpy(), n_u),
                         "actual": actual.ravel(), "matched_factor": factor.ravel(),
-                        "temporal_coverage": coverage.ravel(), "pair_ok": pair_ok.ravel()})
+                        "temporal_coverage": coverage.ravel(), "pair_ok": pair_ok.ravel(),
+                        "train_ok": train_ok_m.ravel(), "corr_ok": pair_c.ravel(), "weight": weight_m.ravel()})
 
-    history = history_frame(weekly, inputs.weeks, w.target_series, start)
+    history = history_frame(policy, inputs.weeks, start)
     targets_all = year_targets(units, yw)
     out: list[pd.DataFrame] = []
 
     # 3. Stratégie A : prévision initiale figée.
     hist_a = history[completed_weeks_mask(history["week_start"], ai.cutoff_date)]
     assert_before(hist_a["week_end"], ai.cutoff_date, f"prévision initiale {year}")
+    diag["training_set"] = training_summary(hist_a, f"A:{ai.issue_id}")
     ta = target_weeks(ai, yw, None)
     if len(ta) != n_w:
         raise LeakageError(f"Prévision initiale {year} : des semaines de l'année sont déjà observées")
@@ -206,7 +239,8 @@ def simulate_year(inputs: WeeklyInputs, year: int, approach: str, w: WeeklyForec
 
     # 4. Émissions hebdomadaires : B (corrections de A) et C (prévisions indépendantes).
     base = a_levels[w.correction.base_method]
-    base_matched = base * factor
+    base_matched = base * fac_c
+    training = [diag["training_set"]]
     corrections = expand_variants(w.correction.variants)
     forecasters = [RollingForecaster(m, next(s for s in w.annual.methods if s.name == m.base_method),
                                      w.rolling.retrain_every_weeks, w.min_history_weeks) for m in w.rolling.methods]
@@ -221,7 +255,7 @@ def simulate_year(inputs: WeeklyInputs, year: int, approach: str, w: WeeklyForec
         cols = np.flatnonzero(yw["week_start"].isin(tw["week_start"]).to_numpy())
         horizon, lead = tw["horizon_weeks"].to_numpy(), tw["lead_days"].to_numpy()
         for spec in corrections:
-            vals, n_pairs = correct(base, actual, base_matched, factor, pair_ok, n_done, cols, horizon, spec)
+            vals, n_pairs = correct(base, act_c, base_matched, fac_c, pair_c, n_done, cols, horizon, spec, wt_c)
             out.append(records("B", spec.name, w.correction.base_method, approach, units, yw, issue, cols, vals,
                                horizon, lead, n_pairs, f"correction:{spec.name}", None))
         for fc in forecasters:
@@ -229,14 +263,20 @@ def simulate_year(inputs: WeeklyInputs, year: int, approach: str, w: WeeklyForec
                 hist_c = history[completed_weeks_mask(history["week_start"], issue.cutoff_date)]
                 assert_before(hist_c["week_end"], issue.cutoff_date, f"stratégie C {year}")
                 fc.retrain(hist_c, targets_all, issue.cutoff_utc)
-            vals, n_pairs = fc.forecast((n_u, n_w), actual, factor, pair_ok, n_done, cols, horizon)
+                training.append(training_summary(hist_c, f"C:{fc.spec.name}:{issue.issue_id}"))
+            vals, n_pairs = fc.forecast((n_u, n_w), act_c, fac_c, pair_c, n_done, cols, horizon, wt_c)
             out.append(records("C", fc.spec.name, "", approach, units, yw, issue, cols, vals, horizon, lead,
                                n_pairs, fc.version, fc.trained_cutoff))
     forecasts = pd.concat(out, ignore_index=True)
     for c in ("strategy", "method", "base_method", "approach", "spatial_granularity", "unit_id", "direction",
               "temporal_granularity", "issue_id", "issue_kind", "model_version"):
         forecasts[c] = forecasts[c].astype("category")
+    diag["training_set"] = pd.concat(training, ignore_index=True)
     diag["coherence_reference"] = shape.coherence(a_levels[w.annual.reference_method], bounds)
+    # Réel apparié et facteur d'appariement (D22) : enregistrés pour l'analyse a posteriori (D29), qui n'a alors
+    # plus besoin de reconstruire les facteurs de forme pour comparer prévisions et réel.
+    diag["actuals"] = act[[c for c in ("unit_id", "direction", "target_start", "actual", "matched_factor",
+                                       "pair_ok", "vacation_week_category") if c in act.columns]]
     log.info("Année %d, approche %s : %s prévisions hebdomadaires (%d unités, %d semaines)",
              year, approach, f"{len(forecasts):,}", n_u, n_w)
     return YearResult(year, approach, ai, forecasts, act, shape, diag)

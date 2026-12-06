@@ -86,7 +86,13 @@ src/periph/
     runner.py               exécution ordonnée, cache par empreinte, journal
   artifacts.py              écriture atomique des artefacts, empreintes
   run_context.py            dossier d'exécution, config figée, commit git, journalisation
-  reporting.py              rapport Markdown de synthèse d'une exécution
+  reporting.py              rapport Markdown de synthèse d'une exécution, puis rapport PDF principal (D28, D29)
+  report/                   document de rapport (sections, figures, tableaux numérotés), rendu PDF (reportlab),
+                            style des graphiques, manifeste d'exhaustivité, rapport générique d'un dossier
+  run_analysis/             analyse complète d'un dossier d'exécution hebdomadaire (D29) : contexte et
+                            provenance, évaluation hebdomadaire, facteurs de forme, mailles fines, statistiques,
+                            sections/s00..s17 (une famille d'analyse par module), runner, CLI
+  pdf_report.py             rapport PDF générique d'un dossier de résultats (figures, CSV, Markdown, JSON)
   cli.py, __main__.py       point d'entrée `python -m periph`
 tests/                      tests unitaires et de bout en bout sur données synthétiques
 docs/pipeline.md            ce document
@@ -140,10 +146,11 @@ Les modules métier n'importent jamais `pipeline`. Les étapes ne contiennent qu
 | `reconstruction_evaluation` | panel | erreurs par méthode et durée masquée |
 | `calendar` | vacances, fériés calculés | calendrier journalier, conflits d'attribution D8, écarts au fichier de fériés |
 | `weekly_aggregation` | panel, sélection, reconstruction, calendrier | `weekly/calendar_weeks.parquet`, `weekly/units_weekly.parquet`, `weekly/units_daily.parquet` (moyennes observées et avec reconstructions, heures attendues / observées / reconstruites, couvertures temporelle, spatiale, par cellule), part de semaines utilisables par année |
-| `weekly_simulation` | agrégations, panel | `artifacts/runs/<id>/forecasts/` (versions, ajout seul), `weekly/<année>/<approche>/` (coefficients, effectifs, dispersion, stabilité, niveaux de repli, cohérence), `weekly/metrics/` |
+| `weekly_reconstruction` | panel, sélection, topologie, calendrier | `weekly_reconstruction/` : `segment_weeks`, `ring_weeks`, `segment_days`, `ring_days` (admissibilité 19 h / 4 jours, heures observées / reconstruites, journées directes, couvertures, méthodes, provenance, date limite d'information = fin de semaine, fin d'ajustement des paramètres), `cells` (valeurs horaires reconstruites, méthode, durée du trou, voisins observés), `method_usage.csv`, `summary.json` (D23-D24) |
+| `weekly_simulation` | agrégations, reconstruction adaptative, panel | `artifacts/runs/<id>/forecasts/` (versions, ajout seul), `weekly/<année>/<approche>/` (coefficients, effectifs, dispersion, stabilité, niveaux de repli, cohérence), `weekly/metrics/`, `weekly/coverage/` (paramètres, statut des semaines par année avec comparaison D19, motifs, poids, méthodes, ensembles d'apprentissage), `experiment.json` + ligne de `runs/experiments.csv` (D27) |
 | `datasets` (groupe `hourly`) | tout ce qui précède | `datasets/<scénario>.parquet` + catalogue des variables |
 | `train_evaluate` (groupe `hourly`) | datasets | `artifacts/runs/<id>/cv/` : prévisions individuelles, métriques |
-| `report` | artefacts | `artifacts/runs/<id>/report.md` |
+| `report` | artefacts | `artifacts/runs/<id>/report.md`, `rapport.pdf`, `analysis/` (D29) |
 | `final_backtest` | données 2026 (sur autorisation) | `artifacts/runs/<id>/final_backtest/` |
 
 **Cache** : chaque étape a une empreinte (sections de configuration utilisées, fichiers d'entrée, code des
@@ -167,7 +174,13 @@ python -m periph check-config                            # valider la configurat
 python -m periph run                                     # préparation + prévision hebdomadaire + rapport
 python -m periph run --steps prepare                     # préparation des données
 python -m periph run --steps weekly_aggregation --with-deps   # agrégations hebdomadaires seules
-python -m periph run --steps weekly                      # simulation A/B/C 2024-2025 + rapport
+python -m periph run --steps weekly                      # reconstruction adaptative + simulation A/B/C 2024-2025 + rapport
+python -m periph run --steps weekly --config configs/experiments/coverage_legacy.yaml          # référence D19
+python -m periph run --steps weekly --config configs/experiments/adaptive_no_error_filter.yaml # sans filtre
+python -m periph run --steps weekly --config configs/experiments/adaptive_weighted.yaml        # pondération
+python -m periph analyse artifacts/runs/<id>             # analyse complète d'une exécution + rapport.pdf (D29)
+python -m periph rapport artifacts/runs/<id>             # régénérer seulement le PDF (aucun calcul)
+python -m periph.pdf_report <dossier>                    # PDF générique d'un autre dossier de résultats
 python -m periph run --steps weekly --set weekly_forecast.spatial_approaches=[ring]   # une approche
 python -m periph run --steps hourly                      # scénarios horaires (en pause, D18)
 python -m periph run --set selection.min_valid_coverage=0.7   # surcharge ponctuelle
@@ -241,6 +254,19 @@ différences (exemple : `configs/sample_2024.yaml`).
    - vérité terrain : `k_mean_observed` (observations réelles), comparée à la prévision restreinte aux mêmes
      cellules valides ; 2026 refusé dans `validation_years` à la validation de la configuration.
 
+10. **Reconstruction adaptative (D24)** :
+   - chaque semaine est reconstruite avec les seules observations disponibles à sa fin (`information_limit_local`) :
+     interpolation, voisins spatiaux et journées directes (KNN, coefficient calendaire) ne lisent jamais au-delà ;
+   - paramètres (profils calendaires, coefficients spatiaux, KNN) ajustés sur `[history_start, fin d'ajustement)`,
+     fin d'ajustement = date limite de la première prévision initiale simulée (refus de configuration au-delà) :
+     une prévision émise plus tard ne voit donc aucune reconstruction utilisant des données postérieures à sa date
+     limite (les semaines qu'elle utilise sont complètes avant celle-ci) ;
+   - `k_offline` (D12) n'est pas lu par la reconstruction adaptative (`with_offline=False`) ;
+   - tests : perturbation des observations postérieures à une date (aucune semaine antérieure modifiée),
+     perturbation des tables de reconstruction dans la simulation (aucune version antérieure modifiée) ;
+   - les valeurs reconstruites ne sont jamais une vérité terrain : l'évaluation reste sur `k_mean_observed`
+     et les cellules réellement observées.
+
 ## 8. Hypothèses méthodologiques (provisoires, configurables)
 
 - `t_1h` est en heure légale Europe/Paris, fin d'intervalle (D16, validé). L'ingestion localise le DÉBUT
@@ -249,6 +275,13 @@ différences (exemple : `configs/sample_2024.yaml`).
   vides) restent exclus.
 - Prévision hebdomadaire : voir D18-D22 (`weekly_forecast` dans la configuration). Seuils de couverture,
   calendrier d'émission, niveaux de repli, fenêtres et méthodes de correction sont provisoires.
+- Politique de couverture (D23, D25) : `weekly_forecast.coverage_policy` (`adaptive` par défaut, `legacy` =
+  règle D19 de référence). Journée suffisante ≥ 19 h réellement observées (proportionnel les jours de
+  changement d'heure), semaine admissible ≥ 4 journées suffisantes, sans seuil global ; cercle : heures
+  équivalentes = somme des parts de tronçons observés [PROVISOIRE] ; filtre spatial horaire désactivé
+  (`adaptive_coverage.spatial_filter_min_share: null`, réactivable). Filtre d'erreur 0,5 point de k
+  [PROVISOIRE], pondération désactivée, garde-fous (`reliability.guards`). Paramètres de méthode choisis
+  d'après l'étude `analyse_reconstruction_hebdomadaire.py` (voir D24).
 - Doublon identique : mêmes `k`, `q`, `etat_barre` ; sinon contradictoire et retiré entièrement (D10).
 - Sélection : couverture valide ≥ 80 % sur la période de préparation, sauf liste explicite (D9).
 - Reconstruction (D12) : interruptions ≤ 24 h (`reconstruction.max_gap_hours`) ; les classes courte /
@@ -297,7 +330,36 @@ modification. Une correction B se déclare dans `weekly_forecast.correction.vari
 - Seuls des modèles de référence et une ridge sont implémentés ; pas encore de recherche d'hyperparamètres.
 - Prévision hebdomadaire : seules les versions hebdomadaires sont stockées ; les mailles journalière et
   horaire sont recalculées exactement à partir des facteurs de forme (non persistés) lors de l'évaluation.
-  Les modèles hebdomadaires sont entraînés sur les moyennes observées des semaines suffisamment couvertes,
-  sans correction de la composition des cellules manquantes. La correction B et l'anomalie C ne s'appuient
+  Politique `legacy` : modèles entraînés sur les moyennes observées des semaines couvertes à 90 %, sans
+  correction de la composition des cellules manquantes. Politique adaptative (défaut) : niveaux reconstruits ;
+  l'erreur hebdomadaire estimée est un proxy non calibré (erreurs de cellules supposées indépendantes), les
+  trous à cheval sur deux semaines ne sont pas interpolés à travers la frontière, la fenêtre KNN de 12
+  semaines n'a pas été évaluée pour les moyennes journalières directes. La correction B et l'anomalie C ne s'appuient
   que sur les semaines de l'année cible (aucune correction possible à la première émission).
   Simulation non encore exécutée sur les données réelles.
+
+
+## Rapport PDF principal et couche d'analyse (D29)
+
+Le PDF `rapport.pdf` à la racine d'un dossier d'exécution est le document principal : il doit se suffire à
+lui-même. Pour une simulation hebdomadaire, l'étape `report` lance `periph.run_analysis.analyse_run` :
+
+1. lecture des artefacts de l'exécution (`forecasts/`, `weekly/`, `config.yaml` figé, `steps.json`,
+   `experiment.json`, `report.md`, `figures/`) et des artefacts partagés de `processed_dir`, dont la provenance
+   est contrôlée (empreintes des manifestes : identique / compatible / différente) ;
+2. tables d'évaluation hebdomadaire (réel observé, facteur d'appariement, prévisions A/B/C appariées,
+   périmètre commun B/C) et métriques des mailles fines (horaire, journalière, hebdomadaire par tronçon), mises
+   en cache dans `analysis/cache/` ; les facteurs de forme sont reconstruits à l'identique si
+   `weekly/<année>/<approche>/actuals.csv` est absent (exécutions antérieures), avec contrôle de fidélité ;
+3. une section par famille : 00 synthèse, 01 qualité, 02 topologie et sélection, 03 reconstruction adaptative,
+   04 ensembles d'apprentissage, 05 A, 06 B, 07 C, 08 comparaison A/B/C, 09 horizons, 10 journalier, 11 horaire,
+   12 spatial, 13 erreurs, 14 oracles, 15 cohérence et anomalies, 16 paramètres et reproductibilité,
+   17 conclusions ; sorties CSV et PNG dans `analysis/NN_famille/` ;
+4. annexes : artefacts CSV complémentaires, reconstruction horaire D12 (héritée, à part), figures de la
+   simulation, `report.md` intégral, contrôle d'exhaustivité ;
+5. `analysis/document.json` (document sérialisé), `rapport.pdf`, `analysis/manifest.json` / `.csv`.
+
+`python -m periph rapport <dossier>` régénère le PDF depuis `analysis/document.json` sans aucun calcul ;
+`python -m periph analyse <dossier> [--force] [--no-shapes]` refait l'analyse (le cache est réutilisé si
+l'exécution n'a pas changé). Une section en erreur n'empêche pas le rapport : elle est marquée, signalée dans
+le manifeste et dans les anomalies.

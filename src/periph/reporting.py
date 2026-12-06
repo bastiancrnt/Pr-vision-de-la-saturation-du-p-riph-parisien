@@ -65,22 +65,122 @@ def write_run_report(ctx: RunContext) -> Path:
         cols = [c for c in ["scenario", "fold", "model", "n", "mae", "rmse", "bias", "r2", "skill_mae"] if c in m]
         section("Validation chronologique (ensemble commun de lignes)", markdown_table(m[cols]))
     if p.exists("weekly/usable_week_share_by_year.csv"):
-        section("Prévision hebdomadaire : part de semaines utilisables", markdown_table(
+        section("Prévision hebdomadaire : part de semaines utilisables (règle historique D19)", markdown_table(
             p.read_csv("weekly/usable_week_share_by_year.csv")))
+    _weekly_coverage_sections(o, section)
+    _weekly_forecast_sections(o, section)
+    parts.append("Les cibles reconstruites sont exclues de toutes les métriques de prévision : la performance de la "
+                 "reconstruction (erreur estimée, méthodes) et la performance de la prévision (observations "
+                 "réelles appariées) sont présentées dans des parties distinctes.")
+    path = o.write_text("report.md", "\n".join(parts))
+    _pdf(ctx)
+    return path
+
+
+def _weekly_coverage_sections(o, section) -> None:
+    """Partie I : couverture et reconstruction (aucune métrique de prévision)."""
+    c = "weekly/coverage/"
+    if o.exists(c + "policy_parameters.json"):
+        prm = o.read_json(c + "policy_parameters.json")
+        flat = {"coverage_policy": prm["coverage_policy"], "target_series": prm["target_series"],
+                "adaptive_fit_end": prm.get("adaptive_fit_end"),
+                "selection_min_valid_coverage": prm.get("selection_min_valid_coverage")}
+        for block in ("adaptive_coverage", "adaptive_reconstruction", "reliability", "usage"):
+            for k, v in _flatten(prm.get(block, {})).items():
+                flat[f"{block}.{k}"] = v
+        section("Couverture et reconstruction : paramètres", _dict_table(flat))
+    if o.exists(c + "week_status_by_year.csv"):
+        section("Semaines admissibles avant reconstruction, exploitables après, exclues (unités-semaines)",
+                markdown_table(o.read_csv(c + "week_status_by_year.csv"), max_rows=60))
+    if o.exists(c + "exclusion_reasons_by_year.csv"):
+        r = o.read_csv(c + "exclusion_reasons_by_year.csv")
+        piv = r.pivot_table(index=["approach", "reason"], columns="iso_year", values="n", fill_value=0)
+        section("Motifs d'utilisation et d'exclusion par année", markdown_table(piv.reset_index(), max_rows=60))
+    if o.exists(c + "reconstruction_summary.json"):
+        section("Reconstruction adaptative : synthèse", _dict_table(o.read_json(c + "reconstruction_summary.json")))
+    if o.exists(c + "reconstruction_method_usage.csv"):
+        section("Méthodes de reconstruction utilisées par type de trou (cellules ou journées)",
+                markdown_table(o.read_csv(c + "reconstruction_method_usage.csv"), max_rows=60))
+    if o.exists(c + "training_weights_distribution.csv"):
+        section("Distribution des poids d'apprentissage (semaines retenues)",
+                markdown_table(o.read_csv(c + "training_weights_distribution.csv")))
+    if o.exists(c + "training_set_by_fit.csv"):
+        ts = o.read_csv(c + "training_set_by_fit.csv")
+        section("Ensembles d'apprentissage effectivement utilisés (A et réentraînements C)",
+                markdown_table(ts, max_rows=30))
+
+
+def _weekly_forecast_sections(o, section) -> None:
+    """Partie II : performance de prévision A / B / C (observations réelles seulement)."""
     if o.exists("weekly/metrics/weekly_overall.csv"):
         m = o.read_csv("weekly/metrics/weekly_overall.csv")
         m = m[m["target_iso_year"].astype(str) == "all"]
-        cols = ["approach", "strategy", "method", "n", "mae", "rmse", "bias", "mae_reference", "skill_mae"]
-        section("Prévision hebdomadaire : erreurs appariées (toutes années de validation)",
+        cols = [c for c in ["approach", "strategy", "method", "n", "mae", "rmse", "bias", "mae_reference",
+                            "skill_mae"] if c in m]
+        section("Prévision hebdomadaire : erreurs appariées par approche (toutes années de validation)",
                 markdown_table(m[cols].sort_values(["approach", "strategy", "mae"]), max_rows=80))
+    if o.exists("weekly/metrics/weekly_by_horizon.csv"):
+        h = o.read_csv("weekly/metrics/weekly_by_horizon.csv")
+        h = h[h["target_iso_year"].astype(str) == "all"]
+        best = h.loc[h.groupby(["approach", "strategy", "horizon_weeks"])["mae"].idxmin()]
+        piv = best.pivot_table(index=["approach", "strategy"], columns="horizon_weeks", values="mae")
+        section("Maille hebdomadaire : MAE de la meilleure méthode par horizon (semaines)",
+                markdown_table(piv.reset_index(), max_rows=40))
     if o.exists("weekly/metrics/cells.csv"):
         c = o.read_csv("weekly/metrics/cells.csv")
-        c = c[(c["breakdown"] == "overall") & (c["granularity"] == "hour")]
-        piv = c.pivot_table(index=["approach", "strategy", "method"], columns="horizon_group", values="mae")
-        section("Maille horaire par tronçon : MAE par groupe d'horizon (cellules communes ; oracle = "
-                "erreur de désagrégation seule)", markdown_table(piv.reset_index(), max_rows=80))
+        c = c[c["breakdown"] == "overall"]
+        for gran, label in (("day", "journalière"), ("hour", "horaire")):
+            g = c[c["granularity"] == gran]
+            if g.empty:
+                continue
+            piv = g.pivot_table(index=["approach", "strategy", "method"], columns="horizon_group", values="mae")
+            section(f"Maille {label} par tronçon : MAE par groupe d'horizon (cellules communes ; oracle = "
+                    "erreur de désagrégation seule ; approche ring = répartition spatiale du niveau du cercle)",
+                    markdown_table(piv.reset_index(), max_rows=80))
     if o.exists("weekly/coherence_checks.csv"):
-        section("Cohérence des niveaux (prévision de référence)",
-                markdown_table(o.read_csv("weekly/coherence_checks.csv"), floatfmt="{:.2e}"))
-    parts.append("Les cibles reconstruites sont exclues de toutes les métriques.")
-    return o.write_text("report.md", "\n".join(parts))
+        coh = o.read_csv("weekly/coherence_checks.csv")
+        section("Cohérence des niveaux (prévision de référence)", markdown_table(coh, floatfmt="{:.2e}"))
+        val = "max_abs_deviation_or_count"
+        if val in coh:
+            bad = coh[coh[val] > 1e-6]
+            section("Problèmes de cohérence détectés (écart > 1e-6)",
+                    markdown_table(bad, floatfmt="{:.2e}") if len(bad) else "Aucun.")
+
+
+def _flatten(d, prefix: str = "") -> dict:
+    out = {}
+    for k, v in (d or {}).items():
+        if isinstance(v, dict):
+            out.update(_flatten(v, f"{prefix}{k}."))
+        else:
+            out[f"{prefix}{k}"] = v
+    return out
+
+
+def _pdf(ctx: "RunContext") -> None:
+    """Rapport PDF principal à la racine du dossier d'exécution (D28, D29).
+
+    Simulation hebdomadaire : analyse scientifique complète (`periph.run_analysis`) ; autres exécutions : rapport
+    générique du dossier. matplotlib et reportlab sont facultatifs (le rapport Markdown reste disponible).
+    """
+    import logging
+    log = logging.getLogger(__name__)
+    try:
+        import matplotlib  # noqa: F401
+        import reportlab  # noqa: F401
+    except ImportError as exc:
+        log.warning("Rapport PDF non produit (installer l'extra « report ») : %s", exc)
+        return
+    root = ctx.outputs.root
+    w = ctx.settings.weekly_forecast
+    if w.enabled and (root / "forecasts").is_dir():
+        from periph.run_analysis import analyse_run
+        try:
+            s = analyse_run(root)
+            if not s["ok"]:
+                log.warning("Rapport PDF : %d omission(s) signalée(s) dans analysis/manifest.json", len(s["problems"]))
+            return
+        except Exception:      # noqa: BLE001 — l'analyse ne doit pas faire échouer la simulation
+            log.exception("Analyse de l'exécution en échec : rapport générique du dossier à la place")
+    from periph.pdf_report import build_pdf_report
+    build_pdf_report(root, f"Rapport d'exécution {ctx.run_id}", exclude_dirs=("cache",))

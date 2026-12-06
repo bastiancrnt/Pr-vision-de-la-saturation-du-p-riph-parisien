@@ -2,7 +2,8 @@
 
 Interface commune : `fit(history)` puis `predict(targets)`.
 - `history` : une ligne par (unit_id, semaine) utilisable, colonne `y` (moyenne hebdomadaire de k) et
-  variables calendaires de la semaine ; uniquement des semaines disponibles à la date d'ajustement.
+  variables calendaires de la semaine ; uniquement des semaines disponibles à la date d'ajustement. Colonne
+  facultative `weight` (D25, pondération des semaines reconstruites ; absente ou 1 : résultats inchangés).
 - `targets` : (unit_id, semaine) à prévoir et leurs variables calendaires (connues à l'avance).
 
 Références (stratégie A, D21) :
@@ -26,6 +27,18 @@ import numpy as np
 import pandas as pd
 
 LOG_FLOOR = 0.1       # plancher de k avant passage au logarithme (k = 0 possible)
+
+
+def weights_of(frame: pd.DataFrame) -> np.ndarray:
+    """Poids des semaines d'historique (1 si la colonne est absente)."""
+    if "weight" not in frame:
+        return np.ones(len(frame))
+    return frame["weight"].to_numpy("float64")
+
+
+def weighted_mean(y: pd.Series, w: np.ndarray) -> float:
+    ok = np.isfinite(y.to_numpy("float64")) & (w > 0)
+    return float(np.average(y.to_numpy("float64")[ok], weights=w[ok])) if ok.any() else np.nan
 
 
 def params_version(kind: str, params: dict[str, Any]) -> str:
@@ -56,8 +69,9 @@ class HistoricalMean(WeeklyModel):
 
     def fit(self, history: pd.DataFrame) -> HistoricalMean:
         n = int(self.params.get("lookback_weeks", 52))
-        h = history.sort_values("week_start")
-        self.level = h.groupby("unit_id")["y"].apply(lambda s: s.tail(n).mean())
+        h = history.sort_values("week_start").assign(_w=weights_of(history.sort_values("week_start")))
+        self.level = h.groupby("unit_id")[["y", "_w"]].apply(
+            lambda g: weighted_mean(g["y"].tail(n), g["_w"].tail(n).to_numpy()))
         return self
 
     def predict(self, targets: pd.DataFrame) -> np.ndarray:
@@ -68,7 +82,7 @@ class SameWeek(WeeklyModel):
     kind = "same_week"
 
     def fit(self, history: pd.DataFrame) -> SameWeek:
-        self.history = history[["unit_id", "iso_year", "iso_week", "y"]]
+        self.history = history[["unit_id", "iso_year", "iso_week", "y"]].assign(_w=weights_of(history))
         self.fallback = HistoricalMean(self.name, lookback_weeks=52).fit(history)
         return self
 
@@ -83,7 +97,7 @@ class SameWeek(WeeklyModel):
                 src = h[h["iso_week"] == 52]
             src = src[src["iso_year"] < targets.loc[rows, "iso_year"].min()]
             last = src.sort_values("iso_year").groupby("unit_id").tail(n_years)
-            means = last.groupby("unit_id")["y"].mean()
+            means = last.groupby("unit_id")[["y", "_w"]].apply(lambda g: weighted_mean(g["y"], g["_w"].to_numpy()))
             out[rows] = targets.loc[rows, "unit_id"].map(means).to_numpy("float64")
         fb = self.fallback.predict(targets)
         return np.where(np.isfinite(out), out, fb)
@@ -143,9 +157,10 @@ class WeeklyRegression(WeeklyModel):
                 continue
             x, pen = self._design(g)
             z = self._transform(g["y"].to_numpy("float64"))
+            sw = np.sqrt(weights_of(g))[:, None]          # moindres carrés pondérés (poids 1 : inchangé)
             # Ridge par moindres carrés augmentés (solution de norme minimale si colonne absente).
-            xa = np.vstack([x, np.diag(np.sqrt(pen))])
-            za = np.r_[z, np.zeros(len(pen))]
+            xa = np.vstack([x * sw, np.diag(np.sqrt(pen))])
+            za = np.r_[z * sw[:, 0], np.zeros(len(pen))]
             self.coefs[str(unit)] = np.linalg.lstsq(xa, za, rcond=None)[0]
         return self
 

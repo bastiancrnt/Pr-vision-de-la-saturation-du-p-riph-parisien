@@ -1,0 +1,10 @@
+{
+  "partial_day_method": "M2_d2_residcorr",
+  "behaviour_top": [
+    "M6_mae_k10_weighted",
+    "M6_combo_k5_weighted"
+  ],
+  "hybrid_base": "M6_mae_k10_weighted",
+  "hybrid_spatial_method": "M2_d2_residcorr",
+  "selection_rule": "MAE hebdomadaire, tronçons, 2020-2023, cadre historique (jamais 2024-2025)"
+}

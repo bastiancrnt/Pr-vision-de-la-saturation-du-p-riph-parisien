@@ -269,12 +269,156 @@ Format : contexte, options envisagées, décision, pourquoi.
   hebdomadaire (erreur des seuls coefficients journaliers, parts et profils) et oracle journalier (erreur des
   seuls profils horaires).
 
+## D23 — Politique de couverture adaptative de la prévision hebdomadaire (2026-12-06)
+- **Contexte** : les seuils D19 (semaine utilisable si couverture temporelle ≥ 0,90, heure de cercle valide si
+  ≥ 80 % des tronçons observés) écartent beaucoup de semaines (cercles : 51 % utilisables en 2023, étude
+  `reports/analyse_reconstruction_hebdomadaire/`). On ne cherche plus à optimiser seuils et méthodes sur la seule
+  qualité de reconstruction : une première configuration raisonnable est fixée, les premières prévisions A/B/C
+  sont produites, puis les paramètres seront choisis selon leur effet sur la prévision finale (D27).
+- **Validé par l'utilisateur** :
+  - sélection historique des tronçons inchangée : 80 % (D13, `selection.min_valid_coverage`, configurable) ;
+    panel actuel 142 tronçons (71 PI, 71 PE), jamais modifié à la main ; calculée sur la période de préparation,
+    antérieure à toute année simulée ;
+  - **suppression du filtre spatial horaire bloquant** par défaut : une heure n'est plus rejetée parce que moins
+    de 80 % des tronçons sont observés ; la couverture spatiale reste calculée et publiée ; paramètre de
+    réactivation `adaptive_coverage.spatial_filter_min_share` (valeur initiale `null` = aucun filtre) ;
+  - **journée suffisamment renseignée** : au moins **19 heures réellement observées** (configurable) ; les heures
+    reconstruites ne comptent jamais ;
+  - **semaine admissible à la reconstruction** : au moins **4 journées suffisamment renseignées** (configurable) ;
+    aucun seuil hebdomadaire global de 90 % en complément ; une semaine entièrement manquante reste exclue ;
+  - l'ancienne politique (D19) est conservée comme configuration de référence (`coverage_policy: legacy`,
+    `configs/experiments/coverage_legacy.yaml`).
+- **Choix techniques provisoires (non validés)** :
+  - maille cercle : heures équivalentes observées d'une journée = somme, sur ses heures, de la part des tronçons
+    sélectionnés réellement observés (proposition de l'utilisateur, à titre provisoire ;
+    `adaptive_coverage.ring_hours: equivalent`) ; alternative `binary` (heure comptée si au moins un tronçon
+    observé) ; les deux indicateurs et l'ancien (part ≥ 0,80) sont publiés pour comparaison ;
+  - jours de changement d'heure : seuil proportionnel aux heures réelles du jour (convention D19 des heures
+    attendues) : 19 × 23 / 24 = 18,2 h (donc 19 h observées) le jour de 23 h, 19 × 25 / 24 = 19,8 h (donc 20 h)
+    le jour de 25 h ; alternative `absolute` (19 h quel que soit le jour) ;
+  - une fermeture (`etat_barre` barré) n'est jamais reconstruite ni comptée comme observée ; ses heures sont
+    retirées des moyennes ; option d'exclusion des semaines concernées (`reliability.guards`).
+- **Révise D19** pour la prévision hebdomadaire uniquement ; D9 reste valable pour les analyses statistiques.
+
+## D24 — Reconstruction adaptative des semaines admissibles (2026-12-06) — provisoire
+- **Décision** : les cellules manquantes des semaines admissibles (D23) sont reconstruites en réutilisant les
+  méthodes de `src/periph/recovery/` (aucune réimplémentation), selon une stratégie simple et entièrement
+  paramétrable (`weekly_forecast.adaptive_reconstruction`) :
+  1. journée dont moins de 50 % des heures sont observées : **moyenne journalière reconstruite directement**
+     (jamais assimilée à 24 observations) : KNN (K = 5 semaines au comportement le plus proche, distance MAE,
+     moyenne pondérée, filtre calendaire, ajustement de niveau, fenêtre de 12 semaines passées) combiné à
+     l'estimation spatiale (poids 0,5) = variante M7_cal_adj_spatial de l'étude ; repli : coefficient calendaire
+     × niveau de la semaine (D_calcoef) ; sinon reconstruction horaire ;
+  2. autres heures manquantes, par priorité : interpolation du résidu au profil (M1_profil_interp) si
+     l'interruption dure au plus 6 h et si les deux bornes sont disponibles ; voisinage spatial (M2, profondeur
+     5, pondération inverse de la distance) si au moins un voisin est observé à la même heure ; profil
+     calendaire ajusté au niveau observé de la semaine (M3_profil_cal_adj_semaine), toujours disponible ;
+  3. reconstruction directe du niveau hebdomadaire (W_calcoef_direct) calculée et publiée comme estimateur
+     alternatif (`target_series: adaptive_weekly_direct`), non utilisée par défaut ;
+  4. journées entières reconstruites : autorisées ; semaines entières : interdites (refus à la validation).
+- **Justification** (étude rapide, cadre temps réel 2024-2025 et cadre historique 2020-2023) : M3 ajusté à la
+  semaine a la meilleure MAE hebdomadaire globale (tronçons : 0,19 dev, 0,22 hors échantillon) et un taux de
+  réussite de 100 % ; l'interpolation est la meilleure jusqu'à 6 h et se dégrade nettement au-delà de 12 h ;
+  M2 profondeur 5 est la meilleure variante spatiale quand des voisins sont observés ; pour les journées
+  manquantes, la moyenne directe M7 (MAE 1,26-1,38 point) bat la reconstruction horaire puis moyenne
+  (1,40-1,65) ; au-delà de 72 h, M7 est la meilleure. Ces règles ne sont pas un optimum.
+- **Écarts aux paramètres de départ demandés** : aucun ; à signaler : la fenêtre KNN de 12 semaines n'a pas été
+  testée pour M7 dans l'étude (seules 52 semaines et l'historique complet l'ont été, MAE quasi identiques) ;
+  K = 5 vs K = 10 (meilleure variante M6 du criblage) : écart de MAE de 0,005 point.
+- **Date limite d'information (prévention des fuites, prioritaire)** :
+  - une semaine est reconstruite avec les seules observations antérieures à la fin de cette semaine (rien après
+    le dimanche 24 h) : les interpolations n'utilisent pas d'observation postérieure à la fin de la semaine, les
+    candidats KNN sont des semaines strictement antérieures, l'ajustement de niveau n'utilise que la semaine
+    elle-même ; la reconstruction d'une semaine est donc disponible dès que la semaine est complète et identique
+    pour toutes les dates d'émission ultérieures (aucun cache dépendant du millésime n'est nécessaire) ;
+  - paramètres (profils, coefficients spatiaux, coefficients calendaires) ajustés une seule fois sur
+    `[début de l'historique, date limite de la première prévision initiale simulée)` (31/12/2023 pour 2024-2025),
+    configurable (`fit_end`, refusé s'il dépasse cette date) ;
+  - B et C ne lisent que des semaines complètes avant la date limite d'émission (J-1, configurable) ;
+  - `k_offline` (D12), calculé globalement sur 2020-2025 avec interpolation au-delà des semaines, n'est pas utilisé
+    par la politique adaptative ;
+  - tests de perturbation des observations futures (reconstruction et prévisions).
+- **Limite assumée** : une interruption à cheval sur deux semaines n'est pas interpolée avec l'observation de la
+  semaine suivante (reconstruite par les autres méthodes), même lorsque celle-ci serait disponible à l'émission.
+
+## D25 — Fiabilité, filtre d'erreur et pondération des semaines reconstruites (2026-12-06) — provisoire
+- **Erreur hebdomadaire estimée** (proxy, connu en production) : quantile `q` (0,9) d'une loi normale de variance
+  (Σ cellules σ²_méthode + Σ journées directes (σ_jour × heures)²) / heures ouvertes², erreurs supposées
+  indépendantes entre cellules et entre journées ; σ par méthode tirés de l'étude rapide (horaire :
+  interpolation 5,2, spatial 3,2, profil 5,1 ; journalier : KNN 1,94, coefficient calendaire 2,49 points).
+  Ordre de grandeur cohérent avec l'étude (une journée entière : ≈ 0,46 point au quantile 0,9). Cercle :
+  moyenne des erreurs des tronçons (borne prudente). Proposition technique, à recalibrer.
+- **Politiques comparables** : sans filtre ; exclusion des semaines dont l'erreur estimée dépasse la tolérance
+  (**0,5 point, valeur initiale provisoire, activée**) ; pondération w = clip(0,5 / erreur estimée, 0,1, 1)
+  (désactivée par défaut ; `configs/experiments/adaptive_weighted.yaml`).
+- **Garde-fous** : couverture brute ≥ 0,30, au plus 3 journées entières manquantes (redondants avec 19 h × 4 jours
+  mais actifs si ces seuils changent), couverture résiduelle après reconstruction (seuil 0 par défaut : publiée,
+  non bloquante), exclusion optionnelle des semaines avec fermeture.
+
+## D26 — Usage des valeurs reconstruites selon les composantes (2026-12-06) — provisoire
+- **Niveau hebdomadaire (A, C)** : moyenne observée + reconstruite des semaines exploitables
+  (`target_series: adaptive`), poids éventuels ;
+- **Coefficients journaliers, profils horaires, parts spatiales** : observations réelles seules, critères D19
+  inchangés (référence privilégiée pour les profils fins) ;
+- **Corrections B et anomalie C** : semaines admissibles (D23), comparaison appariée sur les seules cellules
+  observées (`usage.corrections: observed_matched`) ; alternative `adaptive` (niveau reconstruit, poids) ;
+- **Évaluation** : observations réelles uniquement ; semaines évaluées selon le critère D22 (`min_pair_coverage`),
+  identique pour toutes les politiques afin de les comparer sur les mêmes observations ; jamais de valeur
+  reconstruite comme vérité terrain.
+
+## D27 — Centralisation des paramètres, report de l'optimisation, traçabilité (2026-12-06)
+- **Validé** : tous les paramètres de couverture, reconstruction et fiabilité sont dans `configs/default.yaml`
+  (`weekly_forecast.*`), validés dans `config.py` ; une seule source de vérité.
+- **Validé** : l'optimisation (criblage, sensibilité, interactions, optimisation ciblée) est reportée après les
+  premières prévisions réelles ; critère principal : MAE hebdomadaire sur les années de validation ; pas de
+  produit cartésien exhaustif ; aucune batterie lancée à ce stade.
+- **Traçabilité** : chaque exécution écrit `experiment.json` (identifiant, configuration complète et empreinte,
+  version des données et du code, durée, semaines utilisées, part reconstruite, métriques) et ajoute une ligne à
+  `artifacts/runs/experiments.csv`.
+- **Rappel D11** : 2026 reste la période de backtest final indépendante ; exclue de toute reconstruction,
+  sélection, calibration et optimisation.
+
+## D28 — Rapport PDF des graphiques (2026-12-06)
+- **Décision** : chaque analyse ou simulation produit, à la racine de son dossier de résultats, un PDF regroupant
+  tous les PNG trouvés récursivement (sections par sous-dossier dans l'ordre des noms, table des matières,
+  pagination, proportions conservées). Module générique `periph.pdf_report` ; aucun CSV ni PNG n'est modifié.
+  → **Complété par D29** : le PDF devient le document principal (contenu scientifique complet, exhaustivité).
+
+## D29 — Le rapport PDF est le document principal de chaque analyse (2026-12-06) — règle permanente
+- **Décision** : le PDF à la racine du dossier de résultats (`rapport.pdf`) est le document de consultation
+  principal de chaque analyse, simulation ou campagne. Il centralise statistiques, graphiques, tableaux numériques,
+  paramètres, méthodes, explications, comparaisons de modèles, diagnostics de qualité, contrôles scientifiques,
+  constats chiffrés, limites et conclusions ; il est transmissible seul à une personne extérieure. Ce n'est pas une
+  compilation d'images : chaque figure et chaque tableau est accompagné de son explication et de ses effectifs.
+- **Exhaustivité contrôlée** : toute figure PNG produite est intégrée au PDF ; tout CSV produit est reproduit
+  intégralement ou synthétisé (méthode de synthèse indiquée) ; les analyses impossibles sont signalées avec leur
+  motif. Un manifeste (`analysis/manifest.json` et `.csv`) recense sections attendues / produites, figures et
+  tableaux produits / intégrés, synthèses et omissions ; une omission rend le contrôle non conforme (testé).
+- **Couche d'analyse indépendante** (`periph.run_analysis`) : régénérable à partir d'un dossier d'exécution
+  existant sans réentraînement ni recalcul des prévisions ; une section par famille d'analyse (modules
+  `sections/sNN_*.py`, sorties dans `analysis/NN_famille/`) ; tables intermédiaires en cache (`analysis/cache/`) ;
+  rendu séparé du calcul (`analysis/document.json` → PDF). Lancée automatiquement par l'étape `report` des
+  simulations hebdomadaires ; commandes `python -m periph analyse <dossier>` et `python -m periph rapport
+  <dossier>` (PDF seul). Les autres dossiers de résultats utilisent le rapport générique (`periph.pdf_report`).
+- **Règles de contenu** : rédaction en français ; commentaires générés à partir des résultats calculés, sans
+  causalité inventée ; les variantes « meilleures » sont désignées a posteriori et présentées comme telles ;
+  comparaisons sur des populations identiques ; B comparée à la fois à la prévision A qui lui sert de base et aux
+  autres variantes A, avec décomposition de l'écart (révision / modèle initial) ; horizons en ordre numérique ;
+  reconstruction horaire D12 (héritée) présentée à part de la reconstruction adaptative.
+- **Traçabilité ajoutée à la simulation** : `weekly/<année>/<approche>/actuals.csv` (réel apparié et facteur
+  d'appariement, D22) est désormais enregistré ; pour les exécutions antérieures, l'analyse reconstruit les
+  facteurs de forme à l'identique (contrôlé contre les tables enregistrées) — aucune prévision n'est modifiée.
+- **Complète D28** (rapport PDF des graphiques), qui reste la base du rapport générique.
+
 ---
 
 ## Questions ouvertes
 - ~~Validation du diagnostic de fuseau horaire et de la correction de l'ingestion (D16)~~ : validée et appliquée.
 - Heure d'émission de la prévision du lendemain (D15) — en pause (D18).
 - Seuils provisoires à évaluer : reconstruction 24 h (D12), couverture 0,80 (D13), profondeur 4 (D14).
+- Politique de couverture et de reconstruction (D23-D26) : seuils 19 h / 4 jours, heures équivalentes, méthodes,
+  tolérance 0,5, pondération, à sélectionner selon la MAE de prévision (D27), pas selon l'erreur de reconstruction.
+- Calibration du proxy d'erreur hebdomadaire (D25) sur des masquages réalisés avec la stratégie adaptative.
 - Inclusion de 2020-2021 dans l'entraînement (D17) et dans l'historique hebdomadaire (D21).
 - Calendrier d'émission et délai de publication réel des données (hypothèse J-1, D19).
 - Horizon des révisions : toute l'année restante ou horizon plus court (D19).

@@ -48,8 +48,9 @@ class RollingForecaster:
         self._fitted_year = self.model.predict(year_targets)
 
     def forecast(self, shape_uw: tuple[int, int], actual: np.ndarray, factor: np.ndarray, pair_ok: np.ndarray,
-                 n_completed: int, target_cols: np.ndarray, horizon: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        """Prévisions (U, n_cibles) et nombre de semaines utilisées pour l'anomalie."""
+                 n_completed: int, target_cols: np.ndarray, horizon: np.ndarray,
+                 pair_weight: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
+        """Prévisions (U, n_cibles) et nombre de semaines utilisées pour l'anomalie (poids facultatifs)."""
         level = self._fitted_year.reshape(shape_uw)
         out = level[:, target_cols].copy()
         w = self.spec.anomaly_window_weeks
@@ -58,8 +59,10 @@ class RollingForecaster:
             sl = slice(max(0, n_completed - w), n_completed)
             ok = pair_ok[:, sl] & np.isfinite(level[:, sl])
             n_pairs = ok.sum(axis=1)
+            wt = np.ones(ok.shape) if pair_weight is None else pair_weight[:, sl]
             with np.errstate(invalid="ignore", divide="ignore"):
-                r = np.where(ok, actual[:, sl], 0).sum(axis=1) / np.where(ok, level[:, sl] * factor[:, sl], 0).sum(axis=1)
+                r = (np.where(ok, wt * actual[:, sl], 0).sum(axis=1)
+                     / np.where(ok, wt * level[:, sl] * factor[:, sl], 0).sum(axis=1))
             r = np.where((n_pairs > 0) & np.isfinite(r), r, 1.0)
             hl = self.spec.anomaly_half_life_weeks
             d = np.ones(len(horizon)) if hl is None else 0.5 ** (np.maximum(horizon - 1, 0) / hl)

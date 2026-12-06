@@ -1,0 +1,162 @@
+{
+  "mode": "quick",
+  "config": {
+    "mode": "quick",
+    "seed": 42,
+    "dev_years": [
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "oos_years": [
+      2024,
+      2025
+    ],
+    "truth_min_segment_coverage": 0.97,
+    "truth_min_ring_coverage": 0.95,
+    "cases_per_scenario": 60,
+    "oos_share": 0.4,
+    "isolated_lengths_h": [
+      1,
+      3,
+      6,
+      24
+    ],
+    "dispersed_hours": [
+      15,
+      30
+    ],
+    "dispersed_max_run_h": 3,
+    "per_day_hours": [
+      3,
+      4
+    ],
+    "spatial_block_hours": [
+      24
+    ],
+    "spatial_group_size": 4,
+    "ring_major_share": 0.5,
+    "pattern_coverage_range": [
+      0.3,
+      0.97
+    ],
+    "peak_hours": [
+      7,
+      8,
+      9,
+      17,
+      18,
+      19
+    ],
+    "realtime_extra_days": 0,
+    "pool_last_year": 2025,
+    "spatial_depths": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "spatial_weightings": [
+      "uniform",
+      "invdist",
+      "rawcorr",
+      "residcorr"
+    ],
+    "topcorr_ks": [
+      5
+    ],
+    "topcorr_radius": 10,
+    "min_fit_points": 500,
+    "profile_min_count": 8,
+    "level_shrink_day_h": 6.0,
+    "level_shrink_week_h": 24.0,
+    "level_ratio_bounds": [
+      0.3,
+      3.0
+    ],
+    "day_level_max_coverage": 0.5,
+    "day_available_min_coverage": 0.9,
+    "chrono_windows_weeks": [
+      4,
+      12,
+      null
+    ],
+    "calendar_ks": [
+      5
+    ],
+    "behaviour_ks": [
+      1,
+      5,
+      10
+    ],
+    "behaviour_distances": [
+      "euclid",
+      "mae",
+      "norm",
+      "combo"
+    ],
+    "behaviour_min_common_days": 4,
+    "behaviour_top_n": 2,
+    "hybrid_window_weeks": 52,
+    "hybrid_spatial_weight": 0.5,
+    "partial_day_method": "auto",
+    "screening_cases": 40,
+    "reference_depth": 4,
+    "tolerances": [
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.5
+    ],
+    "policy_method": "auto",
+    "policy_quantile": 0.9,
+    "policy_min_bin_cases": 20,
+    "policy_min_coverage": 0.3,
+    "policy_max_full_days": 3,
+    "policy_allow_closure_weeks": false,
+    "p3_reference_tolerance": 0.5,
+    "p3_min_weight": 0.1,
+    "save_case_tables": true,
+    "use_cache": true
+  },
+  "pipeline_config": "C:\\Users\\Bastian Cournut\\Documents\\Perif\\configs\\default.yaml",
+  "n_target_segments": 142,
+  "n_target_by_direction": {
+    "PE": 71,
+    "PI": 71
+  },
+  "grid": [
+    "2019-12-31 23:00:00+00:00",
+    "2025-12-31 23:00:00+00:00"
+  ],
+  "fit_period_rows": 35064,
+  "pipeline_thresholds": {
+    "min_spatial_coverage": 0.8,
+    "min_week_coverage": 0.9,
+    "min_day_coverage": 0.9,
+    "min_profile_day_coverage": 0.95,
+    "min_pair_coverage": 0.9,
+    "reconstruction_max_gap_hours": 24
+  },
+  "selection": {
+    "partial_day_method": "M2_d2_residcorr",
+    "behaviour_top": [
+      "M6_mae_k10_weighted",
+      "M6_combo_k5_weighted"
+    ],
+    "hybrid_base": "M6_mae_k10_weighted",
+    "hybrid_spatial_method": "M2_d2_residcorr",
+    "selection_rule": "MAE hebdomadaire, tronçons, 2020-2023, cadre historique (jamais 2024-2025)"
+  },
+  "policy_method": "M3_profil_cal_adj_semaine",
+  "representative_methods": [
+    "M0_aucune",
+    "M1_profil_interp",
+    "M2_d5_invdist",
+    "M3_profil_cal_adj_semaine",
+    "M7_cal_adj_spatial"
+  ],
+  "elapsed_seconds": 562.3
+}

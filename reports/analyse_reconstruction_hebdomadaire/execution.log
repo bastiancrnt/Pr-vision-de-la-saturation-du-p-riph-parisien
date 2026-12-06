@@ -1,0 +1,38 @@
+13:34:11 INFO    periph.recovery.data : Tronçons cibles : 142 ({'PE': 71, 'PI': 71})
+13:34:12 INFO    periph.recovery : == Typologie des interruptions réelles
+13:34:16 INFO    periph.recovery : Rapport : reports\analyse_reconstruction_hebdomadaire\RAPPORT_SYNTHESE.md (5.6 s)
+13:38:41 INFO    periph.recovery.data : Tronçons cibles : 142 ({'PE': 71, 'PI': 71})
+13:38:41 INFO    periph.recovery : == Typologie des interruptions réelles
+13:38:45 INFO    periph.recovery : == Criblage (2020-2023)
+13:38:59 INFO    periph.recovery.campaign : [screening] isolee_1h : 40 cas, 40 cellules masquées, 14.0 s
+13:39:13 INFO    periph.recovery.campaign : [screening] isolee_3h : 40 cas, 120 cellules masquées, 13.9 s
+13:39:27 INFO    periph.recovery.campaign : [screening] isolee_6h : 40 cas, 240 cellules masquées, 13.8 s
+13:39:41 INFO    periph.recovery.campaign : [screening] isolee_24h : 40 cas, 956 cellules masquées, 14.0 s
+13:39:58 INFO    periph.recovery.campaign : [screening] dispersee_15h : 40 cas, 597 cellules masquées, 17.3 s
+13:40:16 INFO    periph.recovery.campaign : [screening] dispersee_30h : 40 cas, 1191 cellules masquées, 17.5 s
+13:40:33 INFO    periph.recovery.campaign : [screening] par_jour_3a4h : 40 cas, 964 cellules masquées, 16.9 s
+13:40:50 INFO    periph.recovery.campaign : [screening] jour_1 : 40 cas, 951 cellules masquées, 17.6 s
+13:41:08 INFO    periph.recovery.campaign : [screening] jours_2_non_consecutifs : 40 cas, 1904 cellules masquées, 17.3 s
+13:41:25 INFO    periph.recovery.campaign : [screening] jours_2_consecutifs : 40 cas, 1911 cellules masquées, 17.4 s
+13:41:42 INFO    periph.recovery.campaign : [screening] jours_3_consecutifs : 40 cas, 2860 cellules masquées, 17.4 s
+13:41:43 INFO    periph.recovery : == Campagne principale
+13:42:00 INFO    periph.recovery.campaign : [main] isolee_1h : 60 cas, 60 cellules masquées, 17.1 s
+13:42:17 INFO    periph.recovery.campaign : [main] isolee_3h : 60 cas, 178 cellules masquées, 16.9 s
+13:42:34 INFO    periph.recovery.campaign : [main] isolee_6h : 60 cas, 358 cellules masquées, 17.3 s
+13:42:51 INFO    periph.recovery.campaign : [main] isolee_24h : 60 cas, 1425 cellules masquées, 17.0 s
+13:43:09 INFO    periph.recovery.campaign : [main] dispersee_15h : 60 cas, 892 cellules masquées, 17.3 s
+13:43:26 INFO    periph.recovery.campaign : [main] dispersee_30h : 60 cas, 1783 cellules masquées, 17.6 s
+13:43:44 INFO    periph.recovery.campaign : [main] par_jour_3a4h : 60 cas, 1460 cellules masquées, 17.4 s
+13:44:02 INFO    periph.recovery.campaign : [main] jour_1 : 60 cas, 1430 cellules masquées, 18.0 s
+13:44:19 INFO    periph.recovery.campaign : [main] jours_2_non_consecutifs : 60 cas, 2845 cellules masquées, 17.5 s
+13:44:37 INFO    periph.recovery.campaign : [main] jours_2_consecutifs : 60 cas, 2860 cellules masquées, 17.8 s
+13:44:55 INFO    periph.recovery.campaign : [main] jours_3_consecutifs : 60 cas, 4291 cellules masquées, 17.9 s
+13:45:12 INFO    periph.recovery.campaign : [main] spatiale_single_24h : 60 cas, 1423 cellules masquées, 17.6 s
+13:45:30 INFO    periph.recovery.campaign : [main] spatiale_neighbours_24h : 60 cas, 5080 cellules masquées, 17.6 s
+13:45:48 INFO    periph.recovery.campaign : [main] spatiale_distant_24h : 60 cas, 4925 cellules masquées, 17.8 s
+13:46:08 INFO    periph.recovery.campaign : [main] spatiale_ring_major_24h : 60 cas, 48992 cellules masquées, 20.2 s
+13:46:31 INFO    periph.recovery.campaign : [main] spatiale_ring_full_24h : 60 cas, 98841 cellules masquées, 23.0 s
+13:47:05 INFO    periph.recovery.campaign : [main] spatiale_both_rings_24h : 60 cas, 198142 cellules masquées, 33.6 s
+13:47:23 INFO    periph.recovery.campaign : [main] realiste_troncon : 60 cas, 1119 cellules masquées, 18.2 s
+13:47:42 INFO    periph.recovery.campaign : [main] realiste_cercle : 59 cas, 50466 cellules masquées, 19.4 s
+13:48:03 INFO    periph.recovery : Rapport : reports\analyse_reconstruction_hebdomadaire\RAPPORT_SYNTHESE.md (562.3 s)

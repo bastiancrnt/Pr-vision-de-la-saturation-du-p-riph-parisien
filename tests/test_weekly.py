@@ -11,9 +11,7 @@ from periph.disaggregation.hierarchy import fit_hierarchy, lookup
 from periph.disaggregation.reconciliation import clip_preserving_mean
 from periph.features.calendar import build_daily_calendar, french_public_holidays
 from periph.modeling.splits import LeakageError
-from periph.pipeline.runner import run_pipeline
-from periph.pipeline.steps import WEEKLY_TABLES, weekly_cells
-from periph.run_context import start_run
+from periph.pipeline.steps import WEEKLY_TABLES, read_reconstruction, weekly_cells
 from periph.weekly.calendar_weeks import day_attributes, week_table, weeks_of_iso_year
 from periph.weekly.issuance import annual_issue, completed_weeks_mask, data_cutoff, target_weeks, weekly_issues
 from periph.weekly.models import SameWeek, WeeklyRegression
@@ -177,18 +175,19 @@ def test_validation_year_cannot_touch_backtest(weekly_project):
         load_settings(path, ["weekly_forecast.validation_years=[2024]"])
 
 
-# --------------------------------------------------------------------------- bout en bout
-@pytest.fixture(scope="session")
-def weekly_run(weekly_project):
-    settings, path = weekly_project
-    ctx = start_run(settings, path, [])
-    journal = run_pipeline(ctx, ["prepare", "weekly"])
-    return ctx, journal
-
-
+# --------------------------------------------------------------------------- bout en bout (fixture weekly_run : conftest)
 def test_weekly_pipeline_end_to_end(weekly_run):
     ctx, journal = weekly_run
-    assert {e["step"] for e in journal} >= {"weekly_aggregation", "weekly_simulation", "report"}
+    assert {e["step"] for e in journal} >= {"weekly_aggregation", "weekly_reconstruction", "weekly_simulation",
+                                            "report"}
+    assert ctx.settings.weekly_forecast.coverage_policy == "adaptive"
+    for name in ("week_status_by_year.csv", "exclusion_reasons_by_year.csv", "training_weights_distribution.csv",
+                 "policy_parameters.json", "reconstruction_method_usage.csv", "training_set_by_fit.csv"):
+        assert ctx.outputs.exists(f"weekly/coverage/{name}"), name
+    exp = ctx.outputs.read_json("experiment.json")
+    assert exp["coverage_policy"] == "adaptive" and exp["n_weeks_used_segment"] > 0
+    assert (ctx.settings.paths.runs_dir / "experiments.csv").exists()
+    assert ctx.outputs.exists("rapport.pdf")
     store = ForecastStore(ctx.outputs.path("forecasts"))
     v = store.read()
     assert set(v["strategy"]) == {"A", "B", "C"} and set(v["approach"]) == {"ring", "segment"}
@@ -224,25 +223,33 @@ def test_weekly_pipeline_end_to_end(weekly_run):
     assert ctx.outputs.exists("weekly/2023/segment/daily_coefficient_stability.csv")
     report = ctx.outputs.path("report.md").read_text(encoding="utf-8")
     assert "Prévision hebdomadaire" in report
+    assert "Semaines admissibles avant reconstruction" in report and "Distribution des poids" in report
 
 
-def test_no_leakage_from_target_year_observations(weekly_run):
-    """Perturber les observations de 2023 ne change ni A, ni les profils ; B et C n'utilisent que le passé."""
+@pytest.mark.parametrize("policy", ["legacy", "adaptive"])
+def test_no_leakage_from_target_year_observations(weekly_run, policy):
+    """Perturber les observations de 2023 ne change ni A, ni les profils ; B et C n'utilisent que le passé.
+
+    Politique adaptative : la perturbation porte aussi sur les tables de reconstruction (semaines postérieures)."""
     ctx, _ = weekly_run
     s = ctx.settings
     w = dataclasses.replace(s.weekly_forecast, correction=dataclasses.replace(
         s.weekly_forecast.correction, variants=[{"method": "multiplicative", "window_weeks": 4}]))
+    if policy == "legacy":
+        w = dataclasses.replace(w, coverage_policy="legacy", target_series="observed")
     cells, tindex, weeks = weekly_cells(ctx)
     weekly = ctx.processed.read_parquet(WEEKLY_TABLES["weekly"])
     daily = ctx.processed.read_parquet(WEEKLY_TABLES["daily"])
+    recon = read_reconstruction(ctx)
 
-    def run(cells_, weekly_, daily_):
+    def run(cells_, weekly_, daily_, recon_):
         inputs = WeeklyInputs(cells_, tindex, {a: g for a, g in weekly_.groupby("approach")},
-                              {a: g for a, g in daily_.groupby("approach")}, weeks, TZ, s.periods.development_start)
+                              {a: g for a, g in daily_.groupby("approach")}, weeks, TZ, s.periods.development_start,
+                              recon_)
         return simulate_year(inputs, 2023, "ring", w, (0.0, 100.0))
 
-    ref = run(cells, weekly, daily)
-    # Perturbation de tout ce qui suit le 2023-06-05 (lundi) : observations et agrégats.
+    ref = run(cells, weekly, daily, recon)
+    # Perturbation de tout ce qui suit le 2023-06-05 (lundi) : observations, agrégats et reconstructions.
     cut = pd.Timestamp("2023-06-05")
     rows = np.asarray(cells.grid.times_local >= cut)
     k2 = cells.k_obs.copy()
@@ -252,7 +259,14 @@ def test_no_leakage_from_target_year_observations(weekly_run):
     weekly2.loc[weekly2["week_start"] >= cut, "k_mean_observed"] *= 1.5
     daily2 = daily.copy()
     daily2.loc[daily2["date"] >= cut, "k_mean_observed"] *= 1.5
-    pert = run(cells2, weekly2, daily2)
+    recon2 = {}
+    for name, tab in recon.items():
+        tab = tab.copy()
+        late = tab["week_start"] >= cut
+        for c in ("k_mean_observed", "k_mean_adaptive", "k_mean_weekly_direct"):
+            tab.loc[late, c] *= 1.5
+        recon2[name] = tab
+    pert = run(cells2, weekly2, daily2, recon2)
     key = ["strategy", "method", "unit_id", "target_start", "issue_sequence"]
     a, b = ref.forecasts.set_index(key)["value"], pert.forecasts.set_index(key)["value"]
     before = ref.forecasts.set_index(key)["data_cutoff_utc"] <= cut.tz_localize(TZ)

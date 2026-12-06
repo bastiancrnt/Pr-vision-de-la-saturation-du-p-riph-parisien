@@ -1,0 +1,11 @@
+{
+  "representative_methods": [
+    "M0_aucune",
+    "M1_profil_interp",
+    "M2_d5_invdist",
+    "M3_profil_cal_adj_semaine",
+    "M7_cal_adj_spatial"
+  ],
+  "policy_method": "M3_profil_cal_adj_semaine",
+  "rule": "meilleure MAE hebdo 2020-2023 (historique, tronçons) ; politique : scénario réaliste, taux de réussite moyen >= 0,95"
+}

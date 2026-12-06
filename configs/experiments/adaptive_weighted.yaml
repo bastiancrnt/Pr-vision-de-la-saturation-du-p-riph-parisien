@@ -1,0 +1,11 @@
+# Politique adaptative avec pondération des semaines reconstruites (D25) : aucune exclusion par l'erreur estimée,
+# poids w = clip(0,5 / erreur estimée, 0,1, 1) dans l'apprentissage du niveau hebdomadaire (A, C).
+# La reconstruction est réutilisée depuis le cache : seule la simulation est rejouée.
+extends: ../default.yaml
+
+weekly_forecast:
+  reliability:
+    error_filter:
+      enabled: false
+    weighting:
+      enabled: true

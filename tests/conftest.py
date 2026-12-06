@@ -171,11 +171,39 @@ WEEKLY_VACATIONS = [
 ]
 
 
+# Trous synthétiques de la politique de couverture adaptative (D23) : (tronçon, début local, fin locale exclue).
+WEEKLY_GAPS = {
+    "two_full_days": (PI_IDS[1], "2022-03-08", "2022-03-10"),             # 5 journées suffisantes : admissible
+    "four_days": (PI_IDS[2], "2022-05-10", "2022-05-14"),                 # 3 journées suffisantes : exclue
+    "full_week": (PE_IDS[3], "2022-09-12", "2022-09-19"),                 # semaine vide : exclue
+    "day_18h": (PI_IDS[5], "2022-10-04 06:00", "2022-10-04 12:00"),       # 18 h observées : insuffisante
+    "day_19h": (PI_IDS[5], "2022-10-05 06:00", "2022-10-05 11:00"),       # 19 h observées : suffisante
+    "gap_5h_2023": (PI_IDS[4], "2023-04-04 07:00", "2023-04-04 12:00"),
+    "full_day_2023": (PI_IDS[3], "2023-06-01", "2023-06-02"),             # avant la date de perturbation
+    "gap_after_cut": (PI_IDS[3], "2023-06-14 07:00", "2023-06-14 12:00"),
+}
+RING_OUTAGE = ("PE", "2022-06-14 08:00", "2022-06-14 14:00")              # 6 h sans aucun tronçon PE
+
+
+def add_weekly_gaps(raw: pd.DataFrame) -> pd.DataFrame:
+    """Supprime les lignes des trous synthétiques (heure locale de début dans [début, fin))."""
+    start_local = pd.to_datetime(raw["t_1h"]) - pd.Timedelta(hours=1)
+    drop = np.zeros(len(raw), bool)
+    for iu, a, b in WEEKLY_GAPS.values():
+        drop |= (raw["iu_ac"] == str(iu)).to_numpy() & ((start_local >= a) & (start_local < b)).to_numpy()
+    ring_ids = [str(i) for i in (PE_IDS if RING_OUTAGE[0] == "PE" else PI_IDS)]
+    drop |= raw["iu_ac"].isin(ring_ids).to_numpy() & ((start_local >= RING_OUTAGE[1])
+                                                       & (start_local < RING_OUTAGE[2])).to_numpy()
+    return raw[~drop].reset_index(drop=True)
+
+
 @pytest.fixture(scope="session")
 def weekly_project(tmp_path_factory):
-    """Projet synthétique de 3 ans (saisonnalité, rupture de niveau +15 % en mars 2023), année ISO 2023 simulée."""
+    """Projet synthétique de 3 ans (saisonnalité, rupture de niveau +15 % en mars 2023, trous `WEEKLY_GAPS`),
+    année ISO 2023 simulée."""
     tmp = tmp_path_factory.mktemp("weekly")
-    raw = make_raw("2020-12-20", "2024-01-08", annual_amplitude=0.15, shift_from="2023-03-01", shift_factor=1.15)
+    raw = add_weekly_gaps(make_raw("2020-12-20", "2024-01-08", annual_amplitude=0.15, shift_from="2023-03-01",
+                                   shift_factor=1.15))
     raw.to_parquet(tmp / "raw.parquet", index=False)
     make_arcs().to_csv(tmp / "arcs.csv", index=False)
     pd.DataFrame([{"Description": d, "Population": "-", "Date de début": f"{a}T00:00:00+01:00",
@@ -190,3 +218,14 @@ def weekly_project(tmp_path_factory):
     path = tmp / "config.yaml"
     path.write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
     return load_settings(path), path
+
+
+@pytest.fixture(scope="session")
+def weekly_run(weekly_project):
+    """Préparation + chaîne hebdomadaire complète (reconstruction adaptative, simulation 2023, rapport)."""
+    from periph.pipeline.runner import run_pipeline
+    from periph.run_context import start_run
+    settings, path = weekly_project
+    ctx = start_run(settings, path, [])
+    journal = run_pipeline(ctx, ["prepare", "weekly"])
+    return ctx, journal
